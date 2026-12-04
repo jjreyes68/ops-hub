@@ -12379,10 +12379,11 @@ function asHeaderGuardInit(){
 // marks only the exporter's position done, so one operator's All scan never
 // clears the other two. Position = the Responsibility filter if one is set
 // (covering someone), else the operator's own seat from the schedule.
-// Five hours into the shift (11:00 / 23:00 AZ) anyone not yet exported is
+// Four hours into the shift (10:00 / 22:00 AZ) anyone not yet exported is
 // named in a red bar. Shared via Firestore assetScanDone/{date}{D|N}, with a
 // local copy so this browser still knows if Firestore is unreachable.
-const ASR_DUE_H = 5, ASR_SNOOZE_MS = 15 * 60000;
+// KEEP IN STEP: DUE_HOURS in the asset-scan-check function and its Cloud Scheduler time (5 10,22 * * *).
+const ASR_DUE_H = 4, ASR_SNOOZE_MS = 15 * 60000;
 let asrShared = {};   // shiftKey -> { D1:{op,at,sites}, ... }
 function asrYmd(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 // The shift running at `now`: key, letter, start time.
@@ -12608,6 +12609,12 @@ const SW_HARDCODED = [
     numLbl:'Unit #', numPh:'e.g. 12',
     body:'Call received from field tech {{TECH}} requesting de-energization of Unit {{NUMBER}}:\n\u2013 Associated Megapacks disabled remotely\n\u2013 Unit {{NUMBER}} breakers opened remotely' },
   { id:'cflats-bess-re', site:'CFLATS \u00B7 BESS', action:'Re-Energize', cls:'re',
+    numLbl:'Unit #', numPh:'e.g. 12',
+    body:'Call received from field tech {{TECH}} requesting energization of Unit {{NUMBER}}:\n\u2013 Unit {{NUMBER}} breakers closed remotely\n\u2013 Associated Megapacks enabled remotely' },
+  { id:'mrcp-bess-de', site:'MRCP \u00B7 BESS', action:'De-Energize', cls:'de',
+    numLbl:'Unit #', numPh:'e.g. 12',
+    body:'Call received from field tech {{TECH}} requesting de-energization of Unit {{NUMBER}}:\n\u2013 Associated Megapacks disabled remotely\n\u2013 Unit {{NUMBER}} breakers opened remotely' },
+  { id:'mrcp-bess-re', site:'MRCP \u00B7 BESS', action:'Re-Energize', cls:'re',
     numLbl:'Unit #', numPh:'e.g. 12',
     body:'Call received from field tech {{TECH}} requesting energization of Unit {{NUMBER}}:\n\u2013 Unit {{NUMBER}} breakers closed remotely\n\u2013 Associated Megapacks enabled remotely' },
   { id:'cflats-pv-de', site:'CFLATS \u00B7 PV', action:'De-Energize', cls:'de',
@@ -22454,12 +22461,16 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.37';
+const APP_VERSION = 'v5.39';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-04b', v:'v5.39', date:'Dec 4', title:'Asset Scan due at 10:00 / 22:00', items:[
+    ['Changed','Asset Scan is now due 4 hours into the shift: 10:00 on days, 22:00 on nights. The reminder goes out at 10:05 / 22:05',null]]},
+  {id:'2026-12-04a', v:'v5.38', date:'Dec 4', title:'Maricopa BESS in Log Builder', items:[
+    ['New','Log Builder: MRCP \u00b7 BESS De-Energize and Re-Energize, same wording as CFLATS \u00b7 BESS',null]]},
   {id:'2026-11-25b', v:'v5.37', date:'Nov 25', title:'Who\u2019s a good fit, and open shifts', items:[
     ['New','Time Off + Request shows good fits once you pick a name and dates. Tap one to send it with them as pending cover',null],
     ['New','Calendar marks a shift nobody is covering with \u25cb D2 open. If you\u2019re free and rested for it, it reads \ud83e\udd1d Cover D2? instead',null]]},
@@ -23189,7 +23200,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.37</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.39</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
