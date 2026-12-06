@@ -10948,6 +10948,8 @@ function fcSites() {
     seen.add(s.name);
     out.push({ id: s.name, lat: s.lat, lng: s.lng, kind: fcKind(s), type: (s.notes || '').toLowerCase() });
   });
+  // A to Z so a site is easy to find in the grid (SITES order is by group / date added)
+  out.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
   return out;
 }
 
@@ -22647,12 +22649,14 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.50';
+const APP_VERSION = 'v5.51';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-06e', v:'v5.51', date:'Dec 6', title:'Fleet Conditions A to Z', items:[
+    ['Changed','Fleet Conditions tiles on Home and the Weather page are now in alphabetical order',null]]},
   {id:'2026-12-06d', v:'v5.50', date:'Dec 6', title:'Site advisories open up', items:[
     ['Fixed','Advisories in the Site Weather pane and the Site Map panel are now clickable: details, what to do, and an NWS link',null]]},
   {id:'2026-12-06c', v:'v5.49', date:'Dec 6', title:'Click a site, get its weather', items:[
@@ -23399,7 +23403,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.50</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.51</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
