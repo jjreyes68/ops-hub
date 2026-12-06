@@ -1118,6 +1118,22 @@ body.dark .cl-time{color:var(--text2);}
 .sm-p-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;padding-top:12px;border-top:1px solid var(--border);}
 .sm-p-btns button,.sm-p-btns a{font:inherit;font-size:12px;padding:6px 10px;border-radius:7px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);cursor:pointer;text-decoration:none;}
 .sm-p-btns .p{border-color:var(--green);color:var(--green);background:var(--gbg);}
+/* Distance to another site */
+.sm-dist{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text2);}
+.sm-dist-hd{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.sm-dist select{width:100%;font:inherit;font-size:12.5px;padding:6px 8px;border-radius:7px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);}
+.sm-dist-near{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;}
+.sm-dist-near span{color:var(--text3);}
+.sm-dist-near button{font:inherit;font-size:11.5px;padding:2px 9px;border-radius:12px;border:1px solid var(--border2);background:transparent;color:var(--text);cursor:pointer;}
+.sm-dist-near button.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+.sm-dist-out{margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--bg2);border:1px solid var(--border);}
+.sm-dist-out:empty{display:none;}
+.sm-dist-route{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--text);}
+.sm-dist-route button{font:inherit;font-size:12px;border:1px solid var(--border2);background:transparent;color:var(--text2);border-radius:6px;padding:0 6px;cursor:pointer;}
+.sm-dist-num{margin:4px 0 8px;font-size:13px;color:var(--text2);}
+.sm-dist-num b{font-size:16px;color:var(--text);}
+.sm-dist-num small{color:var(--text3);}
+.sm-dist-out a{display:inline-block;font-size:12px;padding:6px 10px;border-radius:7px;border:1px solid var(--border2);background:var(--bg);color:var(--text);text-decoration:none;}
 .sm-pin{position:relative;}
 .sm-pin svg{display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4));}
 .sm-ring{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid #f59e0b;}
@@ -6668,7 +6684,7 @@ async function smSelect(id){
   const panel = document.getElementById('sm-panel');
   const prev = sm.sel; sm.sel = id;
   if (prev !== id) smRefresh();
-  if (!id) { if (sm.force) { sm.force = null; smRefresh(); } panel.classList.remove('on'); panel.innerHTML = ''; setTimeout(() => sm.map && sm.map.invalidateSize(), 50); return; }
+  if (!id) { smDistClear(); if (sm.force) { sm.force = null; smRefresh(); } panel.classList.remove('on'); panel.innerHTML = ''; setTimeout(() => sm.map && sm.map.invalidateSize(), 50); return; }
   const s = smSites().find(x => x.id === id); if (!s) return;
   const local = s.tz ? new Date().toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit', hour12:false, timeZone:s.tz }) : '';
   const zone = s.tz ? (new Date().toLocaleTimeString('en-US', { timeZoneName:'short', timeZone:s.tz }).split(' ').pop()) : '';
@@ -6695,7 +6711,9 @@ async function smSelect(id){
     + '<div class="sm-p-btns"><button class="p" onclick="smGoWeather(\'' + s.id + '\')">Full weather</button>'
     + (card ? '<button onclick="switchView(\'asset\',null); asSwitch(\'' + card + '\')">Asset Scan</button>' : '')
     + '<button onclick="switchView(\'playbooks\',null)">Playbooks</button>'
-    + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lng + '" target="_blank" rel="noopener">Directions \u2197</a></div>';
+    + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lng + '" target="_blank" rel="noopener">Directions \u2197</a></div>'
+    + smDistHtml(s);
+  smDistClear();
   panel.classList.add('on');
   setTimeout(() => sm.map && sm.map.invalidateSize(), 50);
   try {
@@ -6722,6 +6740,78 @@ async function smSelect(id){
     if (sm.sel === id) document.getElementById('sm-p-sum').innerHTML = '<span class="sm-p-muted">Could not reach the forecast just now.</span>';
   }
 }
+// ── Distance to another site ──────────────────────────────────────────────
+// "Tech is at Nicolis: how far is Lost Hills 2?" Real road time from the free
+// OSRM router when it answers; otherwise a straight-line estimate, labeled.
+// Exact route and traffic: the Google Maps button (origin and destination filled).
+const smDist = { line:null, to:null, rev:false, cache:{} };
+const SM_OSRM_SPEED = 0.8;
+function smMiles(a, b){
+  const R = 3958.8, r = x => x * Math.PI / 180;
+  const dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function smDur(min){ min = Math.round(min); if (min < 60) return min + ' min'; const h = Math.floor(min / 60), m = min % 60; return h + ' h' + (m ? ' ' + String(m).padStart(2, '0') + ' m' : ''); }
+function smDistHtml(s){
+  const others = smSites().filter(x => x.id !== s.id && isFinite(x.lat) && isFinite(x.lng))
+    .map(x => ({ x, mi: smMiles(s, x) })).sort((a, b) => a.mi - b.mi);
+  const opts = others.map(o => '<option value="' + esc(o.x.id) + '">' + esc(o.x.id) + (o.x.friendly && o.x.friendly !== o.x.id ? ' \u00b7 ' + esc(o.x.friendly) : '') + ' \u00b7 ' + Math.round(o.mi) + ' mi</option>').join('');
+  const near = others.slice(0, 3).map(o => '<button data-id="' + esc(o.x.id) + '" onclick="smDistTo(\'' + esc(o.x.id) + '\')">' + esc(o.x.id) + '</button>').join('');
+  return '<div class="sm-dist"><div class="sm-dist-hd">Distance to another site</div>'
+    + '<select id="sm-dist-sel" onchange="smDistTo(this.value)"><option value="">Pick a site\u2026 (closest first)</option>' + opts + '</select>'
+    + (near ? '<div class="sm-dist-near"><span>Nearby:</span>' + near + '</div>' : '')
+    + '<div class="sm-dist-out" id="sm-dist-out"></div></div>';
+}
+function smDistClear(){
+  if (smDist.line && sm.map) { try { sm.map.removeLayer(smDist.line); } catch(e) {} }
+  smDist.line = null; smDist.to = null; smDist.rev = false;
+}
+async function smDistTo(toId){
+  const from = smSites().find(x => x.id === sm.sel), to = smSites().find(x => x.id === toId);
+  const out = document.getElementById('sm-dist-out'); if (!out) return;
+  if (smDist.line && sm.map) { try { sm.map.removeLayer(smDist.line); } catch(e) {} smDist.line = null; }
+  const sel = document.getElementById('sm-dist-sel'); if (sel) sel.value = toId || '';
+  document.querySelectorAll('.sm-dist-near button').forEach(b => b.classList.toggle('on', b.dataset.id === toId));
+  if (!from || !to) { out.innerHTML = ''; smDist.to = null; return; }
+  if (smDist.to !== toId) smDist.rev = false;
+  smDist.to = toId;
+  try {
+    if (sm.map && window.L) {
+      smDist.line = L.polyline([[from.lat, from.lng], [to.lat, to.lng]], { color:'#3b82f6', weight:3, dashArray:'6 6', opacity:.9 }).addTo(sm.map);
+      sm.map.fitBounds(smDist.line.getBounds(), { padding:[60, 60], maxZoom:10 });
+    }
+  } catch(e) {}
+  const straight = smMiles(from, to), estMi = straight * 1.3, estMin = estMi / 55 * 60;
+  const draw = (mi, min, real) => {
+    const a = smDist.rev ? to : from, b = smDist.rev ? from : to;
+    const gurl = 'https://www.google.com/maps/dir/?api=1&origin=' + a.lat + ',' + a.lng + '&destination=' + b.lat + ',' + b.lng + '&travelmode=driving';
+    out.innerHTML = '<div class="sm-dist-route">' + esc(a.id) + ' \u2192 ' + esc(b.id) + (b.friendly && b.friendly !== b.id ? ' <span style="font-weight:400;color:var(--text3)">' + esc(b.friendly) + '</span>' : '')
+      + '<button onclick="smDistSwap()" title="Swap direction" aria-label="Swap direction">\u21c4</button></div>'
+      + '<div class="sm-dist-num"><b>' + Math.round(mi) + ' mi</b> \u00b7 ' + (real ? 'about ' : '~') + '<b>' + smDur(min) + '</b> drive '
+      + '<small>' + (real ? '(road route, typical speeds)' : '(est. from straight line)') + '</small></div>'
+      + '<a href="' + gurl + '" target="_blank" rel="noopener">Directions ' + esc(a.id) + ' \u2192 ' + esc(b.id) + ' \u2197</a>';
+  };
+  const key = [from.id, to.id].sort().join('|');
+  const hit = smDist.cache[key];
+  if (hit) { draw(hit.mi, hit.min, true); return; }
+  draw(estMi, estMin, false);
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch('https://router.project-osrm.org/route/v1/driving/' + from.lng + ',' + from.lat + ';' + to.lng + ',' + to.lat + '?overview=false', { signal: ctl.signal });
+    clearTimeout(tm);
+    const j = await r.json();
+    const rt = j && j.code === 'Ok' && j.routes && j.routes[0];
+    if (!rt) return;
+    // OSRM's car profile drives at 80% of posted limits, so long highway trips run
+    // ~25% slow. Undo it: checked against Google on 4 routes (43 min to 11.5 h),
+    // which put Google at 0.80x OSRM on average, all within about 5% after this.
+    smDist.cache[key] = { mi: rt.distance / 1609.34, min: rt.duration / 60 * SM_OSRM_SPEED };
+    if (smDist.to === toId && sm.sel === from.id) draw(smDist.cache[key].mi, smDist.cache[key].min, true);
+  } catch(e) { /* keep the estimate */ }
+}
+function smDistSwap(){ smDist.rev = !smDist.rev; smDistTo(smDist.to); }
+
 // "PT · 1 h behind AZ": the clock maths done for you.
 function smTzChip(tz){
   if (!tz) return '';
@@ -22461,12 +22551,15 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.45';
+const APP_VERSION = 'v5.47';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-06a', v:'v5.46–5.47', date:'Dec 6', title:'Site Map: distance to another site', items:[
+    ['Fixed','Drive times were running about 25% long on highways. Now within about 5% of Google on the routes we checked',null],
+    ['New','Click a site, then pick another (closest first) or tap a Nearby chip: miles and drive time, a line on the map, and Google directions between the two',null]]},
   {id:'2026-12-04c', v:'v5.40–5.45', date:'Dec 4', title:'Internet Outage playbook', items:[
     ['New','Playbooks: Internet Outage, for when the ROC office loses internet. Every step spelled out in one spot',null],
     ['Changed','Operating Instruction: new step to capture the 4 parts (What, Start, Stop, Why) before you repeat it back',null]]},
@@ -23203,7 +23296,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.45</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.47</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
