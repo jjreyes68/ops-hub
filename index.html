@@ -1174,6 +1174,18 @@ body.dark #view-sitemap .leaflet-bar a{background:#151d27;color:#cbd5e1;border-c
 .tz-strip-item{border:1px solid var(--border);border-radius:10px;background:var(--bg2);padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
 .tz-strip-key{color:var(--text2);font-size:11px}
 .tz-strip-time{font-family:var(--m);font-size:18px;font-weight:500}
+/* DST heads-up + converter */
+.tzd{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:10px;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.08);font-size:13.5px;color:var(--text2);}
+.tzd b{color:var(--text);} .tzd:empty{display:none;}
+.tzc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--bg2);}
+.tzc label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);}
+.tzc input{font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;border:1px solid var(--border2);background:var(--bg);color:var(--text);width:150px;}
+.tzc .out{display:flex;gap:6px;flex-wrap:wrap;}
+.tzc .z{display:inline-flex;align-items:baseline;gap:6px;padding:4px 10px;border-radius:9px;border:1px solid var(--border2);font-size:13px;color:var(--text2);}
+.tzc .z b{font-family:var(--m);font-size:14px;color:var(--text);} .tzc .z.az{border-color:#ef4444;} .tzc .z.az b{color:#ef4444;}
+.tzc .z small{font-size:11px;color:var(--text3);} .tzc .z i{font-style:normal;font-size:11px;color:var(--text3);}
+.tzc .hint{font-size:12px;color:var(--text3);} .tzc .hint.r{margin-left:auto;}
+#view-timezones.tz-kiosk .tzc{display:none;}
 .tz-search{position:relative;max-width:400px;margin-bottom:16px}
 .tz-search input{width:100%;padding:9px 12px 9px 34px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);font-family:var(--f);font-size:13px}
 .tz-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text2)}
@@ -6270,6 +6282,8 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
       </div>
     </div>
     <div class="tz-strip" id="tz-strip"></div>
+    <div class="tzd" id="tz-dst"></div>
+    <div class="tzc"><label for="tz-conv-in">Convert a time</label><input id="tz-conv-in" placeholder="3 pm CT" autocomplete="off"><span class="hint">=</span><div class="out" id="tz-conv-out"></div><span class="hint r">Try &ldquo;14:00 PT&rdquo;, &ldquo;9am ET&rdquo;, &ldquo;now&rdquo;</span></div>
     <div class="tz-search">
       <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="m19 19-4-4m1-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <input id="tz-search" placeholder="Search site, city, or zone…" />
@@ -7299,8 +7313,61 @@ function fmtTzDate(d,tz){return new Intl.DateTimeFormat(undefined,{timeZone:tz,w
 function tzOffset(d,tz){const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'shortOffset'}).formatToParts(d).find(x=>x.type==='timeZoneName');return p?.value||''}
 function renderTzStrip(now){const el=document.getElementById('tz-strip');if(!el)return;el.innerHTML=TZ_ZONES.map(z=>`<div class="tz-strip-item"><span class="tz-strip-key">${z.key}</span><span class="tz-strip-time">${new Intl.DateTimeFormat(undefined,{timeZone:z.tz,hour:'2-digit',minute:'2-digit',hour12:tzHour12}).format(now)}</span></div>`).join('')}
 function renderTzCards(now){const q=(document.getElementById('tz-search')?.value||'').toLowerCase();const grid=document.getElementById('tz-grid');if(!grid)return;grid.innerHTML='';TZ_ZONES.forEach(z=>{const filtered=q?z.sites.filter(s=>s.name.toLowerCase().includes(q)||s.location.toLowerCase().includes(q)||z.label.toLowerCase().includes(q)):z.sites;if(q&&filtered.length===0)return;const card=document.createElement('div');card.className='tz-card';card.innerHTML=`<div class="tz-card-header"><div class="tz-card-left"><div class="tz-icon" style="background:linear-gradient(135deg,${z.accent[0]},${z.accent[1]})"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><div class="tz-card-title">${z.label}</div><div style="display:flex;gap:6px;margin-top:2px"><span class="tz-badge">${z.tz}</span>${tzOffset(now,z.tz)?`<span class="tz-badge">${tzOffset(now,z.tz)}</span>`:''}</div></div></div></div><div class="tz-card-content"><div><div class="tz-clock" data-tz="${z.tz}">${fmtTzTime(now,z.tz)}</div><div class="tz-date">${fmtTzDate(now,z.tz)}</div></div><div class="tz-divider"></div><div>${(()=>{const st=filtered.map(s=>(s.location.split(',')[1]||'').trim());const one=st.length&&st.every(x=>x&&x===st[0])?st[0]:'';return `<div class="tz-sites-hdr">Sites (${filtered.length})${one?' \u00b7 all '+one:''}</div><ul class="tz-sites">${filtered.map(s=>`<li title="${s.name} \u00b7 ${s.location}"><span>${s.name}</span><span class="tz-loc">${one?s.location.split(',')[0]:s.location}</span></li>`).join('')}</ul>`})()}</div></div>`;grid.appendChild(card)})}
-function updateTzAll(){const now=new Date();renderTzStrip(now);const clocks=document.querySelectorAll('.tz-clock');if(clocks.length){clocks.forEach(c=>c.textContent=fmtTzTime(now,c.dataset.tz))}else{renderTzCards(now)}document.getElementById('tz-lastUpdate').textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(now)}
-function initTimeZones(){if(tzInterval)return;document.getElementById('tz-btn24').onclick=()=>{tzHour12=false;document.getElementById('tz-btn24').classList.add('active');document.getElementById('tz-btn12').classList.remove('active');updateTzAll()};document.getElementById('tz-btn12').onclick=()=>{tzHour12=true;document.getElementById('tz-btn12').classList.add('active');document.getElementById('tz-btn24').classList.remove('active');updateTzAll()};document.getElementById('tz-search').oninput=()=>{renderTzCards(new Date())};updateTzAll();tzInterval=setInterval(updateTzAll,1000)}
+// ── DST heads-up and converter ────────────────────────────────────────────
+// Arizona never changes clocks, so every other zone's offset to AZ shifts twice a
+// year (2nd Sunday of March, 1st Sunday of November, 2:00 AM; Ontario the same).
+// The heads-up shows only in the 7 days before a change, through the day itself.
+function tzNthSunday(y, m, n){ const d = new Date(y, m, 1); const first = (7 - d.getDay()) % 7 + 1; return new Date(y, m, first + (n - 1) * 7); }
+function tzDstHtml(now){
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const cands = [now.getFullYear(), now.getFullYear() + 1].flatMap(y => [{ d: tzNthSunday(y, 2, 2), spring: true }, { d: tzNthSunday(y, 10, 1), spring: false }]);
+  const next = cands.filter(c => c.d >= today).sort((a, b) => a.d - b.d)[0];
+  if (!next || (next.d - today) / 86400000 > 7) return '';
+  const when = next.d.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
+  const after = next.spring ? 'PT matches AZ, MT and CT are 1 h and 2 h ahead, ET is 3 h ahead'
+                            : 'PT is 1 h behind AZ, MT matches AZ, CT and ET are 1 h and 2 h ahead';
+  return '\u23f0 <span><b>Clocks ' + (next.spring ? 'spring forward' : 'fall back') + ' ' + when + ' at 2:00 AM</b> (everywhere but Arizona). After that, ' + after + '. Double check times in passdowns and timed instructions this week.</span>';
+}
+const TZ_ALIAS = { az:'AZ', mst_az:'AZ', arizona:'AZ', pt:'PT', pst:'PT', pdt:'PT', pacific:'PT', mt:'MT', mst:'MT', mdt:'MT', mountain:'MT',
+  ct:'CT', cst:'CT', cdt:'CT', central:'CT', et:'ET', est:'ET', edt:'ET', eastern:'ET' };
+function tzOffMin(zone, d){
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle:'h23', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit' }).formatToParts(d).map(x => [x.type, x.value]));
+  return (Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - d.getTime()) / 60000;
+}
+// "3 pm CT", "14:00 PT", "9am ET", "1530 ct", "now" -> a moment in time (today, in that zone)
+function tzParse(str, now){
+  const t = String(str || '').trim().toLowerCase();
+  if (!t) return null;
+  if (t === 'now') return { at: now, zoneKey: null };
+  const m = t.match(/^(\d{1,2})(?::?(\d{2}))?\s*(?:(am|pm|a\.m\.|p\.m\.|a|p)(?![a-z]))?\s*([a-z]+)?$/);
+  if (!m) return null;
+  let h = +m[1], mi = m[2] ? +m[2] : 0;
+  const ap = m[3] ? m[3][0] : null, zk = m[4] ? TZ_ALIAS[m[4]] : 'AZ';
+  if (m[4] && !zk) return null;
+  if (mi > 59 || h > 23 || (ap && (h < 1 || h > 12))) return null;
+  if (ap === 'p' && h < 12) h += 12; if (ap === 'a' && h === 12) h = 0;
+  const z = TZ_ZONES.find(x => x.key === zk); if (!z) return null;
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: z.tz, year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(now).map(x => [x.type, x.value]));
+  const guess = Date.UTC(+p.year, +p.month - 1, +p.day, h, mi);
+  let at = guess - tzOffMin(z.tz, new Date(guess)) * 60000;
+  at = guess - tzOffMin(z.tz, new Date(at)) * 60000;   // second pass settles DST edges
+  return { at: new Date(at), zoneKey: zk };
+}
+function tzConvRender(now){
+  const out = document.getElementById('tz-conv-out'), inp = document.getElementById('tz-conv-in'); if (!out || !inp) return;
+  const v = inp.value;
+  if (!v.trim()) { out.innerHTML = ''; return; }
+  const r = tzParse(v, now);
+  if (!r) { out.innerHTML = '<span class="hint">Try a time and zone, like \u201c3 pm CT\u201d</span>'; return; }
+  const azDay = new Intl.DateTimeFormat('en-US', { timeZone:'America/Phoenix', weekday:'short' }).format(r.at);
+  out.innerHTML = TZ_ZONES.map(z => {
+    const tm = new Intl.DateTimeFormat(undefined, { timeZone: z.tz, hour:'2-digit', minute:'2-digit', hour12: tzHour12 }).format(r.at);
+    const day = new Intl.DateTimeFormat('en-US', { timeZone: z.tz, weekday:'short' }).format(r.at);
+    return '<span class="z' + (z.key === 'AZ' ? ' az' : '') + '"><small>' + z.key + '</small><b>' + tm + '</b>' + (day !== azDay ? '<i>' + day + '</i>' : '') + '</span>';
+  }).join('');
+}
+function updateTzAll(){const now=new Date();renderTzStrip(now);try{const d=document.getElementById('tz-dst');const h=tzDstHtml(now);if(d&&d.innerHTML!==h)d.innerHTML=h;}catch(e){}try{if((document.getElementById('tz-conv-in')||{}).value?.trim().toLowerCase()==='now')tzConvRender(now);}catch(e){}const clocks=document.querySelectorAll('.tz-clock');if(clocks.length){clocks.forEach(c=>c.textContent=fmtTzTime(now,c.dataset.tz))}else{renderTzCards(now)}document.getElementById('tz-lastUpdate').textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(now)}
+function initTimeZones(){if(tzInterval)return;document.getElementById('tz-btn24').onclick=()=>{tzHour12=false;document.getElementById('tz-btn24').classList.add('active');document.getElementById('tz-btn12').classList.remove('active');updateTzAll()};document.getElementById('tz-btn12').onclick=()=>{tzHour12=true;document.getElementById('tz-btn12').classList.add('active');document.getElementById('tz-btn24').classList.remove('active');updateTzAll()};document.getElementById('tz-search').oninput=()=>{renderTzCards(new Date())};document.getElementById('tz-conv-in').oninput=()=>tzConvRender(new Date());['tz-btn24','tz-btn12'].forEach(id=>document.getElementById(id).addEventListener('click',()=>tzConvRender(new Date())));updateTzAll();tzInterval=setInterval(updateTzAll,1000)}
 
 function toggleTzKiosk(){
   const view=document.getElementById('view-timezones');
@@ -22551,12 +22618,15 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.47';
+const APP_VERSION = 'v5.48';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-06b', v:'v5.48', date:'Dec 6', title:'Timezones: converter and clock-change heads-up', items:[
+    ['New','Convert a time: type \u201c3 pm CT\u201d or \u201c14:00 PT\u201d and see it in every zone, AZ highlighted',null],
+    ['New','The week before clocks change (March and November), a heads-up shows the new offsets to AZ',null]]},
   {id:'2026-12-06a', v:'v5.46–5.47', date:'Dec 6', title:'Site Map: distance to another site', items:[
     ['Fixed','Drive times were running about 25% long on highways. Now within about 5% of Google on the routes we checked',null],
     ['New','Click a site, then pick another (closest first) or tap a Nearby chip: miles and drive time, a line on the map, and Google directions between the two',null]]},
@@ -23296,7 +23366,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.47</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.48</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
