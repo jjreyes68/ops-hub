@@ -12737,7 +12737,19 @@ let verBase = null, verLast = 0, verShown = false;
 async function verStamp(){
   const r = await fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' });
   if (!r.ok) return null;
-  return r.headers.get('etag') || r.headers.get('last-modified');
+  // Last-Modified first: GitHub Pages edge servers can hand back different ETags
+  // (gzip vs br, weak vs strong) for the same file, which looked like an update.
+  const lm = r.headers.get('last-modified');
+  const et = (r.headers.get('etag') || '').replace(/^W\//, '');
+  return lm || et || null;
+}
+// Headers changed: pull the page once and read its APP_VERSION. Only a real
+// version bump shows the bar; anything else just becomes the new baseline.
+async function verRemote(){
+  const r = await fetch(location.href.split('#')[0], { cache: 'no-store' });
+  if (!r.ok) return null;
+  const m = (await r.text()).match(/const APP_VERSION = '(v\d+\.\d+)'/);   // pattern can't match its own source line
+  return m ? m[1] : null;
 }
 async function verCheck(){
   if (verShown || document.hidden) return;
@@ -12745,7 +12757,11 @@ async function verCheck(){
   let st = null; try { st = await verStamp(); } catch(e) { return; }
   if (!st) return;
   if (verBase === null) { verBase = st; return; }
-  if (st !== verBase) verShow();
+  if (st === verBase) return;
+  let v = null; try { v = await verRemote(); } catch(e) { return; }
+  if (!v) return;
+  if (v === APP_VERSION) { verBase = st; return; }   // same version, different headers
+  verShow();
 }
 function verShow(){
   verShown = true;
@@ -14946,6 +14962,10 @@ function vidalChecks(data, capMW){
       if (h.bessState === 'IDLE' && (h.bess || 0) !== 0)
         flags.push(`${h.time}  BESS says IDLE at ${h.bess} MW`);
     }
+    // Vidal only ever discharges to the grid. A negative POI means charging
+    // from the grid, which this site should never be scheduled to do.
+    if ((h.mw || 0) < 0)
+      flags.push(`${h.time}  POI is negative (${h.mw} MW): Vidal should never charge from the grid. Likely a schedule error.`);
 
   });
   return flags;
@@ -22649,12 +22669,15 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.51';
+const APP_VERSION = 'v5.52';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-07a', v:'v5.52', date:'Dec 7', title:'Vidal charge check, quieter update bar', items:[
+    ['New','Tenaska \u00b7 Vidal converter flags any hour with a negative POI (Vidal should never charge from the grid)',null],
+    ['Fixed','"New version available" bar no longer shows when nothing was published',null]]},
   {id:'2026-12-06e', v:'v5.51', date:'Dec 6', title:'Fleet Conditions A to Z', items:[
     ['Changed','Fleet Conditions tiles on Home and the Weather page are now in alphabetical order',null]]},
   {id:'2026-12-06d', v:'v5.50', date:'Dec 6', title:'Site advisories open up', items:[
@@ -23403,7 +23426,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.51</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.52</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
