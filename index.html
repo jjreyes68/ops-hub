@@ -3566,6 +3566,39 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
 .std-d-row:last-of-type{border-bottom:0;}
 .std-d-n{font-family:var(--m);font-size:11.5px;font-weight:700;color:var(--text);min-width:64px;}
 .std-d-t{color:var(--text2);line-height:1.5;}
+.std-x{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.std-x button{font-family:var(--m);font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:6px;cursor:pointer;border:1px solid var(--border);background:var(--bg3);color:var(--text2);}
+.std-x .x-q{border-color:var(--blue);background:var(--bbg);color:var(--blue);}
+.std-x .x-l{border-color:var(--green);background:var(--gbg);color:var(--green);}
+.std-x .x-c{border-color:var(--amber);background:var(--abg);color:var(--amber);}
+.std-x button:hover{filter:brightness(.96);}
+.std-pq{margin-top:8px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);font-size:12.5px;line-height:1.55;color:var(--text);}
+.std-pq-h{font-family:var(--m);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--text3);margin-bottom:4px;}
+.std-pq-a{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);color:var(--text2);}
+.std-pq-btns{display:flex;gap:6px;margin-top:8px;}
+.std-pq-btns button{font-size:11.5px;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--bg3);color:var(--text);cursor:pointer;}
+.ck-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px;}
+@media(max-width:760px){.ck-cols{grid-template-columns:1fr;}}
+.ck-col{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg2);}
+.ck-col-h{display:flex;align-items:center;gap:9px;padding:10px 12px;}
+.ck-ico{font-size:18px;line-height:1;}
+.ck-col-t{font-size:17px;font-weight:700;line-height:1.15;}
+.ck-col-s{font-family:var(--m);font-size:10.5px;opacity:.85;}
+.ck-now .ck-col-h{background:var(--rbg);color:var(--red);}
+.ck-m30 .ck-col-h{background:var(--abg);color:var(--amber);}
+.ck-h24 .ck-col-h{background:var(--bbg);color:var(--blue);}
+.ck-col-b{padding:4px 12px 10px;}
+.ck-row{padding:8px 6px;margin:0 -6px;border-bottom:1px solid var(--border);border-radius:6px;cursor:pointer;}
+.ck-row:last-of-type{border-bottom:none;}
+.ck-row:hover{background:var(--bg3);}
+.ck-row.on{background:var(--gbg);box-shadow:inset 3px 0 0 var(--green);}
+.ck-if{font-size:12.5px;color:var(--text2);line-height:1.4;}
+.ck-do{font-size:13.5px;font-weight:700;color:var(--text);margin-top:2px;}
+.ck-std{font-family:var(--m);font-size:10px;font-weight:600;color:var(--text3);margin-left:4px;}
+.ck-note{font-size:11.5px;color:var(--text3);margin-top:6px;line-height:1.45;}
+.std-flash{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px;transition:outline-color .3s;}
+.lt-std{display:inline-flex;gap:5px;margin-top:5px;flex-wrap:wrap;}
+.lt-std button{font-family:var(--m);font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;}
 .std-d-foot{font-size:11px;color:var(--text3);margin-top:9px;line-height:1.5;}
 .std-d-foot a{color:var(--blue);}
 .std-d-more{display:block;font-size:11.5px;color:var(--text3);line-height:1.55;margin-top:3px;}
@@ -5354,6 +5387,16 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
       <div class="roc-w-hdr" onclick="rocWToggle(this)"><span class="roc-w-eyebrow">LEARN</span><span style="font-size:15px;">📘</span><span class="roc-w-t">NERC Standard Prefixes</span><span class="roc-w-s">tap a family for its standards</span><span class="roc-w-car">▾</span></div>
       <div class="std-grid" id="std-grid"></div>
       <div id="std-detail" style="display:none;"></div>
+    </div>
+    <!-- COMPLIANCE CLOCKS — the GOP deadlines that start the moment something
+         happens on shift. Rule text checked against the current standards. -->
+    <div id="ckref" class="roc-widget" style="display:none;">
+      <div class="roc-w-hdr" onclick="rocWToggle(this)"><span class="roc-w-eyebrow">LEARN</span><span style="font-size:15px;">⏱️</span><span class="roc-w-t">Compliance Clocks</span><span class="roc-w-s">if this happens, do that, by when</span><span class="roc-w-car">▾</span></div>
+      <div style="padding:12px 16px 14px;">
+        <div id="ck-svg"></div>
+        <div id="ck-detail" class="sp-detail" style="display:none;"></div>
+        <div class="std-d-foot">GOP view. Your TOP or RC may set tighter times in its own procedures. <a href="https://www.nerc.com/pa/Stand/Pages/ReliabilityStandards.aspx" target="_blank" rel="noopener">NERC standards library &#8599;</a></div>
+      </div>
     </div>
     <div id="dia-picker" class="roc-widget" style="display:none;">
       <div class="roc-w-hdr" onclick="rocWToggle(this)"><span class="roc-w-eyebrow">LEARN</span><span style="font-size:15px;">📐</span><span class="roc-w-t">Diagrams</span><span class="roc-w-s">pick a view</span><span class="roc-w-car">▾</span></div>
@@ -8355,6 +8398,7 @@ function initSharedRemindersListener() {
     } else {
       checkSharedReminderAlarms();
     }
+    srSyncBanner();
     renderSharedReminders();
   }, err => fsListenerError('sharedReminders', err));
 }
@@ -8408,6 +8452,22 @@ function srShowBannerSilent(task) {
   const b = document.getElementById('sr-alarm-banner');
   document.getElementById('sr-alarm-text').textContent = 'SHARED REMINDER: ' + task;
   b.style.display = 'flex';
+}
+// Dismiss deletes the reminder for everyone, but other screens only hid the
+// banner if they clicked it themselves. When the overdue reminder disappears
+// from Firestore, take the banner down here too (and stop any voice readout).
+function srSyncBanner() {
+  const b = document.getElementById('sr-alarm-banner');
+  if (!b || b.style.display === 'none') return;
+  const now = Date.now();
+  const overdue = sharedReminders.filter(r => { const t = new Date(r.targetISO).getTime(); return !isNaN(t) && t <= now; });
+  if (!overdue.length) {
+    b.style.display = 'none';
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e) {}
+    return;
+  }
+  // still something overdue: make sure the banner names one that exists
+  document.getElementById('sr-alarm-text').textContent = 'SHARED REMINDER: ' + overdue[overdue.length - 1].task;
 }
 function srDismissBanner() {
   // Clears every currently-overdue shared reminder for EVERYONE, not just
@@ -16636,6 +16696,135 @@ const STD_GOP = {
 };
 
 let stdOpen = null;
+// ── Cross-links from a standard: practice questions, log types, clocks ──────
+// Questions are matched by the standard number appearing in the question,
+// answer or explanation, so the counts follow the bank as it grows.
+function stdQs(n){
+  const re = new RegExp(n.replace('-', '-?') + '(?!\\d)');
+  const out = [];
+  try { nercQB.forEach(q => { if (re.test(q.q + ' ' + q.ans + ' ' + (q.exp || ''))) out.push({ q: q.q, a: '<b>' + esc(q.ans) + '</b>' + (q.exp ? '<div style="margin-top:4px;">' + esc(q.exp) + '</div>' : '') }); }); } catch(e) {}
+  try { ROC_QUESTIONS.forEach(q => { if (re.test(q.q + ' ' + q.a)) out.push({ q: q.q, a: q.a }); }); } catch(e) {}
+  return out;
+}
+const STD_LOGTYPE = { 'COM-002':['OPINST'], 'TOP-001':['OPINST'], 'VAR-002':['REGEV'], 'EOP-004':['REGEV'] };
+const STD_CLOCK = { 'COM-002':'com', 'TOP-001':'top', 'VAR-002':'var3', 'EOP-004':'eop' };
+function stdXHtml(n){
+  const nq = stdQs(n).length, lt = STD_LOGTYPE[n] || [], ck = STD_CLOCK[n];
+  if (!nq && !lt.length && !ck) return '';
+  return '<span class="std-x">'
+    + (nq ? `<button class="x-q" onclick="event.stopPropagation();stdPractice('${n}',0,this)">Practice \u00b7 ${nq} \u2192</button>` : '')
+    + lt.map(c => `<button class="x-l" onclick="event.stopPropagation();stdGoLogType('${c}')">Log type \u00b7 ${c} \u2192</button>`).join('')
+    + (ck ? `<button class="x-c" onclick="event.stopPropagation();ckGo('${ck}')">Clock \u00b7 ${CK_INFO[ck].when} \u2192</button>` : '')
+    + '</span><span class="std-pq-slot" data-n="' + n + '"></span>';
+}
+function stdPractice(n, i, btn){
+  const qs = stdQs(n); if (!qs.length) return;
+  const slot = document.querySelector('.std-pq-slot[data-n="' + n + '"]'); if (!slot) return;
+  if (btn && slot.innerHTML && i === 0) { slot.innerHTML = ''; return; }   // tap again to close
+  i = ((i % qs.length) + qs.length) % qs.length;
+  const q = qs[i];
+  slot.innerHTML = '<div class="std-pq"><div class="std-pq-h">' + n + ' \u00b7 QUESTION ' + (i + 1) + ' OF ' + qs.length + '</div>'
+    + '<div>' + esc(q.q) + '</div>'
+    + '<div class="std-pq-a" style="display:none;">' + q.a + '</div>'
+    + '<div class="std-pq-btns"><button onclick="this.parentElement.previousElementSibling.style.display=\'\';this.remove()">Show answer</button>'
+    + (qs.length > 1 ? `<button onclick="stdPractice('${n}',${i + 1})">Next \u2192</button>` : '')
+    + `<button onclick="this.closest('.std-pq-slot').innerHTML=''">Close</button></div></div>`;
+}
+// Opens the Log Types playbook on the phase holding this code and flashes the step.
+function stdGoLogType(code){
+  let pi = 0;
+  try {
+    const lt = PB_PLAYBOOKS.find(x => x.slug === 'log-types');
+    pi = Math.max(0, lt.phases.findIndex(ph => ph.steps.some(st => st.text.indexOf(code + ' ') === 0)));
+  } catch(e) {}
+  try { switchView('playbooks', null); } catch(e) { return; }
+  setTimeout(() => {
+    try { pbOpenPlaybook('log-types'); pbActivePhase['log-types'] = pi; pbRenderDetail(); } catch(e) { return; }
+    setTimeout(() => {
+      const body = document.getElementById('pb-detail-body'); if (!body) return;
+      const hit = [...body.querySelectorAll('*')].find(el => el.children.length === 0 && el.textContent.trim().indexOf(code + ' ') === 0);
+      const row = hit && (hit.closest('[class*="step"]') || hit);
+      if (row) { row.scrollIntoView({ behavior:'smooth', block:'center' }); row.classList.add('std-flash'); setTimeout(() => row.classList.remove('std-flash'), 2200); }
+    }, 120);
+  }, 60);
+}
+// From a log type tag back to the standard in ROC Study
+function stdGoStandard(n){
+  const fam = n.slice(0, 3);
+  try { switchView('roc', null); rocSetFilter('standards', null); } catch(e) { return; }
+  setTimeout(() => {
+    if (stdOpen !== fam) { try { stdPick(fam); } catch(e) {} }
+    const row = [...document.querySelectorAll('#std-detail .std-d-n')].find(x => x.textContent === n);
+    (row || document.getElementById('stdref')).scrollIntoView({ behavior:'smooth', block:'center' });
+  }, 150);
+}
+
+// ── Compliance clocks ────────────────────────────────────────────────────────
+// [label, standard, when, starts, you, log, playbook slug]
+const CK_INFO = {
+  com: { std:'COM-002', when:'right away', t:'Repeat back an Operating Instruction',
+    starts:'Your TOP, BA or RC gives you an oral Operating Instruction during an Emergency.',
+    you:'Repeat it back (not necessarily word for word) and get their confirmation you have it right. Zero tolerance during an Emergency; best practice every time.',
+    log:'Who, time, the instruction as you repeated it, that they confirmed.', lt:'OPINST', pb:'operating-instruction' },
+  top: { std:'TOP-001', when:'right away', t:'Can\u2019t carry out an Operating Instruction',
+    starts:'You get an Operating Instruction you can\u2019t physically carry out, or that would break safety, equipment, regulatory or statutory requirements.',
+    you:'Tell your TOP you can\u2019t comply, and why. Don\u2019t sit on it.',
+    log:'The instruction, why it couldn\u2019t be followed, who you told and when.', lt:'OPINST', pb:'operating-instruction' },
+  var3:{ std:'VAR-002 R3', when:'30 min', t:'AVR / voltage control status change',
+    starts:'The AVR, PSS or alternative voltage controlling device changes status. For our sites, usually the PPC dropping out of voltage control.',
+    you:'Notify your TOP within 30 minutes of the change. If it\u2019s back within 30 minutes, no call is required; log it anyway.',
+    log:'Time of change, time restored or time TOP notified, who you spoke to.', lt:'REGEV', pb:'avr' },
+  var4:{ std:'VAR-002 R4', when:'30 min', t:'Reactive capability change',
+    starts:'Reactive capability changes for any reason other than an R3 status change (equipment out, a limit).',
+    you:'Notify your TOP within 30 minutes of becoming aware. Back within 30 minutes: no call required.',
+    log:'What changed, MVAR impact, time aware, time TOP notified.', lt:'REGEV' },
+  eop: { std:'EOP-004', when:'24 hrs', t:'Event report',
+    starts:'An event on the EOP-004 Attachment 1 list: damage or destruction, a physical threat, a qualifying loss of generation, and others.',
+    you:'The report is due within 24 hours of recognizing the event met the threshold, or by the end of the next business day if it happens on a weekend. Escalate to your supervisor right away; the ROC\u2019s log is where the clock is proven.',
+    log:'What happened, when it was recognized, who was told and when.', lt:'REGEV' }
+};
+// Three deadline columns, each row a plain "if this, do that". Readable without tapping.
+const CK_COLS = [
+  { cls:'now', icon:'⚡', t:'Right away', sub:'on the call', rows:[['com','TOP gives an instruction','Repeat it back'],['top','You can’t carry it out','Tell the TOP why']] },
+  { cls:'m30', icon:'⏱️', t:'30 min', sub:'from the change', rows:[['var3','PPC drops out of AVR','Call the TOP'],['var4','MVAR capability drops','Call the TOP']],
+    note:'Back within 30 min? No call. Still log it.' },
+  { cls:'h24', icon:'📅', t:'24 hrs', sub:'from recognizing it', rows:[['eop','Reportable event: damage, threat, big gen loss','Escalate so the report gets filed']],
+    note:'Weekend: end of next business day.' }
+];
+function ckSvg(){
+  return '<div class="ck-cols">' + CK_COLS.map(c =>
+    `<div class="ck-col ck-${c.cls}"><div class="ck-col-h"><span class="ck-ico">${c.icon}</span><div><div class="ck-col-t">${c.t}</div><div class="ck-col-s">${c.sub}</div></div></div>`
+    + '<div class="ck-col-b">' + c.rows.map(([k, ifTxt, doTxt]) =>
+        `<div id="ck-${k}" class="ck-hit ck-row" role="button" tabindex="0" onclick="ckPick('${k}')" onkeydown="if(event.key==='Enter')ckPick('${k}')">`
+        + `<div class="ck-if">${esc(ifTxt)}</div><div class="ck-do">${esc(doTxt)} <span class="ck-std">${esc(CK_INFO[k].std)}</span></div></div>`).join('')
+    + (c.note ? `<div class="ck-note">${esc(c.note)}</div>` : '') + '</div></div>').join('') + '</div>';
+}
+function ckShow(on){
+  const w = document.getElementById('ckref'); if (!w) return;
+  w.style.display = on ? '' : 'none';
+  if (!on) return;
+  const b = document.getElementById('ck-svg'); if (b && !b.innerHTML) b.innerHTML = ckSvg();
+  rocWRestore('ckref');
+}
+function ckPick(k){
+  const d = CK_INFO[k], box = document.getElementById('ck-detail'); if (!d || !box) return;
+  document.querySelectorAll('.ck-hit').forEach(e => e.classList.toggle('on', e.id === 'ck-' + k));
+  box.style.display = '';
+  box.innerHTML = `<div class="eb-d-t">${esc(d.std)} \u00b7 ${esc(d.t)} <span style="font-family:var(--m);font-size:10.5px;color:var(--text3);font-weight:600;">\u00b7 ${esc(d.when)}</span></div>`
+    + `<div class="sp-chk"><b>Starts when:</b> ${esc(d.starts)}</div>`
+    + `<div class="sp-chk"><b>You:</b> ${esc(d.you)}</div>`
+    + `<div class="sp-chk"><b>Log:</b> ${esc(d.log)}</div>`
+    + `<div class="std-x" style="margin-top:8px;">`
+    + (d.pb ? `<button class="x-c" onclick="rocGoPlaybook('${d.pb}')">Playbook \u00b7 ${esc((PB_PLAYBOOKS.find(x => x.slug === d.pb) || {}).sheetTitle || d.pb)} \u2192</button>` : '')
+    + `<button class="x-l" onclick="stdGoLogType('${d.lt}')">Log type \u00b7 ${d.lt} \u2192</button>`
+    + `<button onclick="stdGoStandard('${d.std.slice(0,7)}')">${esc(d.std.slice(0,7))} in the prefix list \u2197</button></div>`;
+}
+function ckGo(k){
+  const w = document.getElementById('ckref'); if (!w) return;
+  if (w.classList.contains('collapsed')) { const h = w.querySelector('.roc-w-hdr'); if (h) rocWToggle(h); }
+  ckPick(k);
+  w.scrollIntoView({ behavior:'smooth', block:'start' });
+}
 function stdPick(p){
   stdOpen = (stdOpen === p) ? null : p;
   document.querySelectorAll('.std-row').forEach(r => r.classList.toggle('on', r.dataset.p === stdOpen));
@@ -16651,6 +16840,7 @@ function stdPick(p){
             + `<span class="std-d-t">${esc(d)}`
             + (long ? `<span class="std-d-more">${esc(long)}</span>` : '')
             + (STD_GOP[n] ? `<span class="std-d-gop"><b>At a GOP:</b> ${esc(STD_GOP[n])}</span>` : '')
+            + stdXHtml(n)
             + `</span></div>`).join('')
         : '<div class="std-d-row">No common standards listed for this family.</div>')
     + '<div class="std-d-foot">Most-encountered standards, not the full catalogue. '
@@ -17978,6 +18168,7 @@ function rocWidgets(f){
 function stdShow(on){
   const w = document.getElementById('stdref'); if (!w) return;
   w.style.display = on ? '' : 'none';
+  try { ckShow(on); } catch(e) {}
   if (!on) return;
   const g = document.getElementById('std-grid'); if (!g || g.childElementCount) return;
   g.innerHTML = STD_PREFIXES.map(([p, n]) =>
@@ -19153,7 +19344,7 @@ function pbRenderDetail() {
       html += `<div class="pb-step-row${isDone ? ' done' : ''}" onclick="pbToggleStep('${key}')">
         <span class="pb-step-check">${isDone ? '\u2713' : ''}</span>
         <div class="pb-step-body">
-          <div class="pb-step-text">${esc(s.text)}</div>
+          <div class="pb-step-text">${esc(s.text)}</div>${p.slug === 'log-types' ? pbLogTypeStdHtml(s.text) : ''}
           ${s.notes.length ? `<div class="pb-step-notes">${s.notes.map(n => n.startsWith('!') ? `<div class="pb-note-warn">${esc(n.slice(1))}</div>` : `<div>${esc(n)}</div>`).join('')}</div>` : ''}
           ${s.jump ? `<button class="pb-step-jump" onclick="event.stopPropagation();${s.jump.playbook ? `pbOpenPlaybook('${s.jump.playbook}')` : `pbSetPhase('${p.slug}',${s.jump.phase})`}">${esc(s.jump.label)} &rarr;</button>` : ''}
         </div>
@@ -19181,6 +19372,13 @@ function pbSetPhase(slug, pi) {
   if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// Log Types playbook: standards each compliance log type is usually evidence for
+function pbLogTypeStdHtml(text){
+  const code = (text || '').split(' ')[0];
+  const map = { OPINST:['COM-002','TOP-001'], REGEV:['VAR-002','EOP-004'] };
+  const list = map[code]; if (!list) return '';
+  return '<div class="lt-std" onclick="event.stopPropagation()">' + list.map(n => '<button onclick="event.stopPropagation();stdGoStandard(\'' + n + '\')" title="Open in ROC Study \u203a NERC Standards">' + n + ' \u2197</button>').join('') + '</div>';
+}
 function pbToggleStep(key) {
   pbCheckState[key] = !pbCheckState[key];
   pbSaveChecks();
@@ -22722,12 +22920,19 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.54';
+const APP_VERSION = 'v5.57';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-08d', v:'v5.57', date:'Dec 8', title:'Shared reminder banner clears everywhere', items:[
+    ['Fixed','When someone dismisses a shared reminder, the banner now closes on every screen, not just theirs',null]]},
+  {id:'2026-12-08c', v:'v5.56', date:'Dec 8', title:'Clearer compliance clocks', items:[
+    ['Changed','Compliance Clocks now read at a glance: Right away / 30 min / 24 hrs columns, each row "if this happens, do that"',null]]},
+  {id:'2026-12-08b', v:'v5.55', date:'Dec 8', title:'Compliance clocks and standard cross-links', items:[
+    ['New','ROC Study \u203a NERC Standards: Compliance Clocks (COM-002, TOP-001, VAR-002 R3/R4, EOP-004) with who to tell and what to log',null],
+    ['New','Standards link out to practice questions, log types and their clock; OPINST and REGEV log types link back to their standards',null]]},
   {id:'2026-12-08a', v:'v5.54', date:'Dec 8', title:'Peregrine PPC target', items:[
     ['Fixed','Asset Scan \u00b7 PRGN1: PPC Control Location expected value is now Remote',null]]},
   {id:'2026-12-07b', v:'v5.53', date:'Dec 7', title:'Two new Plant diagrams', items:[
@@ -23368,10 +23573,10 @@ const LOG_TYPES = [
     { code:'PLOPR', name:'Plant Operation',
       when:'Any action taken on site that affects the functionality of plant equipment.',
       eg:'Re-energizing a site, an inverter or a wind turbine.' },
-    { code:'OPINST', name:'Operating Instruction',
+    { code:'OPINST', name:'Operating Instruction', std:['COM-002','TOP-001'],
       when:'A command from personnel responsible for real-time operations to change or preserve the state, status, output or input of a BES element or facility.',
       eg:'A request from the TO to shut the site down.' },
-    { code:'REGEV', name:'Regulatory Event',
+    { code:'REGEV', name:'Regulatory Event', std:['VAR-002','EOP-004'],
       when:'Any event requiring action to stay in compliance.',
       eg:'CIP exception circumstance such as a site break-in; AVR not functioning; voltage outside limits.' },
   ]},
@@ -23405,6 +23610,7 @@ function ltRender() {
         + '<div class="lt-when">' + esc(it.when) + '</div>'
         + (it.warn ? '<div class="lt-warn">' + esc(it.warn) + '</div>' : '')
         + (it.eg ? '<div class="lt-eg">e.g. ' + esc(it.eg) + '</div>' : '')
+        + (it.std ? '<div class="lt-std">' + it.std.map(n => '<button onclick="stdGoStandard(\'' + n + '\')" title="Open in ROC Study \u203a NERC Standards">' + n + ' \u2197</button>').join('') + '</div>' : '')
         + '</div></div>';
     });
   });
@@ -23483,7 +23689,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.54</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.57</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
