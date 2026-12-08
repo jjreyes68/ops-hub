@@ -1773,6 +1773,25 @@ body.dark .nerc-study-container{
 .gh-tier-row{display:flex;justify-content:center;gap:8px;margin-bottom:5px;}
 .gh-conn{display:flex;justify-content:center;height:16px;}
 .gh-node{border:1px solid;border-radius:8px;padding:7px 13px;cursor:pointer;text-align:center;font-family:var(--f);transition:all .15s;min-width:114px;}
+.gh-node.gh-has-ico{display:inline-flex;align-items:center;gap:9px;text-align:left;}
+.gh-ico{flex:0 0 auto;width:22px;height:22px;opacity:.95;}
+.gc-pick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 10px;}
+.gc-stage{max-width:900px;margin:0 auto;}
+.gc-n{cursor:default;transition:opacity .3s;}
+.gc-n.dim{opacity:.22;}
+.gc-n.src rect{stroke-width:2.2;}
+@keyframes gcRing{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.gc-ring{animation:gcRing .28s ease 4;}
+.gc-card{max-width:760px;margin:10px auto 0;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);}
+.gc-t{font-size:14px;font-weight:700;color:var(--text);}
+.gc-tier{display:inline-block;font-family:var(--m);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:5px;margin:5px 0 6px;}
+.gc-tier.rel{background:var(--rbg);color:var(--red);}
+.gc-tier.mkt{background:var(--abg);color:var(--amber);}
+.gc-tier.com{background:var(--bg3);color:var(--text2);border:1px solid var(--border);}
+.gc-tier.crd{background:var(--bbg);color:var(--blue);}
+.gc-tier.cmp{background:#efeafc;color:#5b4bb7;}
+.gc-do{font-size:13px;line-height:1.55;color:var(--text2);}
+.gc-do b{color:var(--text);}
 .gh-node:hover{opacity:.85;transform:translateY(-1px);}
 .gh-node-lbl{font-size:12px;font-weight:600;}
 .gh-node-sub{font-size:10px;margin-top:1px;opacity:.75;}
@@ -3753,6 +3772,45 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
 .fs-card.wide{grid-column:span 2;}
 .fs-card.full{grid-column:1/-1;}
 /* At the Desk: top-down operator scene */
+.hv-scan{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;max-width:900px;margin:0 auto 12px;padding:9px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);font-size:12.5px;color:var(--text2);}
+.hv-scan-h{font-family:var(--m);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);}
+.hv-scan b{margin-right:4px;}.hv-scan b.ok{color:var(--green);}.hv-scan b.bad{color:var(--red);}
+.hv-ev{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px;}
+.hv-intro{font-size:12.5px;color:var(--text2);text-align:center;max-width:640px;margin:0 auto 10px;line-height:1.5;}
+.hv-ctl{max-width:900px;margin:10px auto 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 12px;align-items:center;font-size:12.5px;color:var(--text2);}
+.hv-ctl .lbl{font-weight:700;color:var(--text);}
+.hv-sl{display:flex;align-items:center;gap:8px;}
+.hv-sl input[type=range]{flex:1;}
+.hv-sl small{font-family:var(--m);font-size:10px;color:var(--text3);}
+.hv-tg{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;color:var(--text);}
+.hv-steps{display:flex;gap:6px;flex-wrap:wrap;}
+.hv-note{max-width:900px;margin:12px auto 0;padding:11px 14px;border-left:3px solid var(--blue);background:var(--bbg);border-radius:0 8px 8px 0;font-size:13px;line-height:1.55;color:var(--text2);}
+.hv-note.bad{border-left-color:var(--red);background:var(--rbg);}
+.hv-note b{color:var(--text);}
+@media(max-width:640px){.hv-ctl{grid-template-columns:1fr;}}
+.fd-pick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px;}
+.fd-intro{font-size:12.5px;color:var(--text2);text-align:center;margin:0 auto 10px;max-width:620px;line-height:1.5;}
+.fd-mon{background:#0d1117;border:1px solid #2a3038;border-radius:10px;padding:10px 12px 8px;max-width:900px;margin:0 auto;}
+.fd-bar{display:flex;align-items:center;gap:10px;font-family:var(--m);font-size:11px;color:#8b949e;margin-bottom:4px;}
+.fd-bar b{color:#e6edf3;font-size:12px;}
+.fd-bar .fd-clk{margin-left:auto;color:#e6edf3;}
+.fd-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px;}
+@media(max-width:640px){.fd-tiles{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.fd-tile{background:#161b22;border:1px solid #2a3038;border-radius:6px;padding:6px 9px;transition:background .3s,border-color .3s;}
+.fd-tile i{display:block;font-style:normal;font-family:var(--m);font-size:9.5px;letter-spacing:.06em;color:#8b949e;text-transform:uppercase;}
+.fd-tile span{font-family:var(--m);font-size:16px;font-weight:700;color:#e6edf3;}
+.fd-tile.warn{background:#3a1d1d;border-color:#a33;}
+.fd-tile.warn span{color:#ff8b8b;}
+.fd-ctl{display:flex;gap:8px;justify-content:center;align-items:center;margin:10px 0 4px;}
+.fd-q{max-width:720px;margin:8px auto 0;}
+.fd-q-h{font-size:13px;font-weight:700;color:var(--text);text-align:center;margin-bottom:8px;}
+.fd-opts{display:flex;flex-direction:column;gap:6px;}
+.fd-opt{text-align:left;font-size:13px;padding:8px 12px;border-radius:8px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);cursor:pointer;}
+.fd-opt:hover{background:var(--bg3);}
+.fd-opt.right{border-color:var(--green);background:var(--gbg);color:var(--green);font-weight:700;}
+.fd-opt.wrong{border-color:var(--red);background:var(--rbg);color:var(--red);}
+.fd-ans{margin-top:10px;padding:11px 14px;border-left:3px solid var(--green);background:var(--gbg);border-radius:0 8px 8px 0;font-size:13px;line-height:1.55;color:var(--text2);}
+.fd-ans b{color:var(--text);}
 .wl-pick{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 14px;align-items:start;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);}
 .wl-row-l{font-size:12.5px;font-weight:700;color:var(--text);padding-top:6px;line-height:1.3;}
 .wl-row-l span{display:block;font-family:var(--m);font-size:10px;font-weight:500;color:var(--text3);margin-top:2px;}
@@ -5307,15 +5365,17 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
 
     <div id="vladder" class="roc-widget" style="display:none;">
       <div class="roc-w-hdr" onclick="rocWToggle(this)"><span class="roc-w-eyebrow">LEARN</span><span style="font-size:15px;">⚡</span>
-        <span class="roc-w-t">Voltage</span>
-        <span class="roc-w-s">pick a lesson</span><span class="roc-w-car">▾</span></div>
-      <div style="padding:14px 16px 0;">
+        <span class="roc-w-t">Hold the Voltage</span>
+        <span class="roc-w-s">keep the POI in band</span><span class="roc-w-car">▾</span></div>
+      <!-- The Voltage Band tab is retired (Hold the Voltage covers it); kept hidden so it can come back. -->
+      <div style="padding:14px 16px 0;display:none;">
         <div class="tmr-seg">
           <button class="tmr-seg-btn active" data-vl="band" onclick="vlTab('band',this)">The Voltage Band</button>
-          <button class="tmr-seg-btn" data-vl="flow" onclick="vlTab('flow',this)">Putting It Together</button>
+          <button class="tmr-seg-btn" data-vl="hold" onclick="vlTab('hold',this)">Hold the Voltage</button>
         </div>
       </div>
       <div style="padding:14px 16px;" id="vb-body"></div>
+      <div style="padding:14px 16px;display:none;" id="hv-body"></div>
       <div style="padding:14px 16px;" id="pw-body" style="display:none;">
         <div class="pw-intro">
           <p><strong>Think of the line out of your plant as a pipe.</strong> Everything you watch on shift is
@@ -5369,6 +5429,14 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
         <span class="roc-w-t">ADS vs AGC on the Clock</span>
         <span class="roc-w-s">two signals, two different clocks</span><span class="roc-w-car">▾</span></div>
       <div style="padding:14px 16px;" id="dt-body"></div>
+    </div>
+    <!-- FOLLOW THE DISPATCH — play an hour (HE 12) and work out why the plant
+         isn't tracking. Ties ADS steps, AGC, ramp, SOC limits and HE together. -->
+    <div id="fdisp" class="roc-widget" style="display:none;">
+      <div class="roc-w-hdr" onclick="rocWToggle(this)"><span class="roc-w-eyebrow">LEARN</span><span style="font-size:15px;">🎯</span>
+        <span class="roc-w-t">Follow the Dispatch</span>
+        <span class="roc-w-s">play an hour, find out why the plant isn&rsquo;t tracking</span><span class="roc-w-car">▾</span></div>
+      <div style="padding:14px 16px;" id="fd-body"></div>
     </div>
 
     <!-- ALARM TRIAGE -->
@@ -5590,10 +5658,18 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
         <div class="roc-w-hdr" onclick="ghToggleWidget()"><span class="roc-w-eyebrow">LEARN</span><span style="font-size:15px;">🗺️</span><span class="roc-w-t">Grid Entity Hierarchy</span><span class="roc-w-s">GOP → NERC · tap an entity</span><span id="gh-chevron" class="roc-w-car">▾</span></div>
         <div id="gh-widget-body" style="padding:14px 16px;">
           <div class="gh-wrap">
-            <div class="tmr-seg" style="margin-bottom:12px;"><button class="tmr-seg-btn active" onclick="ghTab(&quot;hierarchy&quot;,this)">Chain of authority</button><button class="tmr-seg-btn" onclick="ghTab(&quot;chains&quot;,this)">Commercial chain</button></div>
+            <div class="tmr-seg" style="margin-bottom:12px;"><button class="tmr-seg-btn active" onclick="ghTab(&quot;calls&quot;,this)">Who&rsquo;s calling?</button><button class="tmr-seg-btn" onclick="ghTab(&quot;hierarchy&quot;,this)">Chain of authority</button><button class="tmr-seg-btn" onclick="ghTab(&quot;chains&quot;,this)">Commercial chain</button></div>
+
+            <!-- WHO'S CALLING TAB -->
+            <div class="gh-panel active" id="gh-panel-calls">
+              <div class="gh-subtitle">A call comes in. Pick one and watch where it comes from, how much authority it carries, and what you do.</div>
+              <div class="gc-pick" id="gc-pick"></div>
+              <div id="gc-stage"></div>
+              <div id="gc-out"></div>
+            </div>
 
             <!-- HIERARCHY TAB -->
-            <div class="gh-panel active" id="gh-panel-hierarchy">
+            <div class="gh-panel" id="gh-panel-hierarchy">
               <div class="gh-subtitle">Tap any entity for its real-world role, authority, and mental model.</div>
               <div style="margin:0 0 12px;padding:8px 11px;border-left:3px solid var(--blue);background:var(--bbg);border-radius:0 7px 7px 0;font-size:11.5px;color:var(--text2);line-height:1.6;"><strong style="color:var(--text);">Boxes are roles, not companies.</strong> One company can hold several roles, and which one holds them <strong>depends on the site</strong>. For most of our CAISO sites the same organisation is the RC (as RC West), the ISO and the BA — three boxes, one phone number — but that is not a rule, and our SPP and ERCOT sites differ. The ranking below holds either way: ask which <em>role</em> an instruction comes from, not which company.</div>
               <div class="gh-tier"><button class="gh-node ghn-nerc" onclick="ghDetail('nerc')"><div class="gh-node-lbl">NERC</div><div class="gh-node-sub">North American regulator</div></button></div>
@@ -16383,7 +16459,122 @@ const GH_DATA = {
     mental:'"The PSE is your ticket agent. They book the flights (bids). You fly the plane (operate). If ATC reroutes you, the ticket agent\'s plan changes — not yours."'}
 };
 
+// ── Grid entities: pictures + "Who's calling?" ───────────────────────────────
+// 24×24 line icons, drawn with currentColor so they sit on any node colour.
+const GH_ICO = {
+  nerc:'M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18',
+  wecc:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
+  rc:'M2 4h20v12H2zM8 21h8M12 16v5M5 12l4-4 3 3 4-5 3 3',
+  caiso:'M12 3a9 9 0 1 0 0.01 0zM12 7v5l3 2',
+  ba:'M12 4v16M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z',
+  to:'M12 2l-5 20M12 2l5 20M8 10h8M6.5 16h11M5 6h14',
+  dp:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5',
+  pse:'M5 3h14v18H5zM12 6v12M14.5 9c0-1.2-1.1-1.8-2.5-1.8S9.5 7.8 9.5 9s5 1 5 2.8-1.1 2.2-2.5 2.2-2.5-.6-2.5-1.8',
+  go:'M3 8h18v12H3zM9 8V5h6v3M3 13h18',
+  gop:'M2 3h9v7H2zM13 3h9v7h-9zM12 14a2.5 2.5 0 1 0 .01 0M7 22c1-3 3-4 5-4s4 1 5 4',
+  field:'M4 15a8 8 0 0 1 16 0zM2 15h20v3H2zM12 7v4'
+};
+function ghIcoSvg(k, size, color){
+  return `<svg class="gh-ico" viewBox="0 0 24 24" width="${size||22}" height="${size||22}" fill="none" stroke="${color||'currentColor'}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${GH_ICO[k]}"/></svg>`;
+}
+function ghIconize(){
+  const map = { nerc:'nerc', wecc:'wecc', rc:'rc', caiso:'caiso', ba:'ba', to:'to', dp:'dp', pse:'pse', go:'go', gop:'gop' };
+  document.querySelectorAll('#gh-panel-hierarchy .gh-node').forEach(b => {
+    if (b.classList.contains('gh-has-ico')) return;
+    const k = [...b.classList].map(c => c.replace('ghn-', '')).find(c => map[c]); if (!k) return;
+    b.classList.add('gh-has-ico');
+    b.innerHTML = ghIcoSvg(map[k]) + '<span>' + b.innerHTML + '</span>';
+  });
+}
+// Nodes on the "Who's calling?" board: [id, label, sub, icon, colour, x, y]
+const GC_NODES = [
+  ['nerc','NERC / Regional','writes the rules','nerc','#534ab7',14,16],
+  ['rc','RC','wide-area eyes','rc','#185fa5',146,16],
+  ['iso','ISO','market + ADS','caiso','#0f6e56',278,16],
+  ['ba','BA','load = generation','ba','#1d9e75',410,16],
+  ['top','TOP','runs the wires','to','#3b6d11',542,16],
+  ['sc','SC (Tenaska)','bids + market','pse','#5f5e5a',110,156],
+  ['go','Owner (GO)','owns the asset','go','#854f0b',280,156],
+  ['field','Field tech','on site','field','#3b7cc4',450,156]
+];
+// [caller node, button label, title, tier class, tier text, what you do (HTML), playbook slug, GH_DATA key]
+const GC_CALLS = {
+  top:  ['top','TOP: open the breaker','TOP · Operating Instruction','rel','Reliability: follow it',
+         'Do it, and <b>repeat it back</b> before you act (COM-002). If you can’t, tell them <b>why, right away</b> (TOP-001). Capture what, start, stop and why.','operating-instruction','to'],
+  rc:   ['rc','RC: system emergency','RC · system emergency','rel','Highest operating authority',
+         'Usually reaches you <b>through your TOP or BA</b>. Whatever comes down from it outranks market and owner requests. Follow it, repeat it back, log it.','operating-instruction','rc'],
+  ba:   ['ba','BA: hold your output','BA · Operating Instruction','rel','Reliability: follow it',
+         'The BA keeps load and generation matched. An instruction from it is a reliability instruction: <b>follow it</b>, repeat it back, and tell them if you can’t.','operating-instruction','ba'],
+  ads:  ['iso','ISO: new ADS setpoint','ISO · ADS dispatch','mkt','Binding market instruction',
+         'Follow the 5-minute setpoint. If the plant can’t, <b>tell the SC</b> and work the Not Following ADS playbook.','not-following-ads','caiso'],
+  sc:   ['sc','SC: curtail, prices negative','SC · market curtailment','com','Commercial, not NERC',
+         'Follow it per the agreement. It’s a <b>business call</b>, not a reliability order, so it never overrides a TOP, BA or RC instruction.','', 'pse'],
+  go:   ['go','Owner: run harder','Owner · asks for more MW','com','Commercial, no grid authority',
+         'Owners own the plant, not the grid. They <b>can’t override</b> a TOP, RC or ISO instruction. Explain what you’re under and loop in your supervisor if they push.','', 'go'],
+  field:['field','Field tech: can I reset this?','Field tech · wants to reset a unit','crd','Coordination',
+         'Your call, by the <b>site SOP</b>. Check alarms first, agree who does what, and log it. Anything that changes what’s connected to the grid needs the TOP’s OK first.','units-off',''],
+  nerc: ['nerc','NERC / Regional: audit','NERC / Regional · audit','cmp','Compliance, not real time',
+         'They don’t call the desk on shift. They come later, through compliance, and <b>your logs are the evidence</b>. Good logs today are the audit tomorrow.','', 'nerc']
+};
+let gcCur = null, gcAnim = null;
+function gcInit(){
+  const pick = document.getElementById('gc-pick'); if (!pick || pick.childElementCount) return;
+  pick.innerHTML = Object.keys(GC_CALLS).map(k => `<button class="ad-sub" data-gc="${k}" onclick="gcCall('${k}')">${GC_CALLS[k][1]}</button>`).join('');
+  gcDraw();
+}
+function gcDraw(src){
+  const W = 124, H = 82, g = [];
+  g.push('<svg viewBox="0 0 680 430" style="display:block;width:100%;height:auto;">');
+  g.push('<text x="14" y="10" style="font-family:var(--m);font-size:9px;font-weight:700;letter-spacing:.08em;fill:var(--text3)">RELIABILITY + MARKET</text>');
+  g.push('<text x="110" y="150" style="font-family:var(--m);font-size:9px;font-weight:700;letter-spacing:.08em;fill:var(--text3)">COMMERCIAL + SITE</text>');
+  GC_NODES.forEach(([id, lab, sub, ico, col, x, y]) => {
+    const cls = 'gc-n' + (src ? (id === src ? ' src' : ' dim') : '');
+    g.push(`<g class="${cls}" id="gcn-${id}"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="10" fill="var(--bg2)" stroke="${col}" stroke-width="1.2"/>`
+      + `<g transform="translate(${x + W / 2 - 15},${y + 9}) scale(1.25)" stroke="${col}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${GH_ICO[ico]}"/></g>`
+      + `<text x="${x + W / 2}" y="${y + 56}" text-anchor="middle" style="font-family:var(--f);font-size:11.5px;font-weight:700;fill:var(--text)">${lab}</text>`
+      + `<text x="${x + W / 2}" y="${y + 70}" text-anchor="middle" style="font-family:var(--m);font-size:9px;fill:var(--text3)">${sub}</text></g>`);
+  });
+  // you
+  g.push('<g id="gcn-gop"><rect x="250" y="316" width="180" height="96" rx="12" fill="var(--abg)" stroke="var(--amber)" stroke-width="1.6"/>'
+    + `<g transform="translate(316,324) scale(2)" stroke="#854f0b" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${GH_ICO.gop}"/></g>`
+    + '<g id="gc-phone" style="transform-origin:406px 340px;transform-box:view-box;"><path d="M398 344q8-9 16 0l-2.5 4q-5.5-3-11 0z" fill="var(--red)"/></g>'
+    + '<text x="340" y="400" text-anchor="middle" style="font-family:var(--f);font-size:12px;font-weight:700;fill:var(--amber)">GOP: you, the ROC</text></g>');
+  g.push('<path id="gc-path" d="" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-dasharray="6 5"/><circle id="gc-dot" r="6" fill="var(--red)" style="display:none"/>');
+  g.push('</svg>');
+  document.getElementById('gc-stage').innerHTML = '<div class="gc-stage">' + g.join('') + '</div>';
+}
+function gcPathFor(id){
+  const n = GC_NODES.find(x => x[0] === id); const cx = n[5] + 62, by = n[6] + 82;
+  const gx = cx < 340 ? 318 : 362;
+  if (n[6] < 100) { const gut = cx < 340 ? 257 : 427; return `M${cx} ${by} V128 H${gut} V292 H${gx} V316`; }
+  return `M${cx} ${by} V292 H${gx} V316`;
+}
+function gcCall(k){
+  const c = GC_CALLS[k]; gcCur = k;
+  document.querySelectorAll('[data-gc]').forEach(b => b.classList.toggle('on', b.dataset.gc === k));
+  gcDraw(c[0]);
+  const pa = document.getElementById('gc-path'), dot = document.getElementById('gc-dot');
+  pa.setAttribute('d', gcPathFor(c[0])); const L = pa.getTotalLength(); dot.style.display = '';
+  cancelAnimationFrame(gcAnim); const t0 = performance.now();
+  (function step(t){
+    const u = Math.min(1, (t - t0) / 1000), pt = pa.getPointAtLength(L * u);
+    dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+    if (u < 1) gcAnim = requestAnimationFrame(step); else { const ph = document.getElementById('gc-phone'); if (ph) ph.classList.add('gc-ring'); }
+  })(t0);
+  const pb = c[6] && PB_PLAYBOOKS.find(x => x.slug === c[6]);
+  document.getElementById('gc-out').innerHTML = `<div class="gc-card"><div class="gc-t">${esc(c[2])}</div><span class="gc-tier ${c[3]}">${esc(c[4])}</span><div class="gc-do">${c[5]}</div>`
+    + '<div class="std-x" style="margin-top:8px;">'
+    + (pb ? `<button class="x-c" onclick="rocGoPlaybook('${pb.slug}')">Playbook · ${esc(pb.sheetTitle)} →</button>` : '')
+    + (c[7] && GH_DATA[c[7]] ? `<button onclick="ghDetail('${c[7]}')">More on the ${esc(GH_DATA[c[7]].name)} ↓</button>` : '')
+    + '</div></div>';
+}
+// Who's calling? is static markup, so fill it as soon as the page is up rather
+// than waiting for a topic change (the Grid card can be the first thing shown).
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { try { gcInit(); ghIconize(); } catch(e) {} });
+else setTimeout(() => { try { gcInit(); ghIconize(); } catch(e) {} }, 0);
 function ghTab(id, btn) {
+  if (id === 'calls') { try { gcInit(); } catch(e) {} }
+  if (id !== 'calls') { const b = document.getElementById('gh-detail-box'); if (b) b.style.display = 'none'; }
   document.querySelectorAll('.gh-panel').forEach(p=>p.classList.remove('active'));
   (btn.closest('.tmr-seg') || document).querySelectorAll('.tmr-seg-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('gh-panel-'+id).classList.add('active');
@@ -17026,6 +17217,229 @@ function wlRender(){
 // One picker for all scenarios: "At the desk" (walk through a call) and
 // "On the screen" (spot what's wrong) as two labeled rows, all visible at once.
 let wlCur = { t:'ad', k:'event' };
+// ── Follow the Dispatch (ROC Study › Dispatch › Learn) ───────────────────────
+// One simulated hour, HE 12 = 11:00 to 12:00, in half-minute steps. Each
+// scenario changes one thing; the SCADA tiles carry the clue (a tile turns red
+// when it's the giveaway). Guess the cause, then see the answer + playbook.
+const FD_ADS = [40,40,60,60,85,85,85,100,100,70,70,50];   // one target per 5-min interval
+const FD = {
+  ok:    { name:'Normal hour', site:'DEMO-S · Solar 120 MW', intro:'Warm-up. Each new ADS target arrives on the 5-minute mark; the plant ramps to it and holds. The short gap at each step is ramp time, not a problem.' },
+  local: { name:'Mystery 1', site:'DEMO-S · Solar 120 MW', intro:'The SC calls: your site isn\u2019t following dispatch. Play the hour and watch the tiles.',
+           opts:[['The PPC dropped to Local/Manual',1],['The ramp rate is set too low',0],['Irradiance dropped',0]],
+           why:'Mode flipped to <b>Local / Manual</b> at 11:20. From then on the setpoint changes but nothing reaches the units, so output freezes where it was.',
+           chk:'Mode in SCADA. Get it back to Remote/Auto (site SOP or field), tell the SC the site wasn’t following, log it.', pb:'not-following-ads', q:'d2' },
+  ramp:  { name:'Mystery 2', site:'DEMO-S · Solar 120 MW', intro:'Output is heading the right way every time, but never gets there. Why?',
+           opts:[['The setpoint isn’t reaching the plant',0],['The PPC is in Local/Manual',0],['The ramp rate is limiting it',1]],
+           why:'The ramp rate is only <b>3 MW/min</b>. A 25 MW step takes over 8 minutes, so the plant is still climbing when the next 5-minute target lands.',
+           chk:'Ramp rate setting in the PPC vs what’s registered. Curtailment or inverter limits can do the same.', q:'d5' },
+  noarr: { name:'Mystery 3', site:'DEMO-S · Solar 120 MW', intro:'ADS board shows new targets all hour. The plant is in Remote/Auto and sitting at 40 MW. Compare the tiles.',
+           opts:[['The ramp rate is limiting it',0],['The setpoint isn’t reaching the plant',1],['Not enough sun',0]],
+           why:'The ADS board moves but <b>SCADA setpoint</b> never leaves 40 MW. The plant is doing exactly what it was told; the new number just never arrived.',
+           chk:'ADS board: right Resource ID? SCADA: did the new setpoint land? Then comms to the site. If you can, run manual setpoints with the SC’s OK.', pb:'not-following-ads', q:'d2' },
+  cloud: { name:'Mystery 4', site:'DEMO-S · Solar 120 MW', intro:'Following fine, then from about 11:30 the plant can’t reach the target. Nothing in the controls changed.',
+           opts:[['The PPC is in Local/Manual',0],['Not enough sun: it’s resource-limited',1],['The setpoint isn’t reaching the plant',0]],
+           why:'<b>Irradiance</b> fell from about 900 to 420 W/m² at 11:30. The plant is making all it can; the target is above what the sun can give.',
+           chk:'Irradiance on this site and its neighbours before chasing the PPC. If units look fine for the sun, it’s not a control problem.' },
+  soc:   { name:'Mystery 5', site:'DEMO-B · BESS 100 MW · on AGC', intro:'A BESS awarded regulation. The orange line is the AGC signal. It tracks well, then stops. Why?',
+           opts:[['The AGC signal was lost',0],['The PPC is in Local/Manual',0],['State of charge hit its lower limit',1]],
+           why:'<b>SOC</b> drained to its 10% floor around 11:35. With nothing left to discharge it can’t follow the signal upward, even though controls and comms are fine.',
+           chk:'SOC vs limits. Tell the SC the site is SOC-limited; outage card only if they ask.', pb:'not-following-agc', q:'d6' },
+  agc:   { name:'Mystery 6', site:'DEMO-B · BESS 100 MW · on AGC', intro:'ADS board says AGC = Yes. The plant hits every 5-minute step but ignores the wiggle. Check the Mode tile.',
+           opts:[['The plant is in ADS-only mode, not following AGC',1],['State of charge hit a limit',0],['The ramp rate is limiting it',0]],
+           why:'The plant is running <b>ADS mode</b>: it follows the 5-minute basepoint, but not the AGC signal on top. With AGC = Yes on the board, it should be following the full signal.',
+           chk:'ADS board AGC flag vs plant control mode. Put the plant in AGC per the site procedure, tell the SC, log it.', pb:'not-following-agc', q:'d3' }
+};
+let fdK = 'ok', fdT = 60, fdTimer = null, fdGuess = null;
+// ── Hold the Voltage (ROC Study › Voltage › Learn) ───────────────────────────
+// Operator-level model, not a power-flow: POI kV = grid push + MVAR effect
+// (+ a tiny MW effect, so you can see MW barely matters) + cap/reactor steps.
+// AVR in auto moves MVAR to hold the 231 kV setpoint within ±40 MVAR.
+const HV = { SP:231, LO:228, HI:234, QMAX:40, KQ:0.12, KP:0.004, STEP:2.2 };
+const HV_EV = {
+  calm:  { label:'Calm',                     to:231,   note:'' },
+  night: { label:'Night: load drops',        to:235,   note:'<b>Load dropped.</b> Lightly loaded lines push voltage <b>up</b>. AVR answers by <b>absorbing</b> MVARs (power factor goes leading) and pulls it back to setpoint.' },
+  heat:  { label:'Hot afternoon: heavy load', to:226.5, note:'<b>Heavy load</b> drags voltage <b>down</b>. AVR <b>produces</b> MVARs (power factor goes lagging) to hold it up.' },
+  trip:  { label:'Nearby line trips',        to:221.5, note:'<b>A line nearby tripped</b> and voltage fell further than your plant can fix. AVR is at its MVAR limit and you’re still out of band: <b>call the TOP</b> and do what they direct. You only control your share.' }
+};
+let hvGrid = 231, hvTo = 231, hvQ = 0, hvCap = false, hvRx = false, hvHist = [], hvTimer = null, hvEv = 'calm', hvEvAt = 0, hvMan = false;
+function hvBuild(){
+  const el = document.getElementById('hv-body'); if (!el || el.childElementCount) return;
+  el.innerHTML = '<div class="hv-scan"><span class="hv-scan-h">Every scan</span>'
+    + '<span><b class="ok">In band</b> check AVR is in auto at the right setpoint.</span>'
+    + '<span><b class="bad">Out of band</b> call the TOP, do what they direct, log it.</span></div>'
+    + '<div class="hv-intro">You’re watching one site’s POI. Keep the blue line in the green band. Start with AVR in auto, pick an event, then try it yourself with AVR off.</div>'
+    + '<div class="hv-ev">' + Object.keys(HV_EV).map(k => `<button class="ad-sub" data-hv="${k}" onclick="hvEvent('${k}')">${HV_EV[k].label}</button>`).join('') + '</div>'
+    + '<div class="fd-mon"><div class="fd-bar"><b>DEMO-S · POI 230 kV</b><span>SCADA</span><span class="fd-clk">setpoint 231 kV · band 228–234</span></div><div id="hv-chart"></div><div class="fd-tiles" id="hv-tiles"></div></div>'
+    + '<div class="hv-ctl">'
+    +   '<span class="lbl">AVR</span><label class="hv-tg"><input type="checkbox" id="hv-auto" checked onchange="hvAuto()"> <span id="hv-auto-l">In auto: AVR moves MVARs for you</span></label>'
+    +   '<span class="lbl">MVAR (manual)</span><div class="hv-sl"><small>absorb</small><input type="range" id="hv-q" min="-40" max="40" step="1" value="0" disabled><small>produce</small></div>'
+    +   '<span class="lbl">MW output</span><div class="hv-sl"><input type="range" id="hv-p" min="0" max="120" step="5" value="100"><small id="hv-pv">100 MW</small></div>'
+    +   '<span class="lbl">Steps</span><div class="hv-steps"><button class="at-next" id="hv-cap" onclick="hvStep(\'cap\')">Cap bank: out</button><button class="at-next" id="hv-rx" onclick="hvStep(\'rx\')">Reactor: out</button></div>'
+    + '</div><div id="hv-note"></div>';
+  hvHist = []; for (let i = 0; i < 140; i++) hvHist.push(231);
+}
+function hvStart(){ hvBuild(); if (!hvTimer) hvTimer = setInterval(hvTick, 120); hvEvent(hvEv, true); }
+function hvStop(){ if (hvTimer) { clearInterval(hvTimer); hvTimer = null; } }
+function hvEvent(k, quiet){
+  hvEv = k; hvTo = HV_EV[k].to; hvEvAt = Date.now();
+  document.querySelectorAll('[data-hv]').forEach(b => b.classList.toggle('on', b.dataset.hv === k));
+  if (!quiet) { const n = document.getElementById('hv-note'); if (n) n.innerHTML = ''; }
+}
+function hvAuto(){
+  const on = document.getElementById('hv-auto').checked, q = document.getElementById('hv-q');
+  q.disabled = on; hvMan = !on;
+  document.getElementById('hv-auto-l').textContent = on ? 'In auto: AVR moves MVARs for you' : 'Off: you are the AVR now';
+  hvEvAt = Date.now() - 4000;   // show the AVR note straight away
+}
+function hvStep(w){
+  if (w === 'cap') { hvCap = !hvCap; if (hvCap) hvRx = false; } else { hvRx = !hvRx; if (hvRx) hvCap = false; }
+  document.getElementById('hv-cap').textContent = 'Cap bank: ' + (hvCap ? 'IN' : 'out');
+  document.getElementById('hv-rx').textContent = 'Reactor: ' + (hvRx ? 'IN' : 'out');
+}
+function hvTick(){
+  const body = document.getElementById('hv-body');
+  if (!body || body.style.display === 'none' || !body.offsetParent) { hvStop(); return; }
+  hvGrid += (hvTo - hvGrid) * 0.06 + (Math.random() - 0.5) * 0.15;
+  const auto = document.getElementById('hv-auto').checked, P = +document.getElementById('hv-p').value, qEl = document.getElementById('hv-q');
+  document.getElementById('hv-pv').textContent = P + ' MW';
+  const base = hvGrid + P * HV.KP + (hvCap ? HV.STEP : 0) - (hvRx ? HV.STEP : 0);
+  if (auto) { const need = (HV.SP - base) / HV.KQ; hvQ += (Math.max(-HV.QMAX, Math.min(HV.QMAX, need)) - hvQ) * 0.25; qEl.value = Math.round(hvQ); }
+  else hvQ = +qEl.value;
+  const V = base + hvQ * HV.KQ; hvHist.push(V); if (hvHist.length > 140) hvHist.shift();
+  const out = V < HV.LO || V > HV.HI, atLim = Math.abs(hvQ) >= HV.QMAX - 0.5;
+  const pf = P / (Math.sqrt(P * P + hvQ * hvQ) || 1);
+  document.getElementById('hv-tiles').innerHTML = [
+    ['POI voltage', V.toFixed(1) + ' kV', out],
+    ['Your MVAR', (hvQ >= 0 ? '+' : '') + Math.round(hvQ) + (atLim ? ' · LIMIT' : ''), atLim],
+    ['Power factor', pf.toFixed(3) + (Math.abs(hvQ) < 1 ? '' : hvQ > 0 ? ' lag' : ' lead'), false],
+    ['AVR', auto ? 'Auto' : 'MANUAL', !auto]
+  ].map(([l, v, w]) => `<div class="fd-tile${w ? ' warn' : ''}"><i>${l}</i><span>${v}</span></div>`).join('');
+  hvChart();
+  // a short "what happened" once the event has had time to play out
+  const n = document.getElementById('hv-note');
+  if (n && Date.now() - hvEvAt > 3500) {
+    let html = '', bad = false, pb = [];
+    if (!auto) { html = '<b>AVR is off, so you’re the AVR.</b> Every move the grid makes, you have to chase with MVARs by hand. That’s why VAR-002 wants AVR in auto, and why an AVR status change means <b>notifying the TOP within 30 minutes</b>.'; bad = true; pb.push('avr'); }
+    else if (HV_EV[hvEv].note && (hvEv !== 'trip' || out)) { html = HV_EV[hvEv].note; bad = out; }
+    if (out) pb.push('voltage');
+    if (html && auto && P <= 30 && !out) html += ' <span style="color:var(--text3);">(Notice MW barely moved the voltage. MVARs do the work.)</span>';
+    const btns = pb.map(sl => { const x = PB_PLAYBOOKS.find(y => y.slug === sl); return x ? `<button class="x-c" onclick="rocGoPlaybook('${sl}')">Playbook · ${esc(x.sheetTitle)} →</button>` : ''; }).join('');
+    const want = html ? `<div class="hv-note${bad ? ' bad' : ''}">${html}${btns ? '<div class="std-x" style="margin-top:8px;">' + btns + '</div>' : ''}</div>` : '';
+    if (n.dataset.k !== want) { n.innerHTML = want; n.dataset.k = want; }
+  }
+}
+function hvChart(){
+  const X0 = 46, X1 = 666, Y0 = 10, Y1 = 160, lo = 220, hi = 240, y = v => Y1 - (Y1 - Y0) * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo);
+  let g = `<rect x="${X0}" y="${y(HV.HI)}" width="${X1 - X0}" height="${y(HV.LO) - y(HV.HI)}" fill="rgba(46,160,67,.16)"/>`;
+  [220, 228, 231, 234, 240].forEach(v => g += `<text x="${X0 - 6}" y="${y(v) + 3}" text-anchor="end" style="font-family:var(--m);font-size:9.5px;fill:#6e7681">${v}</text>`);
+  g += `<line x1="${X0}" y1="${y(HV.SP)}" x2="${X1}" y2="${y(HV.SP)}" stroke="#6e7681" stroke-dasharray="3 3"/>`;
+  g += `<text x="${X1}" y="${y(HV.HI) - 4}" text-anchor="end" style="font-family:var(--m);font-size:9.5px;fill:#3fb950">in band</text>`;
+  const d = hvHist.map((v, i) => (i ? 'L' : 'M') + (X0 + (X1 - X0) * i / 139).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+  g += `<path d="${d}" fill="none" stroke="#5aa9ff" stroke-width="2.4"/>`;
+  document.getElementById('hv-chart').innerHTML = '<svg viewBox="0 0 680 168" style="display:block;width:100%;height:auto;">' + g + '</svg>';
+}
+function fdSim(k){
+  const out = []; let mw = 40, soc = 30;
+  for (let i = 0; i <= 120; i++) {
+    const m = i / 2, iv = Math.min(11, Math.floor(m / 5)), base = FD_ADS[iv];
+    const agcSig = 45 + 22 * Math.sin(m / 2.1) + 9 * Math.sin(m / 0.8);
+    let sig = (k === 'soc' || k === 'agc') ? (k === 'agc' ? base * 0.6 + 12 * Math.sin(m / 1.3) + 6 * Math.sin(m / 0.55) : agcSig) : base;
+    let rx = sig, ramp = k === 'ramp' ? 3 : (k === 'soc' || k === 'agc') ? 25 : 10, mode = 'Remote / Auto', irr = 900, cap = 120;
+    if (k === 'local' && m >= 20) mode = 'Local / Manual';
+    if (k === 'noarr') rx = 40;
+    if (k === 'cloud') { irr = m < 30 ? 900 : m < 32 ? 900 - 240 * (m - 30) : 420; cap = 120 * irr / 1000 * 0.98; }
+    if (k === 'agc') { mode = 'Remote / ADS only'; rx = base * 0.6; }
+    let tgt = Math.min(rx, cap);
+    if (mode === 'Local / Manual') tgt = mw;
+    if (k === 'soc') { if (soc <= 10.05) { soc = 10; tgt = Math.min(tgt, 0); } }
+    const st = ramp * 0.5; mw += Math.max(-st, Math.min(st, tgt - mw));
+    if (k === 'soc') soc = Math.max(10, soc - Math.max(0, mw) / 150);
+    out.push({ m, sig, rx, mw, mode, irr, soc });
+  }
+  return out;
+}
+function fdTiles(k, p){
+  const mw = v => Math.round(v) + ' MW';
+  const t = [['ADS board', mw(p.sig), false], ['Actual', mw(p.mw), false], ['Mode', p.mode, p.mode !== 'Remote / Auto']];
+  if (k === 'soc') { t[0][0] = 'AGC signal'; t.push(['SOC', Math.round(p.soc) + ' %', p.soc <= 12]); }
+  else if (k === 'agc') { t[0][0] = 'Signal (ADS+AGC)'; t.push(['AGC flag', 'Yes', false]); }
+  else if (k === 'noarr') t.push(['SCADA setpoint', mw(p.rx), Math.abs(p.rx - p.sig) > 1]);
+  else if (k === 'cloud') t.push(['Irradiance', Math.round(p.irr) + ' W/m²', p.irr < 600]);
+  else t.push(['Ramp rate', (k === 'ramp' ? 3 : 10) + ' MW/min', false]);
+  return t;
+}
+function fdChart(S, t){
+  const X0 = 46, X1 = 666, Y0 = 16, Y1 = 176, MAX = 120, xs = m => X0 + (X1 - X0) * m / 60, ys = v => Y1 - (Y1 - Y0) * Math.max(0, Math.min(MAX, v)) / MAX;
+  let g = '';
+  for (let m = 0; m <= 60; m += 5) g += `<line x1="${xs(m)}" y1="${Y0}" x2="${xs(m)}" y2="${Y1}" stroke="#222831" stroke-width="1"/>`
+    + `<text x="${xs(m)}" y="${Y1 + 15}" text-anchor="middle" style="font-family:var(--m);font-size:9.5px;fill:#6e7681">${m === 0 ? '11:00' : m === 60 ? '12:00' : ':' + String(m).padStart(2, '0')}</text>`;
+  [0, 40, 80, 120].forEach(v => g += `<line x1="${X0}" y1="${ys(v)}" x2="${X1}" y2="${ys(v)}" stroke="#1a1f26" stroke-width="1"/><text x="${X0 - 6}" y="${ys(v) + 3}" text-anchor="end" style="font-family:var(--m);font-size:9.5px;fill:#6e7681">${v}</text>`);
+  const v = S.filter(p => p.m <= t), path = f => v.map((p, i) => (i ? 'L' : 'M') + xs(p.m).toFixed(1) + ' ' + ys(f(p)).toFixed(1)).join('');
+  const stepped = !(fdK === 'soc' || fdK === 'agc');
+  g += `<path d="${path(p => p.sig)}" fill="none" stroke="#e0a03a" stroke-width="2" ${stepped ? 'stroke-dasharray="5 3"' : ''}/>`;
+  g += `<path d="${path(p => p.mw)}" fill="none" stroke="#5aa9ff" stroke-width="2.4"/>`;
+  if (t < 60) g += `<line x1="${xs(t)}" y1="${Y0}" x2="${xs(t)}" y2="${Y1}" stroke="#8b949e" stroke-width="1"/>`;
+  g += `<text x="${X0}" y="10" style="font-family:var(--m);font-size:9.5px;fill:#e0a03a">${stepped ? '┄ ADS setpoint' : '— ' + (fdK === 'agc' ? 'ADS + AGC signal' : 'AGC signal')}</text>`
+     + `<text x="${X0 + 150}" y="10" style="font-family:var(--m);font-size:9.5px;fill:#5aa9ff">— Actual MW</text>`
+     + `<text x="${X1}" y="10" text-anchor="end" style="font-family:var(--m);font-size:9.5px;fill:#6e7681">HE 12 = 11:00–12:00</text>`;
+  return '<svg viewBox="0 0 680 196" style="display:block;width:100%;height:auto;">' + g + '</svg>';
+}
+function fdRender(){
+  const el = document.getElementById('fd-body'); if (!el) return;
+  const d = FD[fdK];
+  el.innerHTML = '<div class="hv-scan"><span class="hv-scan-h">Two signals</span>'
+    + '<span><b style="color:#d98c1f;">ADS</b> new target every 5 min, then it holds. Economics.</span>'
+    + '<span><b style="color:var(--blue);">AGC</b> moves every few seconds, never settles. Reliability, only when awarded.</span></div>'
+    + '<div class="fd-pick">' + Object.keys(FD).map(k => `<button class="ad-sub${k === fdK ? ' on' : ''}" onclick="fdPick('${k}')">${FD[k].name}</button>`).join('') + '</div>'
+    + `<div class="fd-intro">${esc(d.intro)}</div>`
+    + `<div class="fd-mon"><div class="fd-bar"><b>${esc(d.site)}</b><span>SCADA</span><span class="fd-clk" id="fd-clk"></span></div><div id="fd-chart"></div><div class="fd-tiles" id="fd-tiles"></div></div>`
+    + '<div class="fd-ctl"><button class="at-next" id="fd-play" onclick="fdPlay()">▶ Play HE 12</button><button class="at-next" onclick="fdEnd()">Skip to 12:00</button></div>'
+    + '<div class="fd-q" id="fd-q"></div>';
+  fdDraw();
+}
+function fdDraw(){
+  const S = fdSim(fdK), p = S[Math.min(120, Math.round(fdT * 2))];
+  const c = document.getElementById('fd-chart'); if (!c) return;
+  c.innerHTML = fdChart(S, fdT);
+  document.getElementById('fd-tiles').innerHTML = fdTiles(fdK, p).map(([l, v, w]) => `<div class="fd-tile${w ? ' warn' : ''}"><i>${l}</i><span>${v}</span></div>`).join('');
+  document.getElementById('fd-clk').textContent = fdT >= 60 ? '12:00' : '11:' + String(Math.floor(fdT)).padStart(2, '0');
+  fdQuestion();
+}
+function fdQuestion(){
+  const q = document.getElementById('fd-q'), d = FD[fdK]; if (!q) return;
+  if (!d.opts) { q.innerHTML = ''; return; }
+  if (fdT < 60 && fdGuess === null) { q.innerHTML = '<div class="fd-q-h" style="font-weight:500;color:var(--text3);">Watch the tiles. Your guess unlocks at 12:00.</div>'; return; }
+  const pb = d.pb && PB_PLAYBOOKS.find(x => x.slug === d.pb);
+  q.innerHTML = '<div class="fd-q-h">What’s going on?</div><div class="fd-opts">'
+    + d.opts.map(([t, ok], i) => `<button class="fd-opt${fdGuess === null ? '' : ok ? ' right' : i === fdGuess ? ' wrong' : ''}" onclick="fdAnswer(${i})" ${fdGuess !== null ? 'disabled' : ''}>${esc(t)}</button>`).join('') + '</div>'
+    + (fdGuess === null ? '' : `<div class="fd-ans">${d.opts[fdGuess][1] ? '<b>Right.</b> ' : '<b>Not quite.</b> '}${d.why}<div style="margin-top:6px;"><b>Check:</b> ${esc(d.chk)}</div>`
+      + '<div class="std-x" style="margin-top:8px;">'
+      + (pb ? `<button class="x-c" onclick="rocGoPlaybook('${pb.slug}')">Playbook · ${esc(pb.sheetTitle)} →</button>` : '')
+      + (d.q ? `<button class="x-q" onclick="fdGoQ('${d.q}')">Practice question →</button>` : '')
+      + '</div></div>');
+}
+function fdAnswer(i){ if (fdGuess !== null) return; fdGuess = i; fdQuestion(); }
+function fdStop(){ if (fdTimer) { clearInterval(fdTimer); fdTimer = null; } const b = document.getElementById('fd-play'); if (b) b.textContent = '▶ Play HE 12'; }
+function fdPick(k){ fdStop(); fdK = k; fdGuess = null; fdT = FD[k].opts ? 0 : 60; fdRender(); }
+function fdEnd(){ fdStop(); fdT = 60; fdDraw(); }
+function fdPlay(){
+  if (fdTimer) { fdStop(); return; }
+  if (fdT >= 60) { fdT = 0; fdGuess = null; }
+  document.getElementById('fd-play').textContent = '⏸ Pause';
+  fdTimer = setInterval(() => {
+    if (!document.getElementById('fd-chart') || document.getElementById('fdisp').style.display === 'none') { fdStop(); return; }
+    fdT = Math.min(60, fdT + 0.5); fdDraw(); if (fdT >= 60) fdStop();
+  }, 140);
+}
+// Practice tab, scrolled to the related question
+function fdGoQ(qid){
+  try { rsTab('practice'); } catch(e) {}
+  setTimeout(() => {
+    const r = document.querySelector('[data-qid="' + qid + '"]'); if (!r) return;
+    r.scrollIntoView({ behavior:'smooth', block:'center' });
+    r.classList.add('std-flash'); setTimeout(() => r.classList.remove('std-flash'), 2200);
+  }, 200);
+}
 function wlPickRender(){
   const el = document.getElementById('wl-pick'); if (!el) return;
   const chip = (on, click, label) => `<button class="ad-sub${on ? ' on' : ''}" onclick="${click}">${label}</button>`;
@@ -17456,15 +17870,26 @@ function pwRender(presetNote){
 // Two voltage lessons in one card so the section is not two tall stacks.
 function vlTab(which, btn){
   document.querySelectorAll('[data-vl]').forEach(b => b.classList.toggle('active', b === btn));
+  if (which === 'band') { try { vbRenderBand(); } catch(e) {} }
   const band = document.getElementById('vb-body'), flow = document.getElementById('pw-body');
   if (band) band.style.display = which === 'band' ? '' : 'none';
   if (flow) flow.style.display = which === 'flow' ? '' : 'none';
   if (which === 'flow') pwRender();
+  const hold = document.getElementById('hv-body');
+  if (hold) hold.style.display = which === 'hold' ? '' : 'none';
+  if (which === 'hold') hvStart(); else hvStop();
 }
 
 function vbRender(){
+  // Hold the Voltage is the whole lesson now; the old band view stays hidden.
+  const hb = document.querySelector('[data-vl="hold"]');
+  try { vlTab('hold', hb); } catch(e) {}
+  return;
+}
+function vbRenderBand(){
   // the band lesson leads; the flow lesson waits behind its tab
   const fl = document.getElementById('pw-body'); if (fl) fl.style.display = 'none';
+  const hv = document.getElementById('hv-body'); if (hv && hv.style.display === 'none') hvStop();
   const el = document.getElementById('vb-body'); if (!el || el.childElementCount) return;
   const tower = x => '<g stroke="#4a7fb5" stroke-width="1.6" fill="none">'
     + '<path d="M' + (x+10) + ',96 L' + (x+16) + ',46 L' + (x+22) + ',96"/>'
@@ -18177,7 +18602,8 @@ function rocWidgets(f){
   show('scadasim',  f === 'operations', wlRender);
   show('smon',      f === 'procedures', smRender);
   show('vladder',   f === 'voltage',  vbRender);
-  show('dtimeline', f === 'dispatch', dtRender);
+  show('dtimeline', false, dtRender);   // retired: Follow the Dispatch covers ADS vs AGC; kept for easy return
+  show('fdisp',     f === 'dispatch', fdRender);
   show('atriage',   f === 'scada',    atRender);
 }
 
@@ -18358,6 +18784,8 @@ function rsTab(t){
   const w = document.getElementById('roc-wrap'); if (!w) return;
   w.classList.toggle('rs-tab-learn', t === 'learn'); w.classList.toggle('rs-tab-practice', t !== 'learn');
   document.querySelectorAll('#rs-tabs button').forEach(b => b.classList.toggle('on', b.dataset.rt === t));
+  // Hold the Voltage pauses while hidden; pick it back up when Learn is shown
+  if (t === 'learn') setTimeout(() => { try { const h = document.getElementById('hv-body'); if (h && h.style.display !== 'none' && h.offsetParent) hvStart(); } catch(e) {} }, 0);
 }
 function rsCounts(qs){
   let g = 0, r = 0, m = 0; qs.forEach(q => { const p = rocProgress[q.id]; if (p === 'got-it') g++; else if (p === 'review-it') r++; else if (p === 'missed') m++; });
@@ -18407,6 +18835,7 @@ function rocSetFilter(f, btn) {
   // Show/hide topic-specific widgets based on filter
   const ghWidget = document.getElementById('gh-widget-container');
   if (ghWidget) ghWidget.style.display = f === 'grid' ? 'block' : 'none';
+  if (f === 'grid') { try { gcInit(); ghIconize(); } catch(e) {} }
   const sldWidget = document.getElementById('sld-widget-container');
   if (sldWidget) sldWidget.style.display = f === 'plant' ? 'block' : 'none';
   const pmapWidget = document.getElementById('pmap-widget-container');
@@ -22936,12 +23365,25 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.58';
+const APP_VERSION = 'v5.64';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-08k', v:'v5.64', date:'Dec 8', title:'Who\u2019s calling? loads right away', items:[
+    ['Fixed','Who\u2019s calling? no longer sits empty for a few seconds when ROC Study opens on Grid Entities',null]]},
+  {id:'2026-12-08j', v:'v5.63', date:'Dec 8', title:'Grid entities: Who\u2019s calling?', items:[
+    ['New','ROC Study \u203a Grid Entities: Who\u2019s calling? Pick an incoming call, watch it reach your desk, see its authority and what to do',null],
+    ['Changed','Chain of authority boxes now carry a picture for each entity',null]]},
+  {id:'2026-12-08i', v:'v5.62', date:'Dec 8', title:'Dispatch: one lesson', items:[
+    ['Changed','Dispatch Learn is now just Follow the Dispatch, with a Two signals line on top (ADS vs AGC)',null]]},
+  {id:'2026-12-08h', v:'v5.61', date:'Dec 8', title:'Voltage: one lesson', items:[
+    ['Changed','Voltage Learn is now just Hold the Voltage, with an Every scan line on top (in band vs out of band)',null]]},
+  {id:'2026-12-08g', v:'v5.60', date:'Dec 8', title:'Hold the Voltage', items:[
+    ['New','ROC Study \u203a Voltage: Hold the Voltage replaces the hose lesson. Keep the POI in band through grid events, with AVR in auto or by hand, plus cap bank and reactor steps',null]]},
+  {id:'2026-12-08f', v:'v5.59', date:'Dec 8', title:'Follow the Dispatch', items:[
+    ['New','ROC Study \u203a Dispatch: play an hour (HE 12) and work out why the plant isn\u2019t tracking. 6 mysteries: Local mode, ramp limit, setpoint not arriving, low sun, SOC floor, AGC not followed',null]]},
   {id:'2026-12-08e', v:'v5.58', date:'Dec 8', title:'Watch & Learn: one picker', items:[
     ['Changed','Watch & Learn shows all 7 scenarios in one picker: At the desk and On the screen rows',null]]},
   {id:'2026-12-08d', v:'v5.57', date:'Dec 8', title:'Shared reminder banner clears everywhere', items:[
@@ -23707,7 +24149,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.58</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.64</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
