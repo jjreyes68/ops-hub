@@ -3753,6 +3753,11 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
 .fs-card.wide{grid-column:span 2;}
 .fs-card.full{grid-column:1/-1;}
 /* At the Desk: top-down operator scene */
+.wl-pick{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 14px;align-items:start;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);}
+.wl-row-l{font-size:12.5px;font-weight:700;color:var(--text);padding-top:6px;line-height:1.3;}
+.wl-row-l span{display:block;font-family:var(--m);font-size:10px;font-weight:500;color:var(--text3);margin-top:2px;}
+.wl-row-c{display:flex;flex-wrap:wrap;gap:6px;}
+@media(max-width:640px){.wl-pick{grid-template-columns:1fr;gap:4px;}.wl-row-c{margin-bottom:8px;}}
 .ad-subs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;}
 .ad-sub{border:1px solid var(--border2);background:var(--bg2);color:var(--text2);border-radius:16px;padding:6px 16px;
   font-family:var(--f);font-size:13px;font-weight:600;cursor:pointer;}
@@ -5270,14 +5275,11 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
         <span class="roc-w-t">Watch &amp; Learn</span>
         <span class="roc-w-s">see it at the desk, then on the screen</span><span class="roc-w-car">▾</span></div>
       <div style="padding:14px 16px 0;">
-        <div class="tmr-seg">
-          <button class="tmr-seg-btn active" data-wl="ad" onclick="wlTab('ad',this)">At the Desk</button>
-          <button class="tmr-seg-btn" data-wl="ss" onclick="wlTab('ss',this)">What Does It Look Like?</button>
-        </div>
+        <div id="wl-pick" class="wl-pick"></div>
       </div>
       <div style="padding:14px 16px;" id="ad-pane"></div>
       <div style="padding:14px 16px;display:none;" id="ss-pane">
-        <div class="tmr-seg" style="margin-bottom:12px;" id="ss-tabs"></div>
+        <div class="tmr-seg" style="display:none;" id="ss-tabs"></div>
         <div id="ss-screen"></div>
         <div id="ss-detail" class="ss-detail" style="display:none;"></div>
         <div id="ss-answer" class="ss-answer"></div>
@@ -16959,6 +16961,8 @@ function ssRender(){
     `<button class="ss-reveal" onclick="ssReveal()">What is going on here?</button>`;
 }
 function ssGo(i){ ssPick = i; ssRender(); }
+function wlGoDesk(k){ document.getElementById('ss-pane').style.display = 'none'; const ad = document.getElementById('ad-pane'); if (ad) ad.style.display = ''; adStart(k); }
+function wlGoScreen(i){ wlTab('ss'); ssGo(i); wlCur = { t:'ss', k:i }; wlPickRender(); }
 // Trend shape per tile. The shape tells the same story as the value: a flat line
 // under a setpoint step, a ~6 s swing, a pulse for live comms. Values never move.
 const SS_TRENDS = [
@@ -17015,15 +17019,27 @@ async function ssLive(){
 // Watch & Learn: What Does It Look Like? + At the Desk (Ops Q9 pr9, Q10 op17).
 // At the Desk leads; What Does It Look Like? renders behind its tab.
 function wlRender(){
-  ssRender();
+  ssRender(); wlPickRender();
   const ad = document.getElementById('ad-pane');
   if (!adBuilt && ad && ad.style.display !== 'none') adStart('event');
 }
+// One picker for all scenarios: "At the desk" (walk through a call) and
+// "On the screen" (spot what's wrong) as two labeled rows, all visible at once.
+let wlCur = { t:'ad', k:'event' };
+function wlPickRender(){
+  const el = document.getElementById('wl-pick'); if (!el) return;
+  const chip = (on, click, label) => `<button class="ad-sub${on ? ' on' : ''}" onclick="${click}">${label}</button>`;
+  el.innerHTML =
+      '<div class="wl-row-l">\uD83C\uDFA7 At the desk<span>walk through a call</span></div><div class="wl-row-c">'
+    + Object.keys(AD).map(x => chip(wlCur.t === 'ad' && wlCur.k === x, `wlGoDesk('${x}')`, AD[x].name)).join('') + '</div>'
+    + '<div class="wl-row-l">\uD83D\uDDA5\uFE0F On the screen<span>spot what\u2019s wrong</span></div><div class="wl-row-c">'
+    + SS_SCENARIOS.map((x, i) => chip(wlCur.t === 'ss' && wlCur.k === i, `wlGoScreen(${i})`, x.name)).join('') + '</div>';
+}
 function wlTab(which, btn){
-  document.querySelectorAll('[data-wl]').forEach(b => b.classList.toggle('active', b === btn));
+  if (which === 'ad') { const ad = document.getElementById('ad-pane'); if (ad) ad.style.display = ''; }
   document.getElementById('ss-pane').style.display = which === 'ss' ? '' : 'none';
   document.getElementById('ad-pane').style.display = which === 'ad' ? '' : 'none';
-  if (which === 'ad') { if (!adBuilt) adStart('event'); } else adStop();
+  if (which === 'ad') { if (!adBuilt) adStart('event'); else { wlCur = { t:'ad', k:adK }; wlPickRender(); } } else adStop();
 }
 // Monitors: L log / Teams, C SCADA, R weather / market. Beats act out each bullet
 // of the bank answer, word for word, so the scene and the answer cannot drift.
@@ -17201,8 +17217,8 @@ function adStart(k){
   adStop(); adK = k; adI = 0; adPose = null; adMons = {}; adOp2 = false;
   const el = document.getElementById('ad-pane'); if (!el) return;
   const d = AD[k];
-  el.innerHTML = '<div class="ad-subs">' + Object.keys(AD).map(x => `<button class="ad-sub${x === k ? ' on' : ''}" onclick="adStart('${x}')">${AD[x].name}</button>`).join('') + '</div>'
-    + `<div class="ad-intro">${d.intro}</div>`
+  wlCur = { t:'ad', k:k }; try { wlPickRender(); } catch(e) {}
+  el.innerHTML = `<div class="ad-intro">${d.intro}</div>`
     + `<div class="ad-stage">${adSceneSVG()}</div>`
     + '<div class="ad-q" id="ad-q"></div>'
     + '<div class="ad-cap" id="ad-cap"></div>'
@@ -22920,12 +22936,14 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.57';
+const APP_VERSION = 'v5.58';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-08e', v:'v5.58', date:'Dec 8', title:'Watch & Learn: one picker', items:[
+    ['Changed','Watch & Learn shows all 7 scenarios in one picker: At the desk and On the screen rows',null]]},
   {id:'2026-12-08d', v:'v5.57', date:'Dec 8', title:'Shared reminder banner clears everywhere', items:[
     ['Fixed','When someone dismisses a shared reminder, the banner now closes on every screen, not just theirs',null]]},
   {id:'2026-12-08c', v:'v5.56', date:'Dec 8', title:'Clearer compliance clocks', items:[
@@ -23689,7 +23707,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.57</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.58</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
