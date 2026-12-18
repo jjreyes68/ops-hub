@@ -3788,6 +3788,16 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
 .hv-note.bad{border-left-color:var(--red);background:var(--rbg);}
 .hv-note b{color:var(--text);}
 @media(max-width:640px){.hv-ctl{grid-template-columns:1fr;}}
+.ns-ms{cursor:pointer}.ns-ms:hover{opacity:.8}.ns-ms.on circle{stroke-width:3}
+.ns-calls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:900px;margin:12px auto 0;}
+@media(max-width:700px){.ns-calls{grid-template-columns:1fr;}}
+.ns-call{border:1px solid var(--border);border-radius:10px;background:var(--bg2);padding:10px 13px;font-size:12.5px;line-height:1.55;color:var(--text2);}
+.ns-call h4{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--text);}
+.ns-call ul{margin:4px 0 0;padding-left:18px;}
+.ns-call.roc{border-color:var(--amber);background:var(--abg);}
+.ns-call.roc h4{color:var(--amber);}
+.ns-tag{display:inline-block;font-family:var(--m);font-size:10px;font-weight:700;padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:1px;}
+.ns-tag.c{background:var(--bbg);color:var(--blue);}.ns-tag.m{background:var(--gbg);color:var(--green);}
 .fd-pick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px;}
 .fd-intro{font-size:12.5px;color:var(--text2);text-align:center;margin:0 auto 10px;max-width:620px;line-height:1.5;}
 .fd-mon{background:#0d1117;border:1px solid #2a3038;border-radius:10px;padding:10px 12px 8px;max-width:900px;margin:0 auto;}
@@ -5477,6 +5487,7 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
         <button class="tmr-seg-btn" data-dia="fiso"  onclick="diaTab('fiso',this)">Feeder isolation</button>
         <button class="tmr-seg-btn" data-dia="setp"  onclick="diaTab('setp',this)">Setpoint path</button>
         <button class="tmr-seg-btn" data-dia="comm"  onclick="diaTab('comm',this)">Comms path</button>
+        <button class="tmr-seg-btn" data-dia="ns"    onclick="diaTab('ns',this)">New site milestones</button>
       </div>
     </div>
 
@@ -5612,6 +5623,10 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
         <svg viewBox="0 0 680 306" style="display:block;width:100%;max-width:900px;height:auto;margin:6px auto 10px;"><defs><marker id="spA" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#8b93a1"/></marker><marker id="spB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#d98c1f"/></marker></defs><text x="10" y="18" style="font-family:var(--m);font-size:9px;font-weight:700;letter-spacing:.09em;fill:var(--text3)">MARKET LANE · EVERY 5 MIN</text><g id="sp-mkt" class="sp-hit" onclick="spPick('mkt')"><circle class="sp-ring" cx="70" cy="70" r="28"/><circle cx="70" cy="60" r="9" fill="#7f77dd"/><path d="M52 88q18-22 36 0z" fill="#7f77dd"/><text x="70" y="116" style="font-family:var(--f);font-size:10.5px;font-weight:700;fill:var(--text)" text-anchor="middle">Marketer</text><text x="70" y="128" style="font-family:var(--m);font-size:8.5px;fill:var(--text3)" text-anchor="middle">sets strategy</text></g><line x1="102" y1="70" x2="150" y2="70" style="stroke:#8b93a1;stroke-width:1.4;fill:none;marker-end:url(#spA)"/><g id="sp-sc" class="sp-hit" onclick="spPick('sc')"><circle class="sp-ring" cx="190" cy="70" r="28"/><rect x="174" y="50" width="32" height="40" rx="3" fill="var(--bg2)" stroke="#7f77dd" stroke-width="1.6"/><g stroke="#7f77dd" stroke-width="1.2"><line x1="180" y1="60" x2="200" y2="60"/><line x1="180" y1="68" x2="200" y2="68"/><line x1="180" y1="76" x2="194" y2="76"/></g><text x="190" y="116" style="font-family:var(--f);font-size:10.5px;font-weight:700;fill:var(--text)" text-anchor="middle">SC (Tenaska)</text><text x="190" y="128" style="font-family:var(--m);font-size:8.5px;fill:var(--text3)" text-anchor="middle">submits bids</text></g><line x1="222" y1="70" x2="270" y2="70" style="stroke:#8b93a1;stroke-width:1.4;fill:none;marker-end:url(#spA)"/><g id="sp-iso" class="sp-hit" onclick="spPick('iso')"><circle class="sp-ring" cx="310" cy="70" r="30"/><path d="M286 62l24-14 24 14z" fill="#2e7d5b"/><g fill="#2e7d5b"><rect x="290" y="64" width="5" height="20"/><rect x="302" y="64" width="5" height="20"/><rect x="314" y="64" width="5" height="20"/><rect x="326" y="64" width="5" height="20"/><rect x="286" y="86" width="48" height="4"/></g><text x="310" y="116" style="font-family:var(--f);font-size:10.5px;font-weight:700;fill:var(--text)" text-anchor="middle">CAISO market</text><text x="310" y="128" style="font-family:var(--m);font-size:8.5px;fill:var(--text3)" text-anchor="middle">clears every 5 min</text></g><line x1="346" y1="70" x2="392" y2="70" style="stroke:#8b93a1;stroke-width:1.4;fill:none;marker-end:url(#spA)"/><g id="sp-ads" class="sp-hit" onclick="spPick('ads')"><circle class="sp-ring" cx="430" cy="70" r="28"/><rect x="408" y="52" width="44" height="30" rx="3" fill="var(--bg2)" stroke="#2e7d5b" stroke-width="1.6"/><path d="M414 74l8-8 6 5 10-12" fill="none" stroke="#2e7d5b" stroke-width="1.6"/><rect x="424" y="84" width="12" height="5" fill="#2e7d5b"/><text x="430" y="116" style="font-family:var(--f);font-size:10.5px;font-weight:700;fill:var(--text)" text-anchor="middle">ADS</text><text x="430" y="128" style="font-family:var(--m);font-size:8.5px;fill:var(--text3)" text-anchor="middle">sends the setpoint</text></g><line x1="462" y1="70" x2="530" y2="70" style="stroke:#8b93a1;stroke-width:1.4;fill:none;marker-end:url(#spA)"/><g id="sp-ppc" class="sp-hit" onclick="spPick('ppc')"><circle class="sp-ring" cx="570" cy="70" r="30"/><rect x="546" y="50" width="48" height="40" rx="4" fill="var(--bg2)" stroke="#d98c1f" stroke-width="1.6"/><circle cx="560" cy="64" r="3" fill="#d98c1f"/><circle cx="570" cy="64" r="3" fill="#2e7d5b"/><circle cx="580" cy="64" r="3" fill="#d98c1f"/><g stroke="#d98c1f" stroke-width="1.2"><line x1="554" y1="76" x2="586" y2="76"/><line x1="554" y1="82" x2="578" y2="82"/></g><text x="570" y="116" style="font-family:var(--f);font-size:10.5px;font-weight:700;fill:var(--text)" text-anchor="middle">Plant controller</text><text x="570" y="128" style="font-family:var(--m);font-size:8.5px;fill:var(--text3)" text-anchor="middle">splits MW to units</text></g><line x1="570" y1="142" x2="570" y2="178" style="stroke:#8b93a1;stroke-width:1.4;fill:none;marker-end:url(#spA)"/><g id="sp-inv" class="sp-hit" onclick="spPick('inv')"><circle class="sp-ring" cx="570" cy="210" r="30"/><rect x="548" y="192" width="44" height="34" rx="3" fill="var(--bg2)" stroke="#2e7d5b" stroke-width="1.6"/><line x1="552" y1="222" x2="588" y2="196" stroke="#2e7d5b" stroke-width="1.2"/><text x="556" y="205" style="font-family:var(--m);font-size:9px;fill:#d98c1f">&#8801;</text><text x="579" y="222" style="font-family:var(--m);font-size:10px;fill:#3b7cc4">&#8767;</text><text x="570" y="256" style="font-family:var(--f);font-size:10.5px;font-weight:700;fill:var(--text)" text-anchor="middle">Inverters · PCS</text><text x="570" y="268" style="font-family:var(--m);font-size:8.5px;fill:var(--text3)" text-anchor="middle">make the MW</text></g><line x1="536" y1="210" x2="466" y2="210" style="stroke:#8b93a1;stroke-width:1.4;fill:none;marker-end:url(#spA)"/><g id="sp-poi" class="sp-hit" onclick="spPick('poi')"><circle class="sp-ring" cx="430" cy="210" r="30"/><circle cx="430" cy="208" r="20" fill="var(--bg2)" stroke="#3b7cc4" stroke-width="1.6"/><line x1="430" y1="208" x2="442" y2="198" stroke="#3b7cc4" stroke-width="1.6"/><circle cx="430" cy="208" r="2.5" fill="#3b7cc4"/><text x="430" y="256" style="font-family:var(--f);font-size:10.5px;font-weight:700;fill:var(--text)" text-anchor="middle">POI meter</text><text x="430" y="268" style="font-family:var(--m);font-size:8.5px;fill:var(--text3)" text-anchor="middle">actual MW</text></g><path d="M398 208H330V146" style="stroke:#8b93a1;stroke-width:1.3;fill:none;stroke-dasharray:4 3;marker-end:url(#spA)"/><text x="338" y="176" style="font-family:var(--m);font-size:8.5px;fill:var(--text3)">telemetry back to CAISO</text><text x="10" y="166" style="font-family:var(--m);font-size:9px;font-weight:700;letter-spacing:.09em;fill:var(--text3)">FAST LANE · EVERY FEW SECONDS, ONLY WHEN AWARDED</text><g id="sp-agc" class="sp-hit" onclick="spPick('agc')"><circle class="sp-ring" cx="70" cy="214" r="28"/><path d="M58 228l12-30 12 30" fill="none" stroke="#d98c1f" stroke-width="1.6"/><line x1="62" y1="218" x2="78" y2="218" stroke="#d98c1f" stroke-width="1.2"/><path d="M56 200q14-10 28 0M52 194q18-14 36 0" fill="none" stroke="#d98c1f" stroke-width="1.2"/><text x="70" y="260" style="font-family:var(--f);font-size:10.5px;font-weight:700;fill:var(--text)" text-anchor="middle">CAISO AGC</text><text x="70" y="272" style="font-family:var(--m);font-size:8.5px;fill:var(--text3)" text-anchor="middle">regulation signal</text></g><path d="M102 214H128V292H644V70H604" style="stroke:#d98c1f;stroke-width:1.5;fill:none;stroke-dasharray:6 4;marker-end:url(#spB)"/></svg>
         <div class="sp-detail" style="display:none;"></div>
       </div>
+    </div>
+    <!-- NEW SITE MILESTONES: contract vs market tracks, and when a new site becomes the ROC's -->
+    <div id="dia-pane-ns" style="display:none;margin-bottom:18px;border:1px solid var(--border);border-radius:var(--rl);background:var(--bg2);overflow:hidden;box-shadow:var(--shs);">
+      <div style="padding:14px 16px;" id="ns-body"></div>
     </div>
     <div id="dia-pane-comm" style="display:none;margin-bottom:18px;border:1px solid var(--border);border-radius:var(--rl);background:var(--bg2);overflow:hidden;box-shadow:var(--shs);">
       <div style="padding:14px 16px;">
@@ -15965,6 +15980,12 @@ function bcHideExample() { document.getElementById('bc-example-modal').style.dis
    ══════════════════════════════════════════════════════════ */
 
 const ROC_QUESTIONS = [
+{"id": "ns1", "lvl": 2, "cat": "plant", "type": "pick-one", "q": "In an email thread about a new site, someone writes “SC slipped two weeks.” What do you figure out first?", "choices": ["Which SC they mean: substantial completion or scheduling coordinator", "Whether Tenaska has been told", "Whether the LGIA is signed", "Whether the ROC takes command sooner"], "answer": 0, "a": "<strong>Which SC.</strong> In a project schedule SC is <em>substantial completion</em> (owner ↔ EPC). In market conversations it’s the <em>scheduling coordinator</em> (Tenaska). Both show up in the same threads, and they mean very different things for the ROC."},
+{"id": "ns2", "lvl": 2, "cat": "plant", "type": "conceptual", "q": "A site you’ve never dispatched starts throwing alarms on SCADA months before its COD. What’s going on, and what do you do?", "a": "It’s most likely been <strong>backfed</strong>: energized from the grid so station service, controls and comms are live, even though it isn’t generating or commercial yet. Pre-COD sites are controlled by <strong>EPS</strong>, not the ROC. Don’t send commands. Route what you see per the team’s process for pre-COD sites."},
+{"id": "ns3", "lvl": 2, "cat": "plant", "type": "pick-one", "q": "Substantial completion was signed yesterday. COD is next week. Who is normally sending commands to the site today?", "choices": ["The ROC", "EPS", "The owner directly", "The scheduling coordinator"], "answer": 1, "a": "<strong>EPS.</strong> Care, custody and control moves to the owner at substantial completion, but ROC command authority typically starts at COD. That window is the gap: the owner owns it, EPS is still driving. Confirm per site which date the handoff is actually tied to."},
+{"id": "ns4", "lvl": 2, "cat": "plant", "type": "conceptual", "q": "What is care, custody and control (CCC), and how is it different from substantial completion?", "a": "<strong>Substantial completion</strong> is the milestone: a date and a certificate between the owner and the EPC. <strong>CCC</strong> is one of the things that transfers on that date: responsibility for the plant. It can transfer in pieces (phased completion on big solar and BESS sites), the substation often turns over first, and the EPC contract defines exactly what moves and when."},
+{"id": "ns5", "lvl": 2, "cat": "plant", "type": "pick-one", "q": "Where does a new resource’s Resource ID come from?", "choices": ["The interconnection agreement", "ISO registration (CAISO NRI / Master File)", "The EPC at substantial completion", "The offtaker at COD"], "answer": 1, "a": "<strong>ISO registration.</strong> In CAISO the resource is set up through New Resource Implementation and the Master File, which is where the Resource ID comes from. In ERCOT the equivalent is Resource Integration with the RARF. That ID is what you later see on ADS and outage cards."},
+{"id": "ns6", "lvl": 2, "cat": "plant", "type": "conceptual", "q": "Why can “COD” mean two different things?", "a": "There’s the <strong>PPA commercial operation date</strong> (owner ↔ offtaker: revenue starts) and the <strong>ISO’s approval for commercial operation</strong> (the resource is cleared to operate in the market). Owners line them up on purpose, but they’re separate approvals from separate parties, so one can move without the other."},
 
   // ══ GRID ENTITIES ═════════════════════════════════════════════════════════
   // Scope: GO, GOP, TO, TOP, PSE, SC — plus ISO context (CAISO/ERCOT).
@@ -17376,6 +17397,78 @@ function hvChart(){
   g += `<path d="${d}" fill="none" stroke="#5aa9ff" stroke-width="2.4"/>`;
   document.getElementById('hv-chart').innerHTML = '<svg viewBox="0 0 680 168" style="display:block;width:100%;height:auto;">' + g + '</svg>';
 }
+// ── New Site Milestones (ROC Study › Plant › Learn) ──────────────────────────
+// Two tracks that people mix up: construction/contract (owner ↔ EPC ↔ offtaker)
+// and market/interconnection (owner/SC ↔ ISO). Exact definitions and order vary
+// by contract and by ISO; this is the usual shape. r: 0 none, 1 some, 2 big ROC relevance.
+const NS_MS = [
+  // [key, x, lane, label, r, what, roc]
+  ['ntp',  150,'c','NTP',0,'Notice to proceed. The owner tells the EPC to start building.','No ROC relevance.'],
+  ['bf',   255,'c','Backfeed',2,'First energization from the grid, usually the substation first, so station service, controls and comms come alive. The plant is live but generates nothing. Often happens before the rest of the plant is finished. First moment the site is dangerous.','Comms come up and the site appears on SCADA. You start seeing alarms from a site you don\u2019t control and aren\u2019t responsible for, sometimes months before COD. EPS is driving.'],
+  ['mc',   330,'c','MC',0,'Mechanical completion. Installed and ready for commissioning. The exact definition is in the EPC contract and varies by deal.','No ROC relevance.'],
+  ['fp',   400,'c','First power',1,'Initial synchronization: first MW exported. Test energy flows during trial operation while the plant is commissioned.','Low. The site can be moving MW on test plans run by EPS and the SC, not you.'],
+  ['subc', 470,'c','Subst. completion',1,'Owner \u2194 EPC. Built to spec and able to operate, punch list aside. Care, custody and control (CCC) transfers, the warranty clock starts, the EPC hits a payment milestone. Often lined up with the PPA COD, but not always the same day.','The owner owns it now, but EPS is usually still driving. \u201cIt\u2019s ours\u201d is not \u201cwe command it.\u201d'],
+  ['cod',  550,'c','COD (PPA)',2,'Owner \u2194 offtaker. Commercially operable under the PPA. Revenue starts.','The ROC typically picks up command authority here. Know, per site, which date the handoff is actually tied to.'],
+  ['fc',   630,'c','Final',0,'Final completion. Punch list cleared, EPC off site, retention released. Usually months after COD.','No ROC relevance.'],
+  ['ia',   150,'m','IA executed',0,'Interconnection agreement (LGIA) signed with the transmission provider / ISO.','None directly.'],
+  ['reg',  200,'m','Registration',1,'Registration and modeling. CAISO: New Resource Implementation (NRI), the resource goes into the Master File and gets its Resource ID. ERCOT: Resource Integration, with the RARF feeding ERCOT\u2019s network model. Has to be far enough along before energizing. (CAISO\u2019s FCDS, full capacity deliverability status, rides the same timeline but is a deliverability question, not a completion milestone.)','The Resource ID you\u2019ll later see on ADS, outage cards and the SC\u2019s screens comes from here.'],
+  ['ate',  255,'m','OK to energize',1,'Approval to energize the POI. Needed before backfeed. ERCOT calls it approval to commission the POI.',''],
+  ['trial',400,'m','Sync + trial op',1,'Sync approval, then trial operation: a defined testing period (CAISO tariff term) when test energy is delivered before commercial operation.','The SC submits test plans and the site can be moving. Not yet the ROC\u2019s to command.'],
+  ['iso',  550,'m','ISO COD',2,'The ISO approves commercial operation. The resource is fully in the market. Usually lined up with the PPA COD.','This is what people mean by \u201cin the market.\u201d ADS dispatch, outage cards and the SC relationship are now live for the ROC.']
+];
+function nsSvg(){
+  const lane = { c:70, m:205 }, g = [];
+  g.push('<svg viewBox="0 0 680 300" style="display:block;width:100%;max-width:900px;height:auto;margin:0 auto;">');
+  g.push('<rect x="470" y="22" width="80" height="250" rx="6" fill="var(--abg)" opacity=".8"/>');
+  g.push('<text x="510" y="290" text-anchor="middle" style="font-family:var(--m);font-size:9.5px;font-weight:700;fill:var(--amber)">THE GAP: OWNER OWNS, EPS DRIVES</text>');
+  g.push('<text x="12" y="66" style="font-family:var(--f);font-size:11.5px;font-weight:700;fill:var(--text)">Construction</text><text x="12" y="80" style="font-family:var(--f);font-size:11.5px;font-weight:700;fill:var(--text)">+ contract</text>');
+  g.push('<text x="12" y="201" style="font-family:var(--f);font-size:11.5px;font-weight:700;fill:var(--text)">Market +</text><text x="12" y="215" style="font-family:var(--f);font-size:11.5px;font-weight:700;fill:var(--text)">interconnection</text>');
+  g.push(`<line x1="125" y1="${lane.c}" x2="660" y2="${lane.c}" stroke="var(--blue)" stroke-width="2" opacity=".55"/>`);
+  g.push(`<line x1="125" y1="${lane.m}" x2="660" y2="${lane.m}" stroke="var(--green)" stroke-width="2" opacity=".55"/>`);
+  // links between tracks: energize→backfeed, trial op↔first power, ISO COD↔PPA COD
+  [[255],[400],[550]].forEach(([x]) => g.push(`<line x1="${x}" y1="${lane.c + 10}" x2="${x}" y2="${lane.m - 10}" stroke="var(--text3)" stroke-width="1" stroke-dasharray="3 3"/>`));
+  NS_MS.forEach(([k, x, ln, lab, r]) => {
+    const y = lane[ln], col = ln === 'c' ? 'var(--blue)' : 'var(--green)';
+    const fill = r === 2 ? 'var(--amber)' : r === 1 ? 'var(--abg)' : 'var(--bg2)', stroke = r ? 'var(--amber)' : col;
+    const ly = ln === 'c' ? (k === 'fp' ? y + 27 : y - 16) : (k === 'reg' ? y + 40 : y + 26);
+    g.push(`<g class="ns-ms" id="ns-${k}" onclick="nsPick('${k}')"><circle cx="${x}" cy="${y}" r="17" fill="transparent"/><circle cx="${x}" cy="${y}" r="9" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>`
+      + `<text x="${x}" y="${ly}" text-anchor="middle" style="font-family:var(--f);font-size:11px;font-weight:600;fill:var(--text)">${lab}</text></g>`);
+  });
+  g.push('<g transform="translate(130,262)"><circle cx="6" cy="0" r="6" fill="var(--amber)"/><text x="16" y="4" style="font-family:var(--m);font-size:9.5px;fill:var(--text3)">big for the ROC</text>'
+    + '<circle cx="118" cy="0" r="6" fill="var(--abg)" stroke="var(--amber)"/><text x="128" y="4" style="font-family:var(--m);font-size:9.5px;fill:var(--text3)">some</text>'
+    + '<circle cx="178" cy="0" r="6" fill="var(--bg2)" stroke="var(--text3)"/><text x="188" y="4" style="font-family:var(--m);font-size:9.5px;fill:var(--text3)">none</text></g>');
+  g.push('</svg>');
+  return g.join('');
+}
+function nsRender(){
+  const el = document.getElementById('ns-body'); if (!el || el.childElementCount) return;
+  el.innerHTML = '<div class="hv-scan"><span class="hv-scan-h">Two tracks</span>'
+    + '<span><b style="color:var(--blue);">Contract</b> owner \u2194 EPC \u2194 offtaker. Who owns it, who gets paid.</span>'
+    + '<span><b style="color:var(--green);">Market</b> owner / SC \u2194 ISO. When it can energize and trade.</span></div>'
+    + nsSvg()
+    + '<div class="fd-pick" style="margin:8px 0 0;">' + Object.keys(NS_TOPICS).map(k => `<button class="ad-sub" data-nst="${k}" onclick="nsTopic('${k}')">${NS_TOPICS[k][0]}</button>`).join('') + '</div>'
+    + '<div id="ns-detail" class="sp-detail" style="max-width:900px;margin:10px auto 0;">Tap a milestone or a topic. Order and definitions vary by contract and ISO.</div>';
+}
+// The four ideas people trip on, shown one at a time in the detail box
+const NS_TOPICS = {
+  sc:  ['\u201cSC\u201d means two things', 'Substantial completion in a project schedule <span class="ns-tag c">contract</span>, scheduling coordinator in market talk <span class="ns-tag m">market</span>. Both show up in the same email thread. Ask which one.'],
+  cod: ['\u201cCOD\u201d can mean two dates', 'The PPA\u2019s commercial operation date <span class="ns-tag c">contract</span> and the ISO\u2019s approval for commercial operation <span class="ns-tag m">market</span>. Usually lined up on purpose, but they\u2019re different approvals from different parties.'],
+  ccc: ['CCC is not SC', 'SC is the milestone: a date and a certificate. Care, custody and control is one of the things that transfers on it.<ul style="margin:6px 0 0;padding-left:18px;"><li>It can transfer in pieces: some blocks the owner\u2019s, others not yet.</li><li>The substation often turns over first, since it has to be live for backfeed.</li><li>The EPC contract decides what transfers and when.</li></ul>'],
+  roc: ['Why the ROC cares', '<ul style="margin:0;padding-left:18px;"><li><b>Backfeed:</b> alarms from a site you don\u2019t own. Don\u2019t command it; EPS is driving.</li><li><b>Trial operation:</b> the site can be moving MW on test plans. Still not yours.</li><li><b>The gap:</b> \u201cit\u2019s ours now\u201d (CCC) and \u201cwe send the commands now\u201d (usually COD) are not the same day.</li><li><b>Per site:</b> confirm which date the ROC handoff is tied to.</li></ul>']
+};
+function nsTopic(k){
+  const t = NS_TOPICS[k], box = document.getElementById('ns-detail'); if (!t || !box) return;
+  document.querySelectorAll('.ns-ms').forEach(e => e.classList.remove('on'));
+  document.querySelectorAll('[data-nst]').forEach(b => b.classList.toggle('on', b.dataset.nst === k));
+  box.innerHTML = `<div class="eb-d-t">${t[0]}</div><div class="eb-d-b">${t[1]}</div>`;
+}
+function nsPick(k){
+  const m = NS_MS.find(x => x[0] === k), box = document.getElementById('ns-detail'); if (!m || !box) return;
+  document.querySelectorAll('.ns-ms').forEach(e => e.classList.toggle('on', e.id === 'ns-' + k));
+  document.querySelectorAll('[data-nst]').forEach(b => b.classList.remove('on'));
+  box.innerHTML = `<div class="eb-d-t">${esc(m[3])} <span class="ns-tag ${m[2]}">${m[2] === 'c' ? 'contract' : 'market'}</span></div><div class="eb-d-b">${esc(m[5])}</div>`
+    + (m[6] ? `<div class="sp-chk"><b>ROC:</b> ${esc(m[6])}</div>` : '');
+}
 function fdSim(k){
   const out = []; let mw = 40, soc = 30;
   for (let i = 0; i <= 120; i++) {
@@ -18658,8 +18751,9 @@ function stdShow(on){
 }
 
 function diaTab(which, btn){
-  const map = { build:'dia-pane-build', sld:'sld-widget-container', pmap:'pmap-widget-container', fiso:'dia-pane-fiso', setp:'dia-pane-setp', comm:'dia-pane-comm' };
+  const map = { build:'dia-pane-build', sld:'sld-widget-container', pmap:'pmap-widget-container', fiso:'dia-pane-fiso', setp:'dia-pane-setp', comm:'dia-pane-comm', ns:'dia-pane-ns' };
   if (which === 'fiso') { try { fisoInit(); } catch(e) {} }
+  if (which === 'ns') { try { nsRender(); } catch(e) {} }
   Object.entries(map).forEach(([k,id])=>{
     const el=document.getElementById(id); if(el) el.style.display = (k===which)?'':'none';
   });
@@ -18672,7 +18766,7 @@ function diaShow(on){
   const p=document.getElementById('dia-picker'); if(!p) return;
   p.style.display = on ? '' : 'none';
   if(on) diaTab('build', document.querySelector('[data-dia="build"]'));
-  else ['dia-pane-build','sld-widget-container','pmap-widget-container','dia-pane-fiso','dia-pane-setp','dia-pane-comm']
+  else ['dia-pane-build','sld-widget-container','pmap-widget-container','dia-pane-fiso','dia-pane-setp','dia-pane-comm','dia-pane-ns']
     .forEach(id=>{ const el=document.getElementById(id); if(el) el.style.display='none'; });
 }
 
@@ -23403,12 +23497,15 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.69';
+const APP_VERSION = 'v5.70';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-18c', v:'v5.70', date:'Dec 18', title:'New Site Milestones', items:[
+    ['New','ROC Study \u203a Plant \u203a Diagrams: New site milestones. Contract vs market tracks, the gap between \u201cours\u201d and \u201cwe command it\u201d, and why it matters to the ROC',null],
+    ['New','6 Practice questions on new-site milestones (SC\u2019s two meanings, backfeed, CCC, Resource ID, COD)',null]]},
   {id:'2026-12-18b', v:'v5.69', date:'Dec 18', title:'Vidal unit counts + voltage band', items:[
     ['New','Asset Scan \u00b7 VIDL1: PV Units /42, PV PCS /168, BESS Units /54, BESS PCS /210 (counts only, no flag yet)',null],
     ['New','VIDL1 HS kV now colour-codes against the 153\u2013169.1 kV band, setpoint 165 kV',null]]},
@@ -24199,7 +24296,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.69</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.70</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
