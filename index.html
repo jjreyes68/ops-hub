@@ -4246,6 +4246,10 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
 .pbr-ask{background:var(--bg3);border-radius:8px;padding:9px 11px;font-size:13px;color:var(--text);max-width:720px;}
 .pbr-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;max-width:720px;}
 .pbr-pick{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;}
+.pbr-sub{display:flex;gap:16px;align-items:baseline;justify-content:space-between;max-width:720px;}
+.pbr-sub .pbr-lnk{flex:none;}
+.pbr-undo{display:flex;gap:12px;align-items:center;margin-bottom:6px;font-size:13px;color:var(--text2);}
+.pbr-undo .pbr-lnk:first-of-type{color:var(--blue);}
 .pbr-trig{font-size:13px;color:var(--text2);line-height:1.5;margin:2px 0 8px;max-width:720px;}
 .pbr-line{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-bottom:8px;max-width:720px;}
 .pbr-tm{width:58px;height:26px;text-align:center;font-family:var(--m);font-size:13px;padding:0 4px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--text2);}
@@ -4274,6 +4278,19 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
 .pbr-tl pre{margin:12px 0 0;font-family:var(--m);font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text2);}
 .pbr-foot{display:flex;flex-wrap:wrap;gap:6px 20px;margin:16px 0 10px;}
 @media(max-width:900px){.pbr-cols.side{grid-template-columns:minmax(0,1fr);gap:8px;}.pbr-tl{position:static;margin-bottom:20px;}}
+/* Site card button and list in the header (v5.80) */
+.scx-btn{display:flex;align-items:center;justify-content:center;flex-shrink:0;height:28px;padding:0 8px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;color:var(--text3);cursor:pointer;}
+.scx-btn:hover,.scx-btn[aria-expanded=true]{color:var(--blue);border-color:var(--blue);}
+.scx-pop{position:fixed;z-index:900;width:300px;max-width:calc(100vw - 16px);background:var(--bg2);border:1px solid var(--border2);border-radius:11px;box-shadow:var(--sh);overflow:hidden;font-family:var(--f);color:var(--text);}
+.scx-pop input{display:block;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--text);font-family:var(--f);font-size:14px;padding:11px 13px;outline:none;}
+.scx-list{max-height:min(380px,55vh);overflow-y:auto;padding:5px;}
+.scx-h{font-size:11.5px;color:var(--text3);padding:7px 8px 3px;}
+.scx-it{display:flex;gap:10px;align-items:baseline;width:100%;box-sizing:border-box;background:none;border:0;border-radius:6px;padding:7px 8px;font-family:var(--f);font-size:13px;color:var(--text);text-align:left;cursor:pointer;}
+.scx-it b{font-family:var(--m);font-weight:500;width:52px;flex:none;}
+.scx-it span{flex:1;min-width:0;}
+.scx-it small{font-size:12px;color:var(--text3);flex:none;}
+.scx-it.on,.scx-it:hover{background:var(--bg3);}
+.scx-none{padding:14px 10px;font-size:13px;color:var(--text2);}
 /* Site card (v5.75) */
 .sc-scrim{position:fixed;inset:0;background:rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .15s;z-index:9990;}
 .sc-scrim.open{opacity:1;pointer-events:auto;}
@@ -4389,6 +4406,7 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
   </div>
 
   <div class="nav-spacer"></div>
+  <button type="button" id="scx-btn" class="scx-btn" onclick="scxToggle()" title="Site cards (press c)" aria-label="Site cards" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h4M15 10h2M15 14h2"/></svg></button>
   <div id="nav-timer" class="nav-timer" style="display:none;" onclick="ntToggle(event)"></div>
   <div id="nt-pop" class="nt-pop" style="display:none;"></div>
   <div id="nav-tz-bar" class="nav-tz-bar"></div>
@@ -11815,7 +11833,7 @@ function scRender() {
 
 function scOpen(code) {
   if (!SITE_INFO[code]) { showToast('No site card for ' + code); return; }
-  scCode = code; scFormKey = null; scRender();
+  scCode = code; scFormKey = null; scxNote(code); scRender();
   document.getElementById('sc-panel').classList.add('open');
   document.getElementById('sc-scrim').classList.add('open');
   document.getElementById('sc-panel').setAttribute('aria-hidden', 'false');
@@ -11823,6 +11841,69 @@ function scOpen(code) {
   scTick = setInterval(() => { const e = document.getElementById('sc-localtime'); if (e && scCode) e.textContent = scLocalTime(scCode); }, 30000);
   setTimeout(() => { const x = document.querySelector('#sc-panel .sc-x'); if (x) x.focus(); }, 60);
 }
+// Site cards from any page (v5.80): header button, type-to-find list, then the
+// slide-out card. Recent cards are kept in this browser only.
+const SCX_KEY = 'rnwbl_sc_recent_v1';
+let scxSel = 0, scxCodes = [];
+function scxRecent() { try { const a = JSON.parse(localStorage.getItem(SCX_KEY) || '[]'); return Array.isArray(a) ? a.filter(c => SITE_INFO[c]) : []; } catch (e) { return []; } }
+function scxNote(code) { try { localStorage.setItem(SCX_KEY, JSON.stringify([code, ...scxRecent().filter(c => c !== code)].slice(0, 4))); } catch (e) {} }
+function scxHere() {
+  const on = id => document.getElementById(id).classList.contains('active');
+  const c = on('view-playbooks') ? pbRunSite : on('view-asset') ? asActiveSite : '';
+  return SITE_INFO[c] ? c : '';
+}
+function scxDraw() {
+  const q = document.getElementById('scx-q').value.trim().toLowerCase(), all = Object.keys(SITE_INFO).sort();
+  const groups = [];
+  if (q) {
+    const hit = c => { const i = SITE_INFO[c], names = [c, i.name || '', ...(i.aka || [])].map(x => x.toLowerCase()); return names.some(n => n.startsWith(q)) ? 0 : names.some(n => n.includes(q)) ? 1 : 2; };
+    groups.push(['', all.filter(c => hit(c) < 2).sort((a, b) => hit(a) - hit(b))]);
+  } else {
+    const here = scxHere(), rec = scxRecent().filter(c => c !== here);
+    if (here) groups.push(['On this page', [here]]);
+    if (rec.length) groups.push(['Recent', rec]);
+    groups.push([here || rec.length ? 'All sites' : '', all]);
+  }
+  scxCodes = groups.flatMap(g => g[1]); scxSel = Math.max(0, Math.min(scxSel, scxCodes.length - 1));
+  let n = 0;
+  document.getElementById('scx-list').innerHTML = scxCodes.length ? groups.map(g => (g[0] ? `<div class="scx-h">${g[0]}</div>` : '') + g[1].map(c => {
+    const k = n++; return `<button class="scx-it${k === scxSel ? ' on' : ''}" data-k="${k}" onclick="scxPick('${c}')"><b>${c}</b><span>${esc(SITE_INFO[c].name || '')}</span><small>${esc(SITE_INFO[c].type || '')}</small></button>`;
+  }).join('')).join('') : '<div class="scx-none">No site matches that.</div>';
+}
+function scxMove(d) {
+  scxSel = Math.max(0, Math.min(scxCodes.length - 1, scxSel + d));
+  document.querySelectorAll('#scx-list .scx-it').forEach((b, k) => { b.classList.toggle('on', k === scxSel); if (k === scxSel) b.scrollIntoView({ block: 'nearest' }); });
+}
+function scxPick(code) { scxClose(); scOpen(code); }
+function scxClose() { const p = document.getElementById('scx-pop'); if (p) p.remove(); document.getElementById('scx-btn').setAttribute('aria-expanded', 'false'); }
+function scxToggle() {
+  if (document.getElementById('scx-pop')) { scxClose(); return; }
+  ntClose(); scxSel = 0;
+  const b = document.getElementById('scx-btn'), r = b.getBoundingClientRect(), p = document.createElement('div');
+  p.id = 'scx-pop'; p.className = 'scx-pop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Site cards');
+  p.innerHTML = '<input id="scx-q" placeholder="Find a site" aria-label="Find a site" autocomplete="off"><div class="scx-list" id="scx-list"></div>';
+  document.body.appendChild(p);
+  p.style.top = (r.bottom + 8) + 'px'; p.style.left = Math.max(8, Math.min(r.right - p.offsetWidth, innerWidth - p.offsetWidth - 8)) + 'px';
+  b.setAttribute('aria-expanded', 'true');
+  const q = document.getElementById('scx-q');
+  q.oninput = () => { scxSel = 0; scxDraw(); };
+  p.onkeydown = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); scxMove(e.key === 'ArrowDown' ? 1 : -1); }
+    else if (e.key === 'Enter' && e.target === q && scxCodes[scxSel]) { e.preventDefault(); scxPick(scxCodes[scxSel]); }
+    else if (e.key === 'Escape') { e.stopPropagation(); scxClose(); document.getElementById('scx-btn').focus(); }
+  };
+  scxDraw(); q.focus();
+}
+// Capture phase, because the clock button stops its clicks from bubbling.
+document.addEventListener('click', e => {
+  const p = document.getElementById('scx-pop');
+  if (p && !p.contains(e.target) && !document.getElementById('scx-btn').contains(e.target)) scxClose();
+}, true);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'c' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '') || e.target.isContentEditable) return;
+  if (document.querySelector('.auth-gate:not(.hidden), .sc-panel.open, .fb-modal.open') || document.getElementById('scx-pop')) return;
+  e.preventDefault(); scxToggle();
+});
 function scClose() {
   scCode = null; scFormKey = null; clearInterval(scTick);
   document.getElementById('sc-panel').classList.remove('open');
@@ -20219,7 +20300,19 @@ function pbPhaseOf(slug) {
   const r = pbRunOf(slug, pbRunSite);
   return r && r.ph != null ? r.ph : undefined;
 }
-function pbSnap(label) { pbUndo = { label, slug: pbCurrentSlug, site: pbRunSite, runs: JSON.stringify(pbRuns), checks: JSON.stringify(pbCheckState) }; }
+// Undo stays for a minute, then goes away without redrawing the page.
+let pbUndoTimer = null;
+function pbSnap(label) {
+  pbUndo = { label, slug: pbCurrentSlug, site: pbRunSite, runs: JSON.stringify(pbRuns), checks: JSON.stringify(pbCheckState) };
+  clearTimeout(pbUndoTimer); pbUndoTimer = setTimeout(pbUndoDrop, 60000);
+}
+function pbUndoDrop() {
+  clearTimeout(pbUndoTimer); pbUndo = null;
+  const el = document.getElementById('pbr-undo'); if (el) el.remove();
+}
+function pbUndoHtml() {
+  return pbUndo ? `<div class="pbr-undo" id="pbr-undo"><span>${esc(pbUndo.label)}</span><button class="pbr-lnk" onclick="pbUndoGo()">Undo</button><button class="pbr-lnk" onclick="pbUndoDrop()" aria-label="Dismiss" title="Dismiss">&times;</button></div>` : '';
+}
 function pbUndoGo() {
   if (!pbUndo) return;
   const u = pbUndo; pbUndo = null;
@@ -20332,9 +20425,8 @@ function pbRunBarHtml(p) {
       : `<span>These times are on ${esc(pbRunSite)}.</span><button class="pbr-btn" onclick="pbAskGo('new')">Start a separate ${s} run</button><button class="pbr-btn" onclick="pbAskGo('move')">Wrong site, move them to ${s}</button>`)
       + '<button class="pbr-btn" onclick="pbAskGo(null)">Cancel</button></div>';
   }
-  if (pbUndo) h += `<div class="pbr-ask"><span>${esc(pbUndo.label)}</span><button class="pbr-btn" onclick="pbUndoGo()">Undo</button></div>`;
   const ats = r ? Object.values(r.t).map(t => t.at || 0) : [], last = Math.max(0, r && r.ev || 0, ...ats);
-  if (pbRunSite && last && Date.now() - last > 12 * 3600000) h += `<div class="pbr-ask"><span>Last time on this run is ${pbSince(last)}. New event? Clear the run first.</span></div>`;
+  if (pbRunSite && last && Date.now() - last > 12 * 3600000) h += `<div class="pbr-ask"><span>Last time on this run is ${pbSince(last)}. New event? Reset first.</span></div>`;
   return h;
 }
 function pbTimeHtml(p, pi, si) {
@@ -20550,12 +20642,13 @@ function pbRenderDetail() {
   // starts working. Sequential playbooks open on phase 0 as before.
   const choosing = !!p.choose && pbPhaseOf(p.slug) === undefined;
   const active = multiPhase ? (pbPhaseOf(p.slug) || 0) : 0;
+  const timed = pbTimed(p.slug);
   const titleEsc = p.sheetTitle.replace(/'/g, "\\'");
   const count = pi => { const { done, total } = pbRunPhaseProgress(p, pi); return done ? `<small>${done}/${total}</small>` : ''; };
 
   let html = `<div class="pbr-head"><div class="pb-detail-title-row"><span class="pb-detail-icon">${p.icon}</span><span class="pb-detail-title">${esc(p.sheetTitle)}</span>${multiPhase || !count(0) ? '' : `<span class="pbr-mut">${count(0)}</span>`}</div>${pbPickHtml(p)}</div>
-    <div class="pbr-trig">${esc(p.trigger)}</div>
-    ${pbRunBarHtml(p)}`;
+    <div class="pbr-sub"><div class="pbr-trig">${esc(p.trigger)}</div>${(timed && pbHasTicks(pbRunOf(p.slug, pbRunSite))) || (!pbRunSite && pbLooseTicks(p.slug).length) ? '<button class="pbr-lnk" onclick="pbResetPlaybook()" title="Clear the ticks and times">\u21ba Reset</button>' : ''}</div>
+    ${pbUndoHtml()}${pbRunBarHtml(p)}`;
   if (choosing) {
     html += `<div class="pb-choose"><div class="pb-choose-q">${esc(p.choose)}</div><div class="pb-choose-grid">`;
     p.phases.forEach((ph, pi) => {
@@ -20603,9 +20696,7 @@ function pbRenderDetail() {
   }
 
   html += `<div class="pbr-foot">
-      ${pbRunSite ? `<button class="pbr-lnk" onclick="scOpen('${pbRunSite}')">Site card</button>` : ''}
       <button class="pbr-lnk" onclick="pbToggleSuggestForm('pb-suggest-form-detail', '${p.slug}', '${titleEsc}')">Suggest an update</button>
-      <button class="pbr-lnk" onclick="pbResetPlaybook()">${pbRunSite ? 'Clear run' : 'Reset'}</button>
     </div>
     <div class="pb-suggest-form" id="pb-suggest-form-detail" style="display:none;">
       <input type="text" class="pb-suggest-name-inp" id="pb-suggest-name-pb-suggest-form-detail" placeholder="Your name">
@@ -20642,9 +20733,10 @@ function pbLogTypeStdHtml(text){
 }
 function pbToggleStep(key) {
   const [slug, pi, si] = key.split('::'), k = pi + '.' + si;
+  pbUndo = null;
   if (pbTimed(slug)) {
     const was = pbTick(slug, +pi, +si), p = PB_PLAYBOOKS.find(x => x.slug === slug);
-    pbUndo = null; pbNoteKey = null;
+    pbNoteKey = null;
     if (was) pbSnap('Cleared ' + p.phases[pi].steps[si].text + (was.at ? ' ' + pbHm(was.at) : ''));
     pbMutate(runs => { const r = pbEnsureRun(runs, slug, pbRunSite); if (was) delete r.t[k]; else r.t[k] = { at: Date.now() }; });
     if (pbRunSite) { pbRenderDetail(); return; }
@@ -20659,12 +20751,12 @@ function pbResetPlaybook() {
   if (!p) return;
   if (pbTimed(p.slug)) {
     const r = pbRunOf(p.slug, pbRunSite);
-    if (pbRunSite && pbHasTicks(r) && !confirm('Clear the ' + pbRunSite + ' ' + (PB_TITLE[p.slug] || p.sheetTitle) + ' run and its times? Copy the timeline first if you still need it.')) return;
-    if (pbHasTicks(r) || pbLooseTicks(p.slug).length) pbSnap(pbRunSite ? pbRunSite + ' run cleared' : 'Steps cleared');
+    if (pbRunSite && pbHasTicks(r) && !confirm('Reset the ' + pbRunSite + ' ' + (PB_TITLE[p.slug] || p.sheetTitle) + ' run and its times? Copy the timeline first if you still need it.')) return;
+    if (pbHasTicks(r) || pbLooseTicks(p.slug).length) pbSnap(pbRunSite ? pbRunSite + ' run reset' : 'Steps reset');
     pbAsk = null; pbNoteKey = null;
     pbMutate(runs => { delete runs[p.slug + '|' + pbRunSite]; });
     if (pbRunSite) { pbRenderDetail(); return; }
-  }
+  } else if (pbLooseTicks(p.slug).length) pbSnap('Steps reset');
   p.phases.forEach((ph, pi) => ph.steps.forEach((s, si) => { delete pbCheckState[pbStepKey(p.slug, pi, si)]; }));
   pbSaveChecks();
   pbRenderDetail();
@@ -24198,12 +24290,19 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.78';
+const APP_VERSION = 'v5.80';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-26f', v:'v5.80', date:'Dec 26', title:'Site cards from any page', items:[
+    ['New','Card icon next to the clock up top, or press c. Type a code, name or nickname and the site card slides out over the page you are on',null],
+    ['New','The site you are working on is listed first, then your last four cards',null]]},
+  {id:'2026-12-26e', v:'v5.79', date:'Dec 26', title:'Lighter playbook reset', items:[
+    ['Changed','Reset is at the top of a playbook now, and only shows once something is ticked. It replaces Clear run',null],
+    ['Changed','The Undo message goes away after a minute, or close it with the \u00d7. Works on Daily Checklist too',null],
+    ['Changed','Site card link removed from playbooks. Open it from search (press k) or Asset Scan',null]]},
   {id:'2026-12-26d', v:'v5.78', date:'Dec 26', title:'Lighter file', items:[
     ['Changed','Removed the two hidden songs and old update notes. Every tool works the same',null]]},
   {id:'2026-12-26c', v:'v5.77', date:'Dec 26', title:'Playbooks are easier to read', items:[
@@ -24820,7 +24919,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <span style="cursor:default;display:inline-flex;padding:4px;margin:-4px;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg></span>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.78</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.80</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
@@ -24837,6 +24936,7 @@ load();
     <div class="fb-where">Press ? any time to see this</div>
     <table class="kb-table">
       <tr><td><kbd>k</kbd></td><td>Search everything</td></tr>
+      <tr><td><kbd>c</kbd></td><td>Open a site card</td></tr>
       <tr><td><kbd>/</kbd></td><td>Search the current page, or everything</td></tr>
       <tr><td><kbd>g</kbd> <kbd>h</kbd></td><td>Go to Home</td></tr>
       <tr><td><kbd>g</kbd> <kbd>p</kbd></td><td>Go to Playbooks</td></tr>
