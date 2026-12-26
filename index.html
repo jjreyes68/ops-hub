@@ -4233,6 +4233,47 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
   padding:8px 11px;margin:0!important;}
 </style>
 <style>
+/* Playbook runs (v5.76, quiet top v5.77) */
+.pbr-strip,.pbr-bar,.pbr-ask{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;}
+.pbr-mut,.pbr-lbl{font-size:13px;color:var(--text2);}
+.pbr-chip,.pbr-btn,.pbr-copy{background:var(--bg2);border:1px solid var(--border2);color:var(--text);font-family:var(--f);font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:7px;cursor:pointer;}
+.pbr-chip:hover,.pbr-btn:hover,.pbr-copy:hover{border-color:var(--blue);}
+.pbr-chip.on{background:var(--bbg);border-color:var(--blue);color:var(--blue);}
+.pbr-sel{font-family:var(--f);font-size:13px;padding:7px 9px;border:1px solid var(--border2);border-radius:7px;background:var(--bg2);color:var(--text);max-width:100%;}
+.pbr-in{width:100%;max-width:340px;font-family:var(--f);font-size:13px;padding:5px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg2);color:var(--text);}
+.pbr-lnk{background:none;border:0;padding:2px 0;font-family:var(--f);font-size:13px;color:var(--text2);cursor:pointer;text-align:left;overflow-wrap:anywhere;}
+.pbr-lnk:hover{color:var(--blue);text-decoration:underline;}
+.pbr-ask{background:var(--bg3);border-radius:8px;padding:9px 11px;font-size:13px;color:var(--text);max-width:720px;}
+.pbr-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;max-width:720px;}
+.pbr-pick{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;}
+.pbr-trig{font-size:13px;color:var(--text2);line-height:1.5;margin:2px 0 8px;max-width:720px;}
+.pbr-line{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-bottom:8px;max-width:720px;}
+.pbr-tm{width:58px;height:26px;text-align:center;font-family:var(--m);font-size:13px;padding:0 4px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--text2);}
+.pbr-tm:hover,.pbr-tm:focus,.pbr-tm:placeholder-shown{border-color:var(--border2);background:var(--bg2);}
+.pbr-tabs{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:center;border-bottom:1px solid var(--border);max-width:720px;margin-top:4px;}
+.pbr-tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 0;font-family:var(--f);font-size:13.5px;font-weight:600;color:var(--text2);cursor:pointer;text-align:left;}
+.pbr-tab:hover{color:var(--blue);}
+.pbr-tab.on{border-color:var(--blue);color:var(--text);}
+.pbr-tab small{font-size:12px;font-weight:400;margin-left:6px;}
+.pbr-tabs .pbr-lnk{margin-left:auto;}
+.pbr-cols{display:grid;grid-template-columns:minmax(0,720px);gap:32px;align-items:start;}
+.pbr-cols.side{grid-template-columns:minmax(0,720px) minmax(200px,300px);}
+#pb-detail-body .pb-phase-section{margin-bottom:14px;}
+#pb-detail-body .pb-step-row{border-bottom:1px solid var(--border);border-radius:0;padding:11px 4px;}
+#pb-detail-body .pb-step-text{font-size:14px;font-weight:600;}
+#pb-detail-body .pb-step-row.done .pb-step-text{color:var(--text2);text-decoration:none;}
+#pb-detail-body .pb-step-notes{font-size:13px;color:var(--text2);}
+#pb-detail-body .pb-step-body{min-width:0;}
+.pbr-who{font-size:13px;font-weight:400;color:var(--text2);margin-left:8px;}
+.pbr-tl{position:sticky;top:64px;padding-top:12px;}
+.pbr-list{list-style:none;margin:0 0 14px;padding:0 0 0 14px;border-left:1px solid var(--border2);font-size:13px;line-height:1.45;color:var(--text);}
+.pbr-list li{display:flex;gap:10px;padding:4px 0;}
+.pbr-list span{flex:none;font-family:var(--m);color:var(--text2);}
+.pbr-list div{min-width:0;overflow-wrap:anywhere;}
+#pbr-miss:not(:empty){margin-bottom:10px;}
+.pbr-tl pre{margin:12px 0 0;font-family:var(--m);font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text2);}
+.pbr-foot{display:flex;flex-wrap:wrap;gap:6px 20px;margin:16px 0 10px;}
+@media(max-width:900px){.pbr-cols.side{grid-template-columns:minmax(0,1fr);gap:8px;}.pbr-tl{position:static;margin-bottom:20px;}}
 /* Site card (v5.75) */
 .sc-scrim{position:fixed;inset:0;background:rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .15s;z-index:9990;}
 .sc-scrim.open{opacity:1;pointer-events:auto;}
@@ -5925,7 +5966,7 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
     <div id="pb-list-body"></div>
   </div>
   <div id="pb-detail-view" style="display:none;">
-    <button class="pb-back-btn" onclick="pbShowList()">&larr; All playbooks</button>
+    <button class="pb-back-btn" onclick="pbShowList(true)">&larr; All playbooks</button>
     <div id="pb-detail-body"></div>
   </div>
 </div>
@@ -11862,7 +11903,7 @@ function scGo(where) {
   const loc = (SITE_INFO[code] || {}).loc || code;
   scClose();
   if (where === 'asset') { switchView('asset', null); try { asSwitch(code); } catch (e) {} }
-  else if (where === 'playbooks') { switchView('playbooks', null); }
+  else if (where === 'playbooks') { switchView('playbooks', null); pbPreSite = code; pbRenderList(); }
   else if (where === 'weather') { homeOpenSiteWx(loc); }
   else if (where === 'map') { switchView('sitemap', null); setTimeout(() => { try { smSelect(loc); } catch (e) {} }, 400); }
 }
@@ -11946,8 +11987,9 @@ function asPbLinkHtml(fieldName, val) {
     + esc(p.sheetTitle) + ' \u2192</button>').join('') + '</span>';
 }
 function asGoPlaybook(slug) {
+  const site = asActiveSite;
   switchView('playbooks', null);
-  setTimeout(() => { try { pbActivePhase = {}; pbOpenPlaybook(slug); } catch(e) {} }, 60);
+  setTimeout(() => { try { pbActivePhase = {}; pbOpenPlaybook(slug, site); } catch(e) {} }, 60);
 }
 
 function asIsAlerting(f, val) {
@@ -20080,6 +20122,362 @@ function pbSaveChecks() {
   try { localStorage.setItem(PB_CHECK_KEY, JSON.stringify(pbCheckState)); } catch(e) {}
 }
 
+
+// ── PLAYBOOK RUNS (v5.76) ───────────────────────────────────────────────────
+// A run is one playbook worked for one site, with a time on every tick.
+// Runs live in this browser only (rnwbl_pb_runs_v1), keyed "slug|SITE". With no
+// site picked, ticks stay in rnwbl_pb_checks_v1 exactly as before and only the
+// times are kept here under "slug|". Daily Checklist and Log Types never use this.
+// Tick times are epoch ms so the compliance clocks can run from them later; ev is
+// when the event happened, which is where the 30 min AVR clock starts.
+const PB_RUN_KEY = 'rnwbl_pb_runs_v1';
+const PB_RUN_KEEP_MS = 14 * 86400000;
+const PB_UNTIMED = ['daily-checklist', 'log-types'];
+const PB_NO_SITE = ['daily-checklist', 'log-types', 'internet-outage'];
+const PB_TITLE = { 'site-trip':'Site Trip', 'feeder-trip':'Feeder Trip', 'comms-loss':'Comms Loss' };
+const PB_EVENT = {
+  'operating-instruction':'Operating Instruction issued', 'not-following-ads':'Site stopped following ADS', 'not-following-agc':'Site stopped following AGC',
+  'site-trip':'Site tripped', 'feeder-trip':'Feeder tripped', 'comms-loss':'Comms lost', 'internet-outage':'ROC internet down', 'bluence-comms-loss':'Bluence lost',
+  'site-de-rated':'Derate started', 'avr':'Site out of AVR', 'voltage':'Voltage out of band', 'fire-alarm':'Fire alarm', 'units-off':'Units offline',
+  'hail-stow':'Hail alert', 'staysafe':'StaySafe alarm', 'bess-oscillation':'Oscillation event'
+};
+// What a ticked step says in the timeline. One line per step, same order as
+// PB_PLAYBOOKS. '' = left out of the timeline.
+// {TOP} {SC} {OWN} become " (APS)" and also decide which steps show a name.
+// Never say more than the step does: a tick on "request permission" means asked.
+const PB_SAID = {
+  'operating-instruction': [
+    ['Operating Instruction received from CAISO board','Action, start, stop and reason captured','Operating Instruction executed','Owner notified by email{OWN}',''],
+    ['Operating Instruction received by phone','Action, start, stop and reason captured','Instruction repeated back','Operating Instruction executed','Result reported back to authority','Owner notified by email{OWN}','','Supervisor informed']],
+  'not-following-ads': [
+    ['SC notified{SC}: site near full SOC','Outage card submitted',''],
+    ['ADS board checked','SCADA checked','Active alarms checked','SC notified{SC}: site not following dispatch','A/S outage card completed','Plant operated with manual setpoint','Owner notified by email{OWN}',''],
+    ['ADS board checked','SCADA checked','Active alarms checked','SC notified{SC}: site not following dispatch','Full site outage card completed','Owner notified by email{OWN}','']],
+  'not-following-agc': [
+    ['SC notified{SC}: site near full SOC','Outage card submitted',''],
+    ['ADS board checked','SCADA checked','Active alarms checked','SC notified{SC}: site not following dispatch','A/S outage card completed','Plant operated in ADS mode','Owner notified by email{OWN}',''],
+    ['ADS board checked','SCADA checked','Active alarms checked','SC notified{SC}: site not following dispatch','A/S outage card completed','Plant operated with manual setpoint','Owner notified by email{OWN}','']],
+  'site-trip': [
+    ['Site trip identified','TOP notified{TOP}','SC notified{SC}','Outage card submitted','Field dispatched','Owner notified by email{OWN}','3AC notified','','','Root cause analysis started'],
+    ['Requested TOP permission to re-enter grid{TOP}','Requested SC permission to re-enter market{SC}','Site closed in','Owner notified by email{OWN}',''],
+    ['SC confirmed site is producing{SC}','Site left producing','TOP notified site is producing with breaker showing open{TOP}','Field dispatched to confirm breaker position','Owner notified by email{OWN}','Field reported breaker position','TOP notified line is closed{TOP}','Owner and SCADA vendor notified{OWN}','']],
+  'feeder-trip': [
+    ['Feeder trip identified','Remaining feeders and MW lost checked','SC notified of reduced capacity{SC}','Outage card completed','Checked whether the feeder is a cap bank or reactive device','Field dispatched','Owner notified by email{OWN}','3AC notified','','','Root cause analysis started'],
+    ['Field cleared the feeder','SC notified before returning capacity{SC}','Feeder closed','Derate ended','Owner notified by email{OWN}','','']],
+  'comms-loss': [
+    ['Comms loss identified','TOP notified{TOP}','SC notified{SC}','Metering/telemetry card completed','Field notified','Network vendor notified by email','Owner notified by email{OWN}','','','Root cause analysis started'],
+    ['TOP notified comms are restored{TOP}','SC notified comms are restored{SC}','Metering/telemetry card closed','Owner notified by email{OWN}','']],
+  'internet-outage': [
+    ['ROC internet outage confirmed','Back online on backup','Provider status checked','Manager, supervisor, network and IT notified','TOP and SC notified for sites not visible','','ROC internet restored, logged back into sites','TOP and SC notified visibility is restored','Team notified internet is back','']],
+  'bluence-comms-loss': [
+    ['Bluence issue identified','Support tickets submitted (Opoura, EXUS, Isotrol)','ENEL called on ICCP setpoint status','SPP called on ICCP setpoint status','SC notified{SC}','Field notified','Owner notified by email{OWN}','',''],
+    ['Bluence communicating normally','SPP called back on ICCP setpoint status','Metering/telemetry ticket closed','Owner notified by email{OWN}','']],
+  'site-de-rated': [
+    ['','Availability checked','Derate/outage submitted{SC}','Owner notified by email{OWN}','',''],
+    ['Outage updated/ended','Owner notified by email{OWN}','','']],
+  'avr': [
+    ['TOP notified site is not in AVR{TOP}','Site returned to AVR','Took direction from TOP{TOP}','Owner notified by email{OWN}','','Root cause analysis started',''],
+    ['Requested TOP permission to re-enter grid{TOP}','Owner notified by email{OWN}','']],
+  'voltage': [
+    ['TOP notified voltage is out of band{TOP}',''],
+    ['TOP notified voltage is back in band{TOP}','']],
+  'fire-alarm': [
+    ['Fire alarm received','Field notified, cameras reviewed if available','Owner notified by email{OWN}','Response coordinated with field','Alarm company notified of false alarm','']],
+  'units-off': [
+    ['Inverter status checked','Irradiance checked','Checked for derated units','Site team notified','Owner notified by email{OWN}',''],
+    ['Inverter and battery status checked','Checked for derated units','Site team notified','Owner notified by email{OWN}',''],
+    ['Tripped turbine identified','Turbine reset attempted','Site team notified','Owner notified by email{OWN}','']],
+  'hail-stow': [
+    ['Damaging hail alert identified','Logged into NXNavigator','Emergency stow sent','Owner, field and SC notified{OWN}{SC}','All clear received, auto tracking initiated','SC and owner updated, site back to auto tracking{SC}{OWN}','']],
+  'contact-escalation': [
+    ['Contacted Site Lead','Contacted Regional Manager','Contacted S&B Director','Contacted VP of Maintenance & Reliability'],
+    ['Contacted Site Lead','Contacted Site Manager','Contacted Director of Wind Maintenance','Contacted VP of Maintenance & Reliability']],
+  'feeder-switching': [
+    ['Switching procedures received','Outage/derate confirmed in place','Followed prep steps with tech','Field confirmed clear'],
+    ['Megapacks disabled / Sole Bank in Standby','AC breakers opened / PE inverters shut down','Feeder / MV breakers opened','Requested TOP permission to open HV breaker{TOP}','HV breaker opened'],
+    ['Requested TOP permission to close HV breaker{TOP}','HV breaker closed','MV / feeder breakers closed','AC breakers closed / PE inverters on','Megapacks enabled / Sole Bank in BESS On','Energization steps confirmed with tech'],
+    ['Outage/derate ended','Owner notified by email{OWN}','']],
+  'staysafe': [
+    ['StaySafe alarm received','Attempted to reach tech','Attempted to reach supervisor or nearby employee','Local emergency authorities contacted']],
+  'bess-oscillation': [
+    ['Event timing confirmed','QSE and TO notified{SC}{TOP}','Checked whether oscillations are ongoing','Site MW and MVAR response reviewed','Equipment status verified','Alarms and event logs reviewed','Owner, field and ROC notified{OWN}','Coordinated with site personnel','Operating procedures followed','System stable','']]
+};
+
+let pbRunSite = '';      // site of the run on screen, '' = none picked
+let pbPreSite = '';      // site carried in from a site card
+let pbAsk = null;        // {site, bring} while asking what to do with existing ticks
+let pbUndo = null;       // {label, runs, checks} for one step back
+let pbNoteKey = null, pbRunSaveOk = true;
+let pbRuns = pbReadRuns() || {};
+
+function pbReadRuns() {
+  try {
+    const o = JSON.parse(localStorage.getItem(PB_RUN_KEY) || '{}');
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return {};
+    Object.keys(o).forEach(k => { if (!o[k] || !o[k].t || Date.now() - (o[k].upd || 0) > PB_RUN_KEEP_MS) delete o[k]; });
+    return o;
+  } catch (e) { return null; }
+}
+// Re-read before every change so two open tabs do not overwrite each other.
+function pbMutate(fn) {
+  if (pbRunSaveOk) { const f = pbReadRuns(); if (f) pbRuns = f; }
+  fn(pbRuns);
+  try { localStorage.setItem(PB_RUN_KEY, JSON.stringify(pbRuns)); pbRunSaveOk = true; }
+  catch (e) { if (pbRunSaveOk) showToast('Could not save times in this browser. Copy the timeline before you close it', 'warn'); pbRunSaveOk = false; }
+}
+function pbRunOf(slug, site) { return pbRuns[slug + '|' + (site || '')] || null; }
+function pbEnsureRun(runs, slug, site) {
+  const k = slug + '|' + (site || '');
+  const r = runs[k] || (runs[k] = { slug, site: site || '', ev: null, t: {} });
+  r.upd = Date.now();
+  return r;
+}
+function pbTimed(slug) { return PB_UNTIMED.indexOf(slug) < 0; }
+function pbHasTicks(r) { return !!r && (!!r.ev || Object.keys(r.t).length > 0); }
+// The tick for a step in the current run: null when not done.
+function pbTick(slug, pi, si) {
+  const r = pbRunOf(slug, pbRunSite), t = r && r.t[pi + '.' + si];
+  if (pbRunSite) return t || null;
+  return pbCheckState[pbStepKey(slug, pi, si)] ? (t || { at: null }) : null;
+}
+function pbPhaseOf(slug) {
+  if (!pbRunSite) return pbActivePhase[slug];
+  const r = pbRunOf(slug, pbRunSite);
+  return r && r.ph != null ? r.ph : undefined;
+}
+function pbSnap(label) { pbUndo = { label, slug: pbCurrentSlug, site: pbRunSite, runs: JSON.stringify(pbRuns), checks: JSON.stringify(pbCheckState) }; }
+function pbUndoGo() {
+  if (!pbUndo) return;
+  const u = pbUndo; pbUndo = null;
+  const old = JSON.parse(u.runs), k = u.slug + '|' + u.site;
+  pbMutate(runs => { if (old[k]) runs[k] = old[k]; else delete runs[k]; });
+  if (!u.site) {
+    const oc = JSON.parse(u.checks);
+    Object.keys(pbCheckState).concat(Object.keys(oc)).forEach(c => {
+      if (c.indexOf(u.slug + '::') !== 0) return;
+      if (oc[c]) pbCheckState[c] = oc[c]; else delete pbCheckState[c];
+    });
+    pbSaveChecks();
+  }
+  pbRunSite = u.site;
+  pbRenderDetail();
+}
+
+// Times: ROC clock (Arizona, UTC-7 all year), 24 hr.
+function pbAz(t) { return new Date(t - 7 * 3600000); }
+function pbHm(t) { const d = pbAz(t); return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); }
+function pbMd(t) { const d = pbAz(t); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); }
+function pbSince(t) { return (pbMd(t) !== pbMd(Date.now()) ? pbMd(t) + ' ' : '') + pbHm(t); }
+// Typed HH:MM lands on the day closest to the time it replaces, never in the future.
+function pbParseHm(v, near) {
+  const m = /^([01]?\d|2[0-3]):?([0-5]\d)$/.exec(String(v).trim());
+  if (!m) return null;
+  const base = near || Date.now(), d = pbAz(base), cap = Date.now() + 5 * 60000;
+  const t0 = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), +m[1], +m[2]) + 7 * 3600000;
+  return [t0 - 86400000, t0, t0 + 86400000].filter(t => t <= cap).sort((a, b) => Math.abs(a - base) - Math.abs(b - base))[0];
+}
+function pbTzNote(site, at) {
+  // Each browser keeps its own copy of the site list, and an old or blank zone
+  // in it would drop or skew the offset, so the built-in list goes first.
+  const loc = site && ((SITE_INFO[site] || {}).loc || site);
+  const row = site && (defaultSites().find(s => s.name === loc) || scLocRow(site));
+  if (!row || !row.tz) return '';
+  try {
+    const f = z => { const o = {}; new Intl.DateTimeFormat('en-US', { timeZone: z, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric' }).formatToParts(new Date(at)).forEach(p => o[p.type] = +p.value); return Date.UTC(o.year, o.month - 1, o.day, o.hour); };
+    const d = Math.round((f(row.tz) - f('America/Phoenix')) / 3600000);
+    return d ? ' (site is ' + Math.abs(d) + ' hr ' + (d > 0 ? 'ahead' : 'behind') + ')' : '';
+  } catch (e) { return ''; }
+}
+
+function pbSaid(p, pi, si) {
+  const a = PB_SAID[p.slug], ph = a && a[pi];
+  return ph && ph.length === p.phases[pi].steps.length ? ph[si] : p.phases[pi].steps[si].text;
+}
+const PB_WHO = { TOP: ['top', 'TOP'], SC: ['sc', 'SC'], OWN: ['owner', 'Owner'] };
+function pbStepWho(p, pi, si) { return (pbSaid(p, pi, si).match(/\{(TOP|SC|OWN)\}/g) || []).map(x => x.slice(1, -1)); }
+// A wind site producing behind an open breaker is not a trip, so it is not called one.
+function pbNotATrip(p) { return p.slug === 'site-trip' && p.phases[2].steps.some((s, si) => pbTick(p.slug, 2, si)); }
+function pbRunTitle(p) { return pbNotATrip(p) ? 'Breaker Showing Open, Still Producing' : (PB_TITLE[p.slug] || p.sheetTitle); }
+function pbTimeline(p) {
+  const r = pbRunOf(p.slug, pbRunSite), info = SITE_INFO[pbRunSite] || {}, rows = [], not = pbNotATrip(p);
+  let missing = 0;
+  if (r && r.ev && PB_EVENT[p.slug]) rows.push([r.ev, not ? 'Breaker showed open' : PB_EVENT[p.slug]]);
+  p.phases.forEach((ph, pi) => ph.steps.forEach((st, si) => {
+    const t = pbTick(p.slug, pi, si); if (!t) return;
+    let x = pbSaid(p, pi, si); if (!x) return;
+    if (!t.at) { missing++; return; }
+    if (not && pi === 0 && si === 0) x = 'Open breaker indication identified';
+    x = x.replace(/\{(TOP|SC|OWN)\}/g, (m, k) => info[PB_WHO[k][0]] ? ' (' + info[PB_WHO[k][0]] + ')' : '');
+    rows.push([t.at, x + (t.note && t.note.trim() ? (x.indexOf(': ') > 0 ? ', ' : ': ') + t.note.trim() : '')]);
+  }));
+  rows.sort((a, b) => a[0] - b[0]);
+  if (!rows.length) return { text: '', list: [], missing };
+  let day = pbMd(rows[0][0]);
+  const site = pbRunSite ? pbRunSite + ' ' + (info.name ? info.name + ' ' : '') : '';
+  const head = site + pbRunTitle(p) + ' ' + day + ', times MST' + pbTzNote(pbRunSite, rows[0][0]);
+  const list = rows.map(x => { const d = pbMd(x[0]), nd = d !== day ? d + ' ' : ''; day = d; return [nd + pbHm(x[0]), x[1]]; });
+  return { missing, list, text: head + '\n' + list.map(x => '- ' + x[0] + ' ' + x[1]).join('\n') };
+}
+function pbStripHtml() {
+  const ks = Object.keys(pbRuns).filter(k => pbRuns[k].site && pbHasTicks(pbRuns[k]) && PB_PLAYBOOKS.some(p => p.slug === pbRuns[k].slug));
+  if (!ks.length) return '';
+  const start = r => r.ev || Math.min(...Object.values(r.t).map(t => t.at || Infinity));
+  ks.sort((a, b) => pbRuns[b].upd - pbRuns[a].upd);
+  return '<div class="pbr-strip"><span class="pbr-mut">In progress</span>' + ks.map(k => {
+    const r = pbRuns[k], p = PB_PLAYBOOKS.find(x => x.slug === r.slug), on = pbCurrentSlug === r.slug && pbRunSite === r.site, t = start(r);
+    return `<button class="pbr-chip${on ? ' on' : ''}" aria-pressed="${on}" onclick="pbOpenPlaybook('${r.slug}','${esc(r.site)}')">${esc(r.site)} ${esc(PB_TITLE[p.slug] || p.sheetTitle)}${isFinite(t) ? ' \u00b7 since ' + pbSince(t) : ''}</button>`;
+  }).join('') + '</div>';
+}
+// The playbook is a quick reference first. Times, notes and the side list only
+// show once a site is picked (or on Internet Outage, which has no site).
+function pbLive(p) { return pbTimed(p.slug) && (!!pbRunSite || PB_NO_SITE.indexOf(p.slug) >= 0); }
+function pbPickHtml(p) {
+  if (PB_NO_SITE.indexOf(p.slug) >= 0) return '';
+  return `<span class="pbr-pick">${pbRunSite ? '' : '<label class="pbr-lbl" for="pbr-site">Working an event?</label>'}<select id="pbr-site" class="pbr-sel" aria-label="Site" onchange="pbPickSite(this.value)"><option value="">${pbRunSite ? 'No site, just reading' : 'Pick a site'}</option>${Object.keys(SITE_INFO).sort().map(c => `<option value="${c}"${c === pbRunSite ? ' selected' : ''}>${c} ${esc(SITE_INFO[c].name || '')}</option>`).join('')}</select></span>`;
+}
+function pbRunBarHtml(p) {
+  if (!pbTimed(p.slug)) return '';
+  const r = pbRunOf(p.slug, pbRunSite), i = SITE_INFO[pbRunSite], trip = /-trip$/.test(p.slug);
+  let h = '', line = '';
+  if (pbLive(p)) {
+    if (PB_EVENT[p.slug]) line += r && r.ev
+      ? `<span><label class="pbr-lbl" for="pbr-ev">${trip ? 'Tripped at' : 'Event time'}</label> <input id="pbr-ev" class="pbr-tm" inputmode="numeric" maxlength="5" placeholder="--:--" title="When it happened, not when you ticked it" value="${pbHm(r.ev)}" onchange="pbSetEv(this)" onkeydown="if(event.key==='Enter')this.blur()"></span>`
+      : `<button class="pbr-lnk" onclick="pbSetEv(null)">${trip ? '+ trip time' : '+ event time'}</button>`;
+    Object.keys(pbRuns).forEach(k => {
+      const o = pbRuns[k], op = PB_PLAYBOOKS.find(x => x.slug === o.slug);
+      if (!op || !SITE_INFO[o.site] || !pbHasTicks(o) || (o.slug === p.slug && o.site === pbRunSite)) return;
+      line += `<button class="pbr-lnk" onclick="pbOpenPlaybook('${o.slug}','${o.site}')">Also open: ${o.site}${o.slug === p.slug ? '' : ' ' + esc(PB_TITLE[o.slug] || op.sheetTitle)}</button>`;
+    });
+  }
+  if (line) h += `<div class="pbr-line">${line}</div>`;
+  if (i && i.note) h += `<div class="pbr-trig">${esc(i.note)}</div>`;
+  if (pbAsk) {
+    const s = esc(pbAsk.site);
+    h += '<div class="pbr-ask">' + (pbAsk.bring
+      ? `<span>You already have ticks here with no site.</span><button class="pbr-btn" onclick="pbAskGo('move')">Use them for ${s}</button><button class="pbr-btn" onclick="pbAskGo('new')">Start ${s} fresh</button>`
+      : `<span>These times are on ${esc(pbRunSite)}.</span><button class="pbr-btn" onclick="pbAskGo('new')">Start a separate ${s} run</button><button class="pbr-btn" onclick="pbAskGo('move')">Wrong site, move them to ${s}</button>`)
+      + '<button class="pbr-btn" onclick="pbAskGo(null)">Cancel</button></div>';
+  }
+  if (pbUndo) h += `<div class="pbr-ask"><span>${esc(pbUndo.label)}</span><button class="pbr-btn" onclick="pbUndoGo()">Undo</button></div>`;
+  const ats = r ? Object.values(r.t).map(t => t.at || 0) : [], last = Math.max(0, r && r.ev || 0, ...ats);
+  if (pbRunSite && last && Date.now() - last > 12 * 3600000) h += `<div class="pbr-ask"><span>Last time on this run is ${pbSince(last)}. New event? Clear the run first.</span></div>`;
+  return h;
+}
+function pbTimeHtml(p, pi, si) {
+  const t = pbTick(p.slug, pi, si);
+  if (!t || !pbLive(p)) return '';
+  return `<input class="pbr-tm" inputmode="numeric" maxlength="5" placeholder="--:--" title="Click to fix the time" aria-label="Time for ${esc(p.phases[pi].steps[si].text)}" value="${t.at ? pbHm(t.at) : ''}" onclick="event.stopPropagation()" onchange="pbSetTime('${pi}.${si}',this)" onkeydown="if(event.key==='Enter')this.blur()">`;
+}
+function pbNoteHtml(p, pi, si) {
+  const t = pbTick(p.slug, pi, si), k = pi + '.' + si;
+  if (!t || !pbLive(p) || !pbSaid(p, pi, si)) return '';
+  return '<div onclick="event.stopPropagation()">' + (pbNoteKey === k
+    ? `<input id="pbr-note" class="pbr-in" maxlength="200" placeholder="What they said" aria-label="Note for ${esc(p.phases[pi].steps[si].text)}" value="${esc(t.note || '')}" oninput="pbSetNote('${k}',this.value)" onkeydown="if(event.key==='Enter'){pbNoteKey=null;pbRenderDetail()}">`
+    : `<button class="pbr-lnk" onclick="pbEditNote('${k}')">${t.note ? esc(t.note) : '+ note'}</button>`) + '</div>';
+}
+// TOP and SC show on the step where you call them. Nothing on file, nothing shown.
+function pbWhoHtml(p, pi, si) {
+  const i = SITE_INFO[pbRunSite]; if (!i || !pbTimed(p.slug)) return '';
+  return pbStepWho(p, pi, si).filter(k => k !== 'OWN' && i[PB_WHO[k][0]]).map(k => `<span class="pbr-who">${esc(i[PB_WHO[k][0]])}</span>`).join('');
+}
+function pbTlRefresh() {
+  const p = PB_PLAYBOOKS.find(x => x.slug === pbCurrentSlug), el = document.getElementById('pbr-tl');
+  if (!p || !el) return;
+  const o = pbLive(p) ? pbTimeline(p) : { list: [], missing: 0 }, show = !!(o.list.length || o.missing);
+  el.parentNode.classList.toggle('side', show);
+  el.innerHTML = !show ? '' : (o.list.length ? '<ul class="pbr-list" aria-label="Timeline">' + o.list.map(x => `<li><span>${x[0]}</span><div>${esc(x[1])}</div></li>`).join('') + '</ul>' : '')
+    + `<div class="pbr-mut" id="pbr-miss">${o.missing ? o.missing + (o.missing === 1 ? ' ticked step has' : ' ticked steps have') + ' no time, so left out. Type one in to add it.' : ''}</div>`
+    + (o.list.length ? '<button class="pbr-copy" id="pbr-copy" onclick="pbCopyTl()">Copy timeline</button>' : '');
+}
+function pbCopyTl() {
+  const p = PB_PLAYBOOKS.find(x => x.slug === pbCurrentSlug), o = p && pbTimeline(p);
+  if (!o || !o.text) { showToast('Nothing with a time to copy yet'); return; }
+  const fail = () => {
+    const box = document.getElementById('pbr-tl'); let n = document.getElementById('pbr-pre');
+    if (!n) { n = document.createElement('pre'); n.id = 'pbr-pre'; box.appendChild(n); }
+    n.textContent = o.text;
+    const g = window.getSelection(), q = document.createRange(); q.selectNodeContents(n); g.removeAllRanges(); g.addRange(q);
+    showToast('Clipboard blocked. It is selected, press Ctrl+C');
+  };
+  try { navigator.clipboard.writeText(o.text).then(() => showToast('Timeline copied', 'ok'), fail); } catch (e) { fail(); }
+}
+// Time edits update in place. A full redraw here would swallow the next click.
+function pbSetTime(k, el) {
+  const [pi, si] = k.split('.'), cur = pbTick(pbCurrentSlug, +pi, +si), at = pbParseHm(el.value, cur && cur.at);
+  if (at) pbMutate(runs => { const r = pbEnsureRun(runs, pbCurrentSlug, pbRunSite); r.t[k] = Object.assign({}, r.t[k], { at }); });
+  else showToast('Use 24 hr time, like 23:47', 'warn');
+  const t = pbTick(pbCurrentSlug, +pi, +si); el.value = t && t.at ? pbHm(t.at) : '';
+  pbTlRefresh();
+}
+function pbSetEv(el) {
+  const r0 = pbRunOf(pbCurrentSlug, pbRunSite);
+  const first = r0 ? Math.min(...Object.values(r0.t).map(t => t.at || Infinity)) : Infinity;
+  const put = v => pbMutate(runs => { pbEnsureRun(runs, pbCurrentSlug, pbRunSite).ev = v; });
+  if (!el) {
+    put(Math.min(first, Date.now())); pbRenderDetail();
+    const i = document.getElementById('pbr-ev'); if (i) { i.focus(); i.select(); }
+    return;
+  }
+  if (!el.value.trim()) put(null);
+  else {
+    const at = pbParseHm(el.value, r0 && r0.ev || (isFinite(first) ? first : null));
+    if (at) put(at); else showToast('Use 24 hr time, like 23:47', 'warn');
+  }
+  const r = pbRunOf(pbCurrentSlug, pbRunSite); el.value = r && r.ev ? pbHm(r.ev) : '';
+  pbTlRefresh();
+}
+function pbSetNote(k, v) { pbMutate(runs => { const r = pbEnsureRun(runs, pbCurrentSlug, pbRunSite); r.t[k] = Object.assign({ at: null }, r.t[k], { note: v }); }); pbTlRefresh(); }
+function pbEditNote(k) { pbNoteKey = k; pbRenderDetail(); const n = document.getElementById('pbr-note'); if (n) n.focus(); }
+
+function pbLooseTicks(slug) { return Object.keys(pbCheckState).filter(c => pbCheckState[c] && c.indexOf(slug + '::') === 0); }
+function pbPickSite(site) {
+  const slug = pbCurrentSlug; pbAsk = null; pbUndo = null; pbNoteKey = null;
+  if (site === pbRunSite) { pbRenderDetail(); return; }
+  const target = pbRunOf(slug, site), cur = pbRunOf(slug, pbRunSite);
+  if (!site || pbHasTicks(target)) { pbRunSite = site; pbRenderDetail(); return; }
+  if (pbRunSite) {
+    if (pbHasTicks(cur)) { pbAsk = { site, bring: false }; pbRenderDetail(); return; }
+    pbRunSite = site; pbRenderDetail(); return;
+  }
+  const loose = pbLooseTicks(slug), t = cur ? cur.t : {};
+  // Ticks from just now belong to this event. Older or untimed ones could be
+  // left over from the last one, so ask.
+  const fresh = loose.every(c => { const x = t[c.split('::').slice(1).join('.')]; return x && x.at && Date.now() - x.at < 6 * 3600000; });
+  if (loose.length && !fresh) { pbAsk = { site, bring: true }; pbRenderDetail(); return; }
+  if (loose.length || (cur && cur.ev && Date.now() - cur.ev < 6 * 3600000)) pbMoveTo(site); else pbRunSite = site;
+  pbRenderDetail();
+}
+function pbMoveTo(site) {
+  const slug = pbCurrentSlug, from = pbRunSite, ph = pbPhaseOf(slug), loose = from ? [] : pbLooseTicks(slug);
+  pbMutate(runs => {
+    const old = runs[slug + '|' + from], r = pbEnsureRun(runs, slug, site);
+    if (old) { r.ev = old.ev; r.t = old.t; }
+    if (!from) {
+      const keep = {};
+      loose.forEach(c => { const k = c.split('::').slice(1).join('.'); keep[k] = r.t[k] || { at: null }; });
+      r.t = keep;
+    }
+    if (ph !== undefined) r.ph = ph;
+    delete runs[slug + '|' + from];
+  });
+  if (loose.length) { loose.forEach(c => { delete pbCheckState[c]; }); pbSaveChecks(); }
+  pbRunSite = site;
+}
+function pbAskGo(what) {
+  const a = pbAsk; pbAsk = null;
+  if (a && what === 'move') pbMoveTo(a.site);
+  else if (a && what === 'new') pbRunSite = a.site;
+  pbRenderDetail();
+}
+// Another tab changed the runs: show it, unless someone is typing here.
+window.addEventListener('storage', e => {
+  if (e.key !== PB_RUN_KEY) return;
+  const f = pbReadRuns(); if (f) pbRuns = f;
+  const v = document.getElementById('view-playbooks'), a = document.activeElement;
+  if (!v || !v.classList.contains('active') || (a && v.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) return;
+  if (pbCurrentSlug) pbRenderDetail(); else pbRenderList();
+});
+
 function pbPhaseProgress(p, pi) {
   let total = 0, done = 0;
   p.phases[pi].steps.forEach((s, si) => {
@@ -20094,6 +20492,10 @@ function pbPhaseProgress(p, pi) {
 // step made the bar top out well short of full and read as "you missed
 // something." Only phases with activity count, falling back to the first
 // phase when nothing has been touched yet, so the bar can always reach 100%.
+function pbRunPhaseProgress(p, pi) {
+  const st = p.phases[pi].steps;
+  return { done: st.filter((s, si) => pbTick(p.slug, pi, si)).length, total: st.length };
+}
 function pbPlaybookProgress(p) {
   const engaged = p.phases.map((ph, pi) => pi)
     .filter(pi => p.phases[pi].steps.some((s, si) => pbCheckState[pbStepKey(p.slug, pi, si)]));
@@ -20117,9 +20519,10 @@ function pbRenderList() {
   };
 
   const filtered = PB_PLAYBOOKS.filter(matches);
-  if (!filtered.length) { body.innerHTML = `<div class="pb-no-results">No playbooks match "${esc(q)}"</div>`; return; }
+  const top = pbStripHtml() + (pbPreSite ? `<div class="pbr-ask"><span>Pick a playbook to run for ${esc(pbPreSite)}.</span><button class="pbr-btn" onclick="pbPreSite='';pbRenderList()">Clear</button></div>` : '');
+  if (!filtered.length) { body.innerHTML = top + `<div class="pb-no-results">No playbooks match "${esc(q)}"</div>`; return; }
 
-  let html = '';
+  let html = top;
   PB_CATEGORY_ORDER.forEach(cat => {
     const items = filtered.filter(p => p.category === cat);
     if (!items.length) return;
@@ -20144,15 +20547,21 @@ function pbRenderList() {
   body.innerHTML = html;
 }
 
-function pbShowList() {
+function pbShowList(keepSite) {
+  if (!keepSite) pbPreSite = '';
+  pbRunSite = ''; pbAsk = null; pbUndo = null; pbNoteKey = null;
+  if (Object.keys(pbRuns).some(k => !pbHasTicks(pbRuns[k]))) pbMutate(runs => { Object.keys(runs).forEach(k => { if (!pbHasTicks(runs[k])) delete runs[k]; }); });
   document.getElementById('pb-list-view').style.display = 'block';
   document.getElementById('pb-detail-view').style.display = 'none';
   pbCurrentSlug = null;
   pbRenderList();
 }
 
-function pbOpenPlaybook(slug) {
+function pbOpenPlaybook(slug, site) {
   pbCurrentSlug = slug;
+  pbAsk = null; pbUndo = null; pbNoteKey = null;
+  site = site || pbPreSite || '';
+  pbRunSite = (SITE_INFO[site] && PB_NO_SITE.indexOf(slug) < 0) ? site : '';
   document.getElementById('pb-list-view').style.display = 'none';
   document.getElementById('pb-detail-view').style.display = 'block';
   pbRenderDetail();
@@ -20165,42 +20574,19 @@ function pbRenderDetail() {
   // Choose-one playbooks show a prompt until a path is picked, so a second
   // option cannot be missed by an operator who lands on the first phase and
   // starts working. Sequential playbooks open on phase 0 as before.
-  const choosing = !!p.choose && pbActivePhase[p.slug] === undefined;
-  const active = multiPhase ? (pbActivePhase[p.slug] || 0) : 0;
-  // With one phase on screen at a time, the bar reflects that phase — the
-  // tabs carry progress for the others.
-  const activeIdx = multiPhase ? (pbActivePhase[p.slug] || 0) : 0;
-  const { done, total } = multiPhase ? pbPhaseProgress(p, activeIdx) : pbPlaybookProgress(p);
-  const pct = total ? Math.round(done / total * 100) : 0;
+  const choosing = !!p.choose && pbPhaseOf(p.slug) === undefined;
+  const active = multiPhase ? (pbPhaseOf(p.slug) || 0) : 0;
   const titleEsc = p.sheetTitle.replace(/'/g, "\\'");
+  const count = pi => { const { done, total } = pbRunPhaseProgress(p, pi); return done ? `<small>${done}/${total}</small>` : ''; };
 
-  let html = `
-    <div class="pb-detail-title-row"><span class="pb-detail-icon">${p.icon}</span><span class="pb-detail-title">${esc(p.sheetTitle)}</span></div>
-    <span class="pb-cat-pill">${esc(p.category)}</span>
-    <div class="pb-detail-trigger">${esc(p.trigger)}</div>
-    <div class="pb-progress-row"${choosing ? ' style="display:none;"' : ''}>
-      <div class="pb-progress-bar"><div class="pb-progress-bar-fill" style="width:${pct}%;"></div></div>
-      <span class="pb-progress-label">${done}/${total}${multiPhase ? ' in ' + esc(p.phases[activeIdx].name.split(' — ')[0]) : ' steps'}</span>
-      ${p.choose ? `<button class="pb-reset-btn" onclick="pbClearPhase('${p.slug}')">Change path</button>` : ''}
-      <button class="pb-reset-btn" onclick="pbResetPlaybook()">Reset</button>
-    </div>
-    <div class="pb-feedback-row">
-      <button class="pb-suggest-link" onclick="pbToggleSuggestForm('pb-suggest-form-detail', '${p.slug}', '${titleEsc}')">&#128161; Suggest an update</button>
-    </div>
-    <div class="pb-suggest-form" id="pb-suggest-form-detail" style="display:none;">
-      <input type="text" class="pb-suggest-name-inp" id="pb-suggest-name-pb-suggest-form-detail" placeholder="Your name">
-      <textarea id="pb-suggest-text-pb-suggest-form-detail" placeholder="What should change on ${esc(p.sheetTitle)}&hellip;"></textarea>
-      <div class="pb-suggest-form-actions">
-        <button class="pb-suggest-cancel" onclick="pbToggleSuggestForm('pb-suggest-form-detail', '${p.slug}', '${titleEsc}')">Cancel</button>
-        <button class="pb-suggest-submit" onclick="pbSubmitSuggestion('pb-suggest-form-detail', '${p.slug}', '${titleEsc}')">Send</button>
-      </div>
-    </div>`;
-
+  let html = `<div class="pbr-head"><div class="pb-detail-title-row"><span class="pb-detail-icon">${p.icon}</span><span class="pb-detail-title">${esc(p.sheetTitle)}</span>${multiPhase || !count(0) ? '' : `<span class="pbr-mut">${count(0)}</span>`}</div>${pbPickHtml(p)}</div>
+    <div class="pbr-trig">${esc(p.trigger)}</div>
+    ${pbRunBarHtml(p)}`;
   if (choosing) {
     html += `<div class="pb-choose"><div class="pb-choose-q">${esc(p.choose)}</div><div class="pb-choose-grid">`;
     p.phases.forEach((ph, pi) => {
       let dn = 0;
-      ph.steps.forEach((s, si) => { if (pbCheckState[pbStepKey(p.slug, pi, si)]) dn++; });
+      ph.steps.forEach((s, si) => { if (pbTick(p.slug, pi, si)) dn++; });
       html += `<button class="pb-choose-opt" onclick="pbSetPhase('${p.slug}',${pi})">
         <span class="pb-choose-name">${esc(ph.name)}</span>
         <span class="pb-choose-meta">${ph.steps.length} steps${dn ? ' \u00b7 ' + dn + ' done' : ''}</span>
@@ -20210,30 +20596,29 @@ function pbRenderDetail() {
   }
 
   if (multiPhase && !choosing) {
-    html += `<div class="pb-phase-nav">`;
+    html += '<div class="pbr-tabs">';
     p.phases.forEach((ph, pi) => {
-      let d = 0;
-      ph.steps.forEach((s, si) => { if (pbCheckState[pbStepKey(p.slug, pi, si)]) d++; });
-      const complete = d === ph.steps.length;
-      html += `<button class="pb-phase-nav-btn${pi === active ? ' active' : ''}${complete ? ' complete' : ''}" onclick="pbSetPhase('${p.slug}',${pi})">${esc(ph.name)}${complete ? '<span class="pb-phase-count">\u2713</span>' : ''}</button>`;
+      html += `<button class="pbr-tab${pi === active ? ' on' : ''}" aria-pressed="${pi === active}" onclick="pbSetPhase('${p.slug}',${pi})">${esc(ph.name)}${count(pi)}</button>`;
     });
-    html += `</div>`;
+    html += (p.choose ? `<button class="pbr-lnk" onclick="pbClearPhase('${p.slug}')">Change path</button>` : '') + '</div>';
   }
 
+  html += '<div class="pbr-cols"><div>';
   p.phases.forEach((ph, pi) => {
     if (choosing) return;
     if (multiPhase && pi !== active) return;
-    html += ph.name ? `<div class="pb-phase-section"><div class="pb-phase-name" id="pb-phase-${pi}">${esc(ph.name)}</div>` : `<div class="pb-phase-section">`;
+    html += '<div class="pb-phase-section">' + (ph.name && !multiPhase ? `<div class="pb-phase-name">${esc(ph.name)}</div>` : '');
     ph.steps.forEach((s, si) => {
       const key = pbStepKey(p.slug, pi, si);
-      const isDone = !!pbCheckState[key];
+      const isDone = !!pbTick(p.slug, pi, si);
       html += `<div class="pb-step-row${isDone ? ' done' : ''}" onclick="pbToggleStep('${key}')">
         <span class="pb-step-check">${isDone ? '\u2713' : ''}</span>
         <div class="pb-step-body">
-          <div class="pb-step-text">${esc(s.text)}</div>${p.slug === 'log-types' ? pbLogTypeStdHtml(s.text) : ''}
+          <div class="pb-step-text">${esc(s.text)}${pbWhoHtml(p, pi, si)}</div>${p.slug === 'log-types' ? pbLogTypeStdHtml(s.text) : ''}
           ${s.notes.length ? `<div class="pb-step-notes">${s.notes.map(n => n.startsWith('!') ? `<div class="pb-note-warn">${esc(n.slice(1))}</div>` : `<div>${esc(n)}</div>`).join('')}</div>` : ''}
-          ${s.jump ? `<button class="pb-step-jump" onclick="event.stopPropagation();${s.jump.playbook ? `pbOpenPlaybook('${s.jump.playbook}')` : `pbSetPhase('${p.slug}',${s.jump.phase})`}">${esc(s.jump.label)} &rarr;</button>` : ''}
-        </div>
+          ${s.jump ? `<button class="pb-step-jump" onclick="event.stopPropagation();${s.jump.playbook ? `pbOpenPlaybook('${s.jump.playbook}','${pbRunSite}')` : `pbSetPhase('${p.slug}',${s.jump.phase})`}">${esc(s.jump.label)} &rarr;</button>` : ''}
+          ${pbNoteHtml(p, pi, si)}
+        </div>${pbTimeHtml(p, pi, si)}
       </div>`;
     });
     html += `</div>`;
@@ -20243,16 +20628,32 @@ function pbRenderDetail() {
     html += `<div class="pb-notes-callout"><div class="pb-notes-callout-hdr">Other Notes</div><ul style="margin:0;padding-left:16px;">${p.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
   }
 
+  html += `<div class="pbr-foot">
+      ${pbRunSite ? `<button class="pbr-lnk" onclick="scOpen('${pbRunSite}')">Site card</button>` : ''}
+      <button class="pbr-lnk" onclick="pbToggleSuggestForm('pb-suggest-form-detail', '${p.slug}', '${titleEsc}')">Suggest an update</button>
+      <button class="pbr-lnk" onclick="pbResetPlaybook()">${pbRunSite ? 'Clear run' : 'Reset'}</button>
+    </div>
+    <div class="pb-suggest-form" id="pb-suggest-form-detail" style="display:none;">
+      <input type="text" class="pb-suggest-name-inp" id="pb-suggest-name-pb-suggest-form-detail" placeholder="Your name">
+      <textarea id="pb-suggest-text-pb-suggest-form-detail" placeholder="What should change on ${esc(p.sheetTitle)}&hellip;"></textarea>
+      <div class="pb-suggest-form-actions">
+        <button class="pb-suggest-cancel" onclick="pbToggleSuggestForm('pb-suggest-form-detail', '${p.slug}', '${titleEsc}')">Cancel</button>
+        <button class="pb-suggest-submit" onclick="pbSubmitSuggestion('pb-suggest-form-detail', '${p.slug}', '${titleEsc}')">Send</button>
+      </div>
+    </div></div><div class="pbr-tl" id="pbr-tl"></div></div>`;
   document.getElementById('pb-detail-body').innerHTML = html;
+  pbTlRefresh();
 }
-
 function pbClearPhase(slug) {
-  delete pbActivePhase[slug];
+  if (pbRunSite) pbMutate(runs => { delete pbEnsureRun(runs, slug, pbRunSite).ph; });
+  else delete pbActivePhase[slug];
   pbRenderDetail();
 }
 
 function pbSetPhase(slug, pi) {
-  pbActivePhase[slug] = pi;
+  if (pbRunSite) pbMutate(runs => { pbEnsureRun(runs, slug, pbRunSite).ph = pi; });
+  else pbActivePhase[slug] = pi;
+  pbNoteKey = null;
   pbRenderDetail();
   const d = document.getElementById('pb-detail-body');
   if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -20266,6 +20667,14 @@ function pbLogTypeStdHtml(text){
   return '<div class="lt-std" onclick="event.stopPropagation()">' + list.map(n => '<button onclick="event.stopPropagation();stdGoStandard(\'' + n + '\')" title="Open in ROC Study \u203a NERC Standards">' + n + ' \u2197</button>').join('') + '</div>';
 }
 function pbToggleStep(key) {
+  const [slug, pi, si] = key.split('::'), k = pi + '.' + si;
+  if (pbTimed(slug)) {
+    const was = pbTick(slug, +pi, +si), p = PB_PLAYBOOKS.find(x => x.slug === slug);
+    pbUndo = null; pbNoteKey = null;
+    if (was) pbSnap('Cleared ' + p.phases[pi].steps[si].text + (was.at ? ' ' + pbHm(was.at) : ''));
+    pbMutate(runs => { const r = pbEnsureRun(runs, slug, pbRunSite); if (was) delete r.t[k]; else r.t[k] = { at: Date.now() }; });
+    if (pbRunSite) { pbRenderDetail(); return; }
+  }
   pbCheckState[key] = !pbCheckState[key];
   pbSaveChecks();
   pbRenderDetail();
@@ -20274,6 +20683,14 @@ function pbToggleStep(key) {
 function pbResetPlaybook() {
   const p = PB_PLAYBOOKS.find(x => x.slug === pbCurrentSlug);
   if (!p) return;
+  if (pbTimed(p.slug)) {
+    const r = pbRunOf(p.slug, pbRunSite);
+    if (pbRunSite && pbHasTicks(r) && !confirm('Clear the ' + pbRunSite + ' ' + (PB_TITLE[p.slug] || p.sheetTitle) + ' run and its times? Copy the timeline first if you still need it.')) return;
+    if (pbHasTicks(r) || pbLooseTicks(p.slug).length) pbSnap(pbRunSite ? pbRunSite + ' run cleared' : 'Steps cleared');
+    pbAsk = null; pbNoteKey = null;
+    pbMutate(runs => { delete runs[p.slug + '|' + pbRunSite]; });
+    if (pbRunSite) { pbRenderDetail(); return; }
+  }
   p.phases.forEach((ph, pi) => ph.steps.forEach((s, si) => { delete pbCheckState[pbStepKey(p.slug, pi, si)]; }));
   pbSaveChecks();
   pbRenderDetail();
@@ -23807,12 +24224,22 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.75';
+const APP_VERSION = 'v5.77';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-26c', v:'v5.77', date:'Dec 26', title:'Playbooks are easier to read', items:[
+    ['Changed','Playbooks open as just the steps. Pick a site when you are working an event, and the times, notes and timeline show up',null],
+    ['Changed','TOP and SC names sit on the step where you call them. Site card, Suggest an update and Clear run moved to the bottom',null],
+    ['Changed','One Copy timeline button, for SoftWrench or an email',null],
+    ['Fixed','Timeline shows how far ahead or behind the site clock is, even if this browser had an old time zone saved',null]]},
+  {id:'2026-12-26b', v:'v5.76', date:'Dec 26', title:'Run a playbook for a site', items:[
+    ['New','Playbooks: pick the site and TOP, SC and owner fill in. Two sites can run the same playbook at once',null],
+    ['New','Every tick saves the time. Tap a time to fix it, add a short note, and set the event time at the top',null],
+    ['New','Copy timeline, for the SoftWrench log or an email. Times are MST',null],
+    ['Changed','Clearing a step or a run can be undone. Runs stay in this browser only, for 14 days after the last change',null]]},
   {id:'2026-12-26a', v:'v5.75', date:'Dec 26', title:'Site cards', items:[
     ['New','Site card: owner, SC, TOP, BA, SCADA, nameplate, POI, band and resource ID for every site, plus wind, advisories and scan status. Open it from search (press k), the Asset Scan site name or Site Check',null],
     ['New','Missing or wrong on a card? + Add or \u201cthis is wrong\u201d sends it for review. No names or numbers go on the card',null],
@@ -24626,7 +25053,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <span id="roc-egg" onclick="rocEggTap()" style="cursor:default;display:inline-flex;padding:4px;margin:-4px;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg></span>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.75</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.77</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
