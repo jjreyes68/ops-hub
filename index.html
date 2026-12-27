@@ -1706,6 +1706,22 @@ body.dark .nerc-study-container{
 .op1-a{font:inherit;padding:0;border:0;background:none;color:var(--blue);cursor:pointer;text-align:left;}
 .op1-a:hover{text-decoration:underline;}
 .op1-mark{margin-top:8px;}
+.rs-head .act .tbtn{padding:7px 14px;font-size:13px;}
+.ot1-card{border:1px solid var(--border);border-radius:var(--r);background:var(--bg2);padding:18px;margin-top:14px;max-width:780px;}
+.ot1-n{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px;max-width:780px;}
+.ot1-n button{font-family:var(--m);font-size:12px;width:26px;height:28px;padding:0;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text3);cursor:pointer;}
+.ot1-n button.done{background:var(--gbg);color:var(--green);border-color:transparent;} .ot1-n button.cur{border-color:var(--blue);color:var(--text);font-weight:700;}
+.ot1-k{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12.5px;color:var(--text3);}
+.ot1-m{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--abg);color:var(--amber);white-space:nowrap;}
+.ot1-q{font-size:17px;font-weight:600;line-height:1.45;color:var(--text);margin:8px 0 14px;outline:none;}
+.ot1-c{font:inherit;font-size:14px;line-height:1.45;display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;padding:11px 13px;margin-top:8px;border:1px solid var(--border2);border-radius:8px;background:var(--bg2);color:var(--text);cursor:pointer;}
+.ot1-c i{width:15px;height:15px;margin-top:2px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;}
+.ot1-c:hover{border-color:var(--blue);} .ot1-c.on{border-color:var(--blue);background:var(--bbg);} .ot1-c.on i{border:5px solid var(--blue);}
+.ot1-f{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;} .ot1-f .tbtn{padding:7px 14px;font-size:13px;} .ot1-f .tbtn:disabled{opacity:.4;cursor:default;}
+.ot1-s{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:14px;padding:16px 18px;border-radius:var(--r);} .ot1-s.ok{background:var(--gbg);} .ot1-s.no{background:var(--abg);}
+.ot1-s b{display:block;font-size:19px;color:var(--text);} .ot1-s span{font-size:12.5px;color:var(--text2);}
+.ot1-w{padding:13px 15px;font-size:13.5px;} .ot1-w + .ot1-w{border-top:1px solid var(--border);} .ot1-w > b{display:block;margin:5px 0 3px;font-weight:600;color:var(--text);line-height:1.45;}
+.ot1-w p{margin:3px 0 0;color:var(--text2);line-height:1.5;} .ot1-w p.r{color:var(--green);}
 .lg-p{font-size:13px;color:var(--text2);line-height:1.55;margin:14px 0 0;} .lg-p b,.lg-ul b,.lg-say b{color:var(--text);}
 .lg-ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--text2);line-height:1.55;} .lg-ul li{margin:5px 0;}
 .lg-cap{font-size:12px;color:var(--text3);margin:12px 0 8px;}
@@ -16159,7 +16175,7 @@ function ghTab(id, btn) {
 }
 
 // ── Single line diagram explorer ─────────────────────────────────────────
-// Wolf's Operator 3 checklist asks operators to locate transformers, main
+// The Operator 3 checklist asks operators to locate transformers, main
 // breakers, feeder breakers and air switches on a real one-line. This is the
 // same shape as the Grid Entity Hierarchy widget: tap a component, read what
 // it is and what you would actually check on it.
@@ -18417,7 +18433,7 @@ function rocResetProgress() {
   ROC_QUESTIONS.forEach(q => { if (rocIsAuto(q)) rocClearPicks(q.id); });
   rocRevealed = {}; rocStepAt = {};
   try { localStorage.removeItem('roc_op1_ready'); } catch(e) {}
-  op1Open = {};
+  op1Open = {}; op1View = 'list'; op1Res = null; op1TClear();
   rsTab('learn');
   rocSetFilter('grid');
 }
@@ -18453,7 +18469,7 @@ function rsShell(){
   const rail = document.getElementById('rs-rail'), head = document.getElementById('rs-head'); if (!rail || !head) return;
   const op1 = rocFilter === 'op1', op1n = op1Count();
   rail.innerHTML = '<div class="rs-eyebrow">ROC STUDY</div>'
-    + '<button class="rs-ri' + (op1 ? ' on' : '') + (op1n.r === op1n.n ? ' done' : '') + '" onclick="rocSetFilter(\'op1\')">' + rsIco('op1') + '<span>Operator 1 prep</span><em>' + op1n.r + '/' + op1n.n + '</em></button>'
+    + '<button class="rs-ri' + (op1 ? ' on' : '') + (op1n.r === op1n.n ? ' done' : '') + '" onclick="op1View=\'list\';rocSetFilter(\'op1\')">' + rsIco('op1') + '<span>Operator 1 prep</span><em>' + op1n.r + '/' + op1n.n + '</em></button>'
     + '<div class="rs-rail-sep"></div>' + ROC_CATEGORIES.map(c => {
       const k = rsCounts(ROC_QUESTIONS.filter(q => q.cat === c.key)), done = k.g + k.r + k.m;
       return '<button class="rs-ri' + (rocFilter === c.key ? ' on' : '') + (k.g === k.n ? ' done' : '') + '" onclick="rocSetFilter(\'' + c.key + '\')">' + rsIco(c.key) + '<span>' + esc(RS_SHORT[c.key] || c.label) + '</span><em>' + done + '/' + k.n + '</em></button>';
@@ -18546,7 +18562,6 @@ function op1Toggle(id){
 }
 function op1Go(id, n){ const x = op1Items().find(i => i.id === id); if (x && x.learn[n]) x.learn[n][1](); }
 function op1Check(id){ const x = op1Items().find(i => i.id === id); if (x) rocStartDrill({ kind:'ids', value:x.q, title:x.t, every:true }); }
-function op1Mixed(){ rocStartDrill({ kind:'ids', value:op1Items().reduce((a, x) => a.concat(x.q), []), title:'Operator 1 prep' }); }
 // Pick a segment on a lesson card the same way a click would.
 function op1Seg(k, v){ const b = document.querySelector('[data-' + k + '="' + v + '"]'); if (b) b.click(); }
 function op1Learn(topic, wid, fn){
@@ -18564,9 +18579,12 @@ function op1HourEnding(){
 }
 function op1Render(head){
   const box = document.getElementById('op1-page'); if (!box) return;
-  const m = op1Marks(), c = op1Count();
+  if (op1View !== 'list') { op1TestRender(head, box); return; }
+  const m = op1Marks(), c = op1Count(), going = op1TLoad();
   head.innerHTML = '<div><div class="ey">NEW OPERATORS</div><h1>Operator 1 prep</h1><p>The Operator 1 checklist, plus the first calls. Learn it here, then show your trainer at the desk.</p></div>'
-    + '<div class="act"><button class="btn-p" onclick="op1Mixed()">Quiz Operator 1</button></div>'
+    + '<div class="act">'
+    + (op1Res ? '<button class="tbtn" onclick="op1Show(\'result\')">Last result</button>' : '')
+    + '<button class="btn-p" onclick="op1Show(\'intro\')">' + (going ? 'Continue the test' : 'Take the test') + '</button></div>'
     + '<div class="rs-prog" style="flex-basis:100%"><div class="rs-bar"><i class="g" style="width:' + (c.r / c.n * 100).toFixed(2) + '%"></i></div>'
     + '<span><b class="g">' + c.r + '</b> of ' + c.n + ' ready to show \u00b7 your own marks on this computer, not a sign-off</span></div>';
   box.innerHTML = OP1.map(g => '<h2 class="op1-g">' + esc(g[0]) + '</h2><div class="op1-list">' + g[1].map(x => {
@@ -18581,6 +18599,175 @@ function op1Render(head){
         + '<button class="tbtn op1-mark' + (on ? ' active-btn' : '') + '" aria-pressed="' + on + '" onclick="op1Toggle(\'' + x.id + '\')">' + (on ? '\u2713 Ready to show' : 'Mark ready to show') + '</button>'
         + '</div></details>';
     }).join('') + '</div>').join('');
+}
+
+// ── Operator 1 test ────────────────────────────────────────────────────
+// Same 25 questions for everyone; choices shuffle. 20 right to pass, and every
+// must-pass question right. Nothing is recorded: answers in progress stay in this
+// browser until it's finished, the result only on screen. Sign-off is in person.
+// [checklist item, question, choices (first one is right), why, must pass]
+const OP1_PASS = 20;
+const OP1_TEST = [
+  ['roles', 'You have two minutes to check a site. Which three things tell you it is in good shape?',
+    ['AVR and voltage, following ADS or AGC, and fully available', 'Weather, alarms and who is on site', 'MW output, irradiance and breaker status', 'Outage Board, turnover notes and open logs'],
+    'Those are the three things the ROC monitors and reports. Everything else feeds into one of them.'],
+  ['grid', 'You need the high-side breaker opened. Who do you ask for permission?',
+    ['The Transmission Operator (TOP)', 'The Transmission Owner (TO)', 'The Scheduling Coordinator (SC)', 'The Balancing Authority (BA)'],
+    'The TO owns the wires. The TOP runs them in real time, so that is who you call.'],
+  ['avr', 'The setpoint is 525 kV and the band is 498.75 to 551.25 kV. The POI reads 540 kV with AVR in auto. What do you do?',
+    ['Nothing to report, because it is in band', 'Call the TOP, because it is off setpoint', 'Switch in a reactor to bring it down', 'Lower the voltage setpoint to 520 kV'],
+    'The setpoint is the target. The band is how far it can move and still be OK.'],
+  ['he', 'The SC says the site is curtailed for HE 15. When is that?',
+    ['14:00 to 15:00', '15:00 to 16:00', '14:30 to 15:30', '15:00 until told otherwise'],
+    'Hour ending 15 is the hour that ends at 15:00.'],
+  ['turnover', 'Your shift is over and your turnover notes are posted. When can you leave?',
+    ['Once your relief is logged into their sites', 'Once your relief has clocked in at the door', 'Once your notes are posted in Teams', 'Once the clock hits shift change'],
+    'The ROC can\u2019t be without coverage. You own your sites until your relief is logged in.'],
+  ['scan', 'You are on nights. When is your Asset Scan due, and which sites do you scan?',
+    ['By 22:00, your own position\u2019s sites', 'By 06:00, every site in the fleet', 'By 22:00, every site in the fleet', 'By 10:00, your own position\u2019s sites'],
+    'Nights are due by 22:00 and days by 10:00. Each operator scans their own position and uploads it to SoftWrench.'],
+  ['log', 'A site\u2019s voltage is out of band again tonight and you called the TOP. That site already has an open voltage log for this month. How do you log it?',
+    ['Add an entry to the open log', 'Start a new unplanned outage log', 'Put it in the turnover notes only', 'Start a new general issue log'],
+    'Same site, same issue, so it goes in the same log and the whole history stays in one place. The log type is Regulatory Event, not an outage, because the site is still running.'],
+  ['log', 'A site trips on a fault and can\u2019t run. Which log type do you pick?',
+    ['UNPOU, unplanned outage', 'UNPDE, unplanned derate', 'MANOU, maintenance outage', 'GENIS, general issue'],
+    'It can\u2019t run, so it is an outage, and nobody planned it. A derate means it still runs at less than full capacity.'],
+  ['ticket', 'A derated site is back to full at 15:00. What closes it out?',
+    ['End the ticket, email the owner, update the Outage Board and log it', 'Log it in SoftWrench, and the ticket expires by itself', 'Take it off the Outage Board and tell the next shift', 'Email the owner that the site is back to full'],
+    'A ticket left open keeps the site showing derated to the SC and the market, and no alarm will tell you.'],
+  ['scada', 'The SC calls and says a site isn\u2019t hitting its setpoint. Which screen do you open first?',
+    ['Power: setpoint next to actual MW', 'Weather: irradiance and wind', 'Voltage: POI and cap bank status', 'Plant info: nameplate and equipment list'],
+    'First see for yourself whether actual is tracking setpoint. Then go to alarms and control mode to find out why.'],
+  ['dispatch', 'A new setpoint is on the ADS board, but the site\u2019s MW hasn\u2019t moved at all. What do you check next?',
+    ['Whether site SCADA received the new setpoint', 'Whether the TOP changed the voltage schedule', 'Whether the owner approved the change', 'Whether the outage card was submitted'],
+    'Work it in order: did it arrive, is the site listening (Remote or Auto), and can it comply (alarms, derate, state of charge)?'],
+  ['alarms', 'Four alarms come in together. Which one do you take first?',
+    ['HVAC failure with battery temperature rising', 'One inverter offline, site output normal', 'Transformer alarm', 'Security alarm at the gate'],
+    'Battery heat with no cooling can run away, and people can get hurt. The others still get worked today, after this one.', 1],
+  ['solar', 'Clear sky, strong irradiance, every inverter online, no alarms. The site is making 60% of what it should. What do you look for first?',
+    ['An active derate or curtailment setpoint', 'An open high-side breaker', 'A comms loss to the site', 'A low state of charge'],
+    'Healthy equipment and good sun point to a limit someone set. Check that before you troubleshoot equipment.'],
+  ['wind', 'A turbine trips. You reset it per the SOP and it trips again. What now?',
+    ['Escalate to the site team, and reset again only if the SOP allows', 'Leave it down and put it in the turnover notes', 'Keep resetting it until it holds', 'Submit an outage card for the whole site'],
+    'We try to keep it online, but repeat trips always go to the site team. Follow that site\u2019s SOP or the best practice in its OneNote for how many resets are allowed.'],
+  ['bess', 'Nameplate is 300 MW. SCADA shows 270 MW available and nobody has reported it. What do you do first?',
+    ['Submit the derate to the SC and call to confirm', 'Wait an hour to see if the packs come back', 'Add it to the Outage Board and watch it', 'Email the owner and submit it tomorrow'],
+    'The market still thinks it has 300 MW. After that, email the owner, update the Outage Board and log it.'],
+  ['oi', 'CAISO calls: \u201cOperating Instruction. Reduce to 50 MW at 14:15 until 16:00, for congestion.\u201d What do you say?',
+    ['\u201cReducing to 50 MW at 14:15 until 16:00, for congestion. Is that correct?\u201d', '\u201cCopy that. We\u2019ll take care of it and log it on our end.\u201d', '\u201cUnderstood, going to 50 MW now. Thanks for the call.\u201d', '\u201cLet me check with the SC first, then I\u2019ll call you back.\u201d'],
+    'Say it back and get their \u201cthat\u2019s correct\u201d before you act. Your own words are fine as long as all four parts are there.', 1],
+  ['oi', 'A caller gives you an Operating Instruction with the MW and start time, but no stop time or reason. What do you do?',
+    ['Ask for the missing parts, then repeat it all back', 'Carry it out, and call back later for the rest', 'Repeat back what you have and start', 'Tell them you can\u2019t accept it'],
+    'You need all four parts before you repeat it back: what, start, stop and why.', 1],
+  ['staysafe', 'A tech missed a StaySafe check-in. You tried them once and got no answer. What\u2019s next?',
+    ['Try their supervisor or someone nearby', 'Keep calling the tech until they pick up', 'Wait 10 minutes, then try the tech again', 'Log it and tell the next shift'],
+    'One try to the tech, then their supervisor or a nearby employee. At 10 minutes with no contact, call local emergency services for a welfare check.', 1],
+  ['hail', 'A site is in hail stow. The storm has passed and the sky is clear, but no all clear has come in. What do you do?',
+    ['Stay stowed until Indji gives the all clear', 'Go back to tracking, because the sky is clear', 'Go back to tracking after 30 minutes', 'Ask the owner if you can unstow'],
+    'The all clear comes from Indji by email or text. Then start auto tracking, check that it is running, and update the owner, field and SC.'],
+  ['switch', 'You are following a switching order. The feeder breakers are open and the HV breaker is next. What has to happen first?',
+    ['The TOP gives permission to open it', 'The owner gives permission to open it', 'The SC ends the outage', 'The Megapacks go back to enabled'],
+    'Always ask the TOP before leaving or returning to the grid.', 1],
+  ['trip', 'The high-side breaker shows open, but the SC still sees the site making 80 MW. What is this?',
+    ['A bad breaker indication, so leave it running and tell the TOP', 'A site trip, so submit a 0 MW outage card', 'A comms loss, so restart SCADA', 'A feeder trip, so submit a partial derate'],
+    'If it is still producing, it isn\u2019t a trip. Don\u2019t submit an outage card. Tell the TOP and send field to check the breaker.'],
+  ['trip', 'The high side is open, output is 0 MW, and you\u2019ve confirmed the site is down. Who do you call first?',
+    ['The TOP', 'The SC', 'The site owner', 'The field team'],
+    'Ask if they see the same breaker position and if they know why. The SC is your next call, then the outage card, field and owner.', 1],
+  ['oob', 'POI voltage goes above the band. The cap banks are in, and you know taking them out would help. What do you do?',
+    ['Call the TOP and do what they direct', 'Take the caps out, then call the TOP', 'Email the owner and wait for an answer', 'Watch it for 30 minutes before calling'],
+    'The TOP owns the voltage schedule. Knowing the fix doesn\u2019t make it ours to switch. Then log it.', 1],
+  ['oob', 'AVR drops to manual and comes back by itself in 5 minutes. What do you do?',
+    ['Call the TOP anyway, and log it', 'Log it only, because NERC allows 30 minutes', 'Call the SC, and let them tell the TOP', 'Nothing, because it fixed itself'],
+    'Our rule is to call the TOP right away, every time. NERC allows 30 minutes, but we don\u2019t use it.', 1],
+  ['comms', 'Every value at one site is frozen and the trend is a flat line. No alarms. What do you do first?',
+    ['Refresh SCADA and try another login, then call the TOP', 'Submit a full site outage card', 'Wait for a comms alarm to confirm it', 'Send a tech to restart the equipment'],
+    'Rule out our side first. Then ask the TOP and the SC if they still see the site, because frozen data can also be a trip. A site that lost comms usually can\u2019t send an alarm.']
+];
+let op1View = 'list', op1T = null, op1Res = null;   // op1T = test in progress: { o: choice order per question, p: picks, i: current }
+const op1Must = () => OP1_TEST.filter(t => t[4]).length;
+function op1TLoad(){
+  try { const t = JSON.parse(localStorage.getItem('roc_op1_test') || 'null');
+    if (t && Array.isArray(t.o) && t.o.length === OP1_TEST.length && Array.isArray(t.p) && t.p.length === OP1_TEST.length
+      && t.o.every((o, n) => Array.isArray(o) && o.slice().sort().join() === OP1_TEST[n][2].map((_, k) => k).join())) { t.i = Math.min(Math.max(t.i | 0, 0), OP1_TEST.length - 1); return t; }
+  } catch(e) {} return null;
+}
+function op1TSave(){ if (op1T) safeLocalSet('roc_op1_test', JSON.stringify(op1T)); }
+function op1TClear(){ op1T = null; try { localStorage.removeItem('roc_op1_test'); } catch(e) {} }
+function op1TLeft(){ return op1T.p.filter(x => x == null).length; }
+function op1Show(v){ op1View = v; rsShell(); window.scrollTo({ top: 0 }); }
+function op1TStart(){
+  if (op1TLoad() && !confirm('Start over? The answers you have so far will be cleared.')) return;
+  op1T = { o: OP1_TEST.map(t => atShuffle(t[2].map((_, k) => k))), p: OP1_TEST.map(() => null), i: 0 };
+  op1Res = null; op1TSave(); op1Show('test');
+}
+function op1TResume(){ op1T = op1TLoad(); op1Show(op1T ? 'test' : 'intro'); }
+function op1TPick(k){
+  op1T.p[op1T.i] = k; op1TSave();
+  document.querySelectorAll('#op1-page .ot1-c').forEach(b => { const on = +b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  const n = document.querySelector('#op1-page .ot1-n button.cur'); if (n) n.classList.add('done');
+  op1THead(); op1TNav();
+}
+function op1TGo(i){ op1T.i = i; op1TSave(); rsShell(); const h = document.getElementById('ot1-q'); if (h) h.focus({ preventScroll: true }); }
+function op1TFinish(){
+  if (!op1T) return;
+  const miss = op1T.p.findIndex(x => x == null); if (miss >= 0) { op1TGo(miss); return; }
+  const wrong = OP1_TEST.map((t, n) => ({ n, k: op1T.p[n] })).filter(x => x.k !== 0);
+  const must = wrong.filter(x => OP1_TEST[x.n][4]).length, right = OP1_TEST.length - wrong.length;
+  op1Res = { right, wrong, must, pass: right >= OP1_PASS && !must, at: Date.now() };
+  op1TClear(); op1Show('result');
+}
+// Opens the checklist item behind a missed question.
+function op1Review(id){
+  op1Open[id] = true; op1Show('list');
+  const el = document.querySelector('[data-op1="' + id + '"]');
+  if (el) { window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 90) }); el.classList.add('std-flash'); setTimeout(() => el.classList.remove('std-flash'), 2200); }
+}
+function op1TTitle(ey, h, p, act){ return '<div><div class="ey">' + ey + '</div><h1>' + h + '</h1>' + (p ? '<p>' + p + '</p>' : '') + '</div><div class="act">' + (act || '') + '</div>'; }
+function op1THead(){
+  const h = document.getElementById('ot1-prog'); if (!h) return; const n = OP1_TEST.length, d = n - op1TLeft();
+  h.innerHTML = '<div class="rs-bar"><i class="g" style="width:' + (d / n * 100) + '%"></i></div><span><b class="g">' + d + '</b> of ' + n + ' answered</span>';
+}
+function op1TNav(){
+  const f = document.getElementById('ot1-nav'); if (!f) return; const last = op1T.i === OP1_TEST.length - 1, left = op1TLeft();
+  f.innerHTML = '<button class="tbtn"' + (op1T.i ? '' : ' disabled') + ' onclick="op1TGo(op1T.i-1)">Back</button>'
+    + (last ? '' : '<button class="' + (left ? 'btn-p' : 'tbtn') + '" onclick="op1TGo(op1T.i+1)">Next</button>')
+    + (!left ? '<button class="btn-p" onclick="op1TFinish()">Finish the test</button>' : last ? '<button class="btn-p" onclick="op1TFinish()">Go to the ' + (left === 1 ? 'one' : left) + ' you skipped</button>' : '');
+}
+function op1TestRender(head, box){
+  const back = '<button class="tbtn" onclick="op1Show(\'list\')">Back to prep</button>', N = OP1_TEST.length;
+  const tag = '<span class="ot1-m">Must pass</span>';
+  if (op1View === 'test' && !op1T) op1T = op1TLoad();
+  if ((op1View === 'test' && !op1T) || (op1View === 'result' && !op1Res)) op1View = 'intro';
+  if (op1View === 'intro') {
+    const t = op1TLoad();
+    head.innerHTML = op1TTitle('OPERATOR 1', 'Operator 1 test', N + ' questions, the same for everyone', back);
+    box.innerHTML = '<div class="ot1-card"><ul class="lg-ul" style="margin-top:0;"><li><b>To pass:</b> ' + OP1_PASS + ' of ' + N + ' right, and all ' + op1Must() + ' marked ' + tag + ' have to be right.</li>'
+      + '<li><b>Take it without looking things up.</b> You see how you did at the end.</li><li><b>Got interrupted?</b> Your answers are saved on this computer until you finish.</li>'
+      + '<li><b>Retakes:</b> same day is fine.</li></ul><div class="ot1-f">'
+      + (t ? '<button class="btn-p" onclick="op1TResume()">Continue, ' + t.p.filter(x => x != null).length + ' of ' + N + ' answered</button><button class="tbtn" onclick="op1TStart()">Start over</button>' : '<button class="btn-p" onclick="op1TStart()">Start the test</button>') + '</div></div>';
+    return;
+  }
+  if (op1View === 'test') {
+    const i = op1T.i, t = OP1_TEST[i], item = op1Items().find(x => x.id === t[0]);
+    head.innerHTML = op1TTitle('OPERATOR 1', 'Operator 1 test', '', '<button class="tbtn" onclick="op1Show(\'list\')">Save and exit</button>') + '<div class="rs-prog" id="ot1-prog" style="flex-basis:100%"></div>';
+    box.innerHTML = '<div class="ot1-n" aria-label="Questions">' + OP1_TEST.map((_, n) => '<button class="' + (n === i ? 'cur ' : '') + (op1T.p[n] != null ? 'done' : '') + '"' + (n === i ? ' aria-current="true"' : '') + ' aria-label="Question ' + (n + 1) + (op1T.p[n] != null ? ', answered' : '') + '" onclick="op1TGo(' + n + ')">' + (n + 1) + '</button>').join('') + '</div>'
+      + '<div class="ot1-card"><div class="ot1-k">Question ' + (i + 1) + ' of ' + N + ' \u00b7 ' + esc(item ? item.t : '') + (t[4] ? tag : '') + '</div>'
+      + '<div class="ot1-q" id="ot1-q" tabindex="-1">' + t[1] + '</div><div role="radiogroup" aria-labelledby="ot1-q">'
+      + op1T.o[i].map(k => '<button class="ot1-c' + (op1T.p[i] === k ? ' on' : '') + '" role="radio" aria-checked="' + (op1T.p[i] === k) + '" data-k="' + k + '" onclick="op1TPick(' + k + ')"><i></i><span>' + t[2][k] + '</span></button>').join('')
+      + '</div><div class="ot1-f" id="ot1-nav"></div></div>';
+    op1THead(); op1TNav(); return;
+  }
+  const R = op1Res, when = new Date(R.at).toLocaleString('en-US', { timeZone:'America/Phoenix', month:'short', day:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit', hour12:false });
+  const need = R.pass ? 'Show this screen to your trainer, then do the desk checkout.'
+    : [R.right < OP1_PASS ? 'You need ' + OP1_PASS + ' right.' : '', R.must ? 'You missed ' + R.must + ' of the must-pass questions.' : '', 'Go back over the items below, then retake it.'].filter(Boolean).join(' ');
+  head.innerHTML = op1TTitle('OPERATOR 1 TEST', R.pass ? 'Passed' : 'Not yet', need, back + '<button class="' + (R.pass ? 'tbtn' : 'btn-p') + '" onclick="op1TStart()">Retake the test</button>');
+  // A miss shows the right answer only once they have passed, so a same-day retake still means something.
+  box.innerHTML = '<div class="ot1-s ' + (R.pass ? 'ok' : 'no') + '"><div><b>' + R.right + ' of ' + N + '</b><span>right</span></div><div><b>' + (op1Must() - R.must) + ' of ' + op1Must() + '</b><span>must pass</span></div><div><b>' + when + '</b><span>Arizona time</span></div></div>'
+    + (R.wrong.length ? '<h2 class="op1-g">' + (R.pass ? 'What you missed' : 'Go back over these') + '</h2><div class="op1-list">' + R.wrong.map(w => { const t = OP1_TEST[w.n], it = op1Items().find(x => x.id === t[0]);
+        return '<div class="ot1-w"><div class="ot1-k"><button class="op1-a" onclick="op1Review(\'' + t[0] + '\')">' + esc(it ? it.t : '') + ' \u203a</button>' + (t[4] ? tag : '') + '</div><b>' + t[1] + '</b><p>You said: ' + t[2][w.k] + '</p>'
+          + (R.pass ? '<p class="r">Right answer: ' + t[2][0] + '</p><p>' + t[3] + '</p>' : '') + '</div>'; }).join('') + '</div>' : '')
+    + '<p class="lg-cap">Nothing is saved. This result is gone when you close or refresh the page.</p>';
 }
 
 // ── Logging lesson ─────────────────────────────────────────────────────
@@ -18600,7 +18787,7 @@ const LG_F = [
   ['Actual Start / Stop', '12/01 00:00 to 12/31 23:59', 'When it really started and ended. This one runs all month, so every voltage call goes in the same log.']
 ];
 const LG_T = [
-  ['A site trips on a fault and can\u2019t run', 'UNPOU', ['UNPDE','MANOU','GENIS'], 'It can\u2019t run and nobody planned it, so it is an unplanned outage.'],
+  ['A turbine faults and can\u2019t run until it is fixed', 'UNPOU', ['UNPDE','MANOU','GENIS'], 'It can\u2019t run and nobody planned it, so it is an unplanned outage.'],
   ['A site is stuck at 70% after an inverter fault', 'UNPDE', ['UNPOU','CURTA','MANDE'], 'It still runs, just not at full capacity. That is a derate.'],
   ['A part is close to failing, but it will last until next week\u2019s repair', 'MANOU', ['UNPOU','PLNOU','PLOPR'], 'It has to be able to run until the following week. If it can\u2019t, it is UNPOU.'],
   ['The yearly outage that has been on the calendar for months', 'PLNOU', ['MANOU','UNPOU','PLOPR'], 'Scheduled well in advance, and usually in the plant budget.'],
@@ -23683,12 +23870,17 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.83';
+const APP_VERSION = 'v5.85';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-27c', v:'v5.85', date:'Dec 27', title:'One button on Operator 1 prep', items:[
+    ['Changed','Only the test is at the top now. To practice, use Check yourself on each item',null]]},
+  {id:'2026-12-27b', v:'v5.84', date:'Dec 27', title:'Operator 1 test', items:[
+    ['New','Operator 1 test, on the Operator 1 prep page in ROC Study. 25 questions, 20 to pass, and the 8 must-pass ones have to be right',null],
+    ['New','It scores itself and lists what to go back over. If you get interrupted, your answers wait on that computer',null]]},
   {id:'2026-12-27a', v:'v5.83', date:'Dec 27', title:'Operator 1 prep', items:[
     ['New','Operator 1 prep in ROC Study. Every checklist item with where to learn it, questions to check yourself, and what to show your trainer',null],
     ['New','Logging and Asset Scan lessons, in ROC Study under Procedures',null],
@@ -24098,7 +24290,8 @@ function gsIndex() {
     });
   } catch(e) {}
   try {
-    [['Operator 1 prep', 'operator 1 prep checklist new operator onboarding training trainer ojt', () => rocSetFilter('op1')],
+    [['Operator 1 prep', 'operator 1 prep checklist new operator onboarding training trainer ojt', () => { op1View = 'list'; rocSetFilter('op1'); }],
+     ['Operator 1 test', 'operator 1 test exam competency pass must pass new operator', () => { op1View = 'intro'; rocSetFilter('op1'); }],
      ['Logging lesson', 'logging lesson softwrench operator log entry sub-log gads breaker trip log type', () => op1Learn('procedures', 'loglesson')],
      ['Asset Scan lesson', 'asset scan lesson asset scanning tool ast responsibility export upload', () => op1Learn('procedures', 'scanlesson')]
     ].forEach(x => out.push({ kind:'Study', label:x[0], sub:'ROC Study', text:x[1], go:() => { switchView('roc', null); x[2](); } }));
@@ -24332,7 +24525,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <span style="cursor:default;display:inline-flex;padding:4px;margin:-4px;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg></span>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.83</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.85</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
