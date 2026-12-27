@@ -7254,7 +7254,7 @@ async function load() {
   SITES = await loadSitesAsync();
   pruneOrphanBoardState();
 
-  // Built here (ahead of clInit's own call to the same function) so the
+  // Built here (ahead of the second call further down) so the
   // site alias table is ready before the very first renderAll() paint —
   // otherwise Quick Timer's site chips would silently be missing until
   // whatever render happens to fire next.
@@ -7276,7 +7276,7 @@ async function load() {
   restoreRecurringTimers();
   asInit();
   swInit();
-  clInit();
+  spBuildSiteTable();
   dmInit();
   // Restore escalation contacts
   const rows = document.querySelectorAll('#esc-tbody tr');
@@ -9599,55 +9599,16 @@ function renderSiteBoard(){
   <div class="board-scan-list">${rows}</div>`;
 }
 
-// ── FLEET OVERVIEW (the Handoff page) ───────────────────────────────────────
-// Same underlying site list and status data as before, no scan checkbox —
-// this page isn't about "did I check it," it's about "what does the next
-// operator need to know." Notes are addable, editable, and resolvable
-// independently of each other.
-let siteStatusEntryEditingId = null; // `${boardKey}|${entryId}` or null
-
-function fmtLightTs(ts){
-  const d = new Date(ts);
-  return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-}
 
 
 
-// Not real scan sites — always available in the search below, never part
-// of the Scans checklist (getBoardItems), only shown here on ROC Passdown.
-const FLEET_EXTRA_ITEMS=[
-  {boardKey:'x_ROC', label:'ROC'},
-  {boardKey:'x_OTHER', label:'Other'},
-  {boardKey:'x_ALLWIND', label:'All Wind', fleetCategory:'Wind', pinned:true},
-  {boardKey:'x_ALLSOLAR', label:'All Solar', fleetCategory:'Solar', pinned:true},
-  {boardKey:'x_ALLBESS', label:'All BESS', fleetCategory:'BESS', pinned:true}
-];
-
-
-let fleetAddOpen = false;
-let fleetAddQuery = '';
-let fleetAddSelected = null; // boardKey once a site is chosen from search
 
 
 
-function fleetAddResultsHtml(matches){
-  if (!matches.length) return `<div class="fleet-add-empty">No matches</div>`;
-  return matches.map(i => `<div class="fleet-add-result" onclick="event.stopPropagation();selectFleetAddSite('${i.boardKey}')">${esc(i.label)}</div>`).join('');
-}
 
-// Only updates the results list, not the search input itself, so typing
-// doesn't lose focus the way a full re-render would.
-function renderFleetAddResultsOnly(){
-  const inp = document.getElementById('fleet-add-search');
-  fleetAddQuery = inp ? inp.value : '';
-  const q = fleetAddQuery.trim().toLowerCase();
-  const matches = fleetAllItems()
-    .filter(i => i.label.toLowerCase().includes(q))
-    .sort((a,b) => a.label.localeCompare(b.label))
-    .slice(0, 8);
-  const resultsEl = document.getElementById('fleet-add-results');
-  if (resultsEl) resultsEl.innerHTML = fleetAddResultsHtml(matches);
-}
+
+
+
 
 
 // Same categorization already used on the Log Builder tab, reused here so
@@ -9661,223 +9622,32 @@ function renderFleetAddResultsOnly(){
 // silently trusting either table over the other.
 const FLEET_CATEGORY_FIX={ BLKW1:'Solar' };
 
-function fleetItemCategory(item){
-  if (item.fleetCategory) return item.fleetCategory;
-  if (item.boardKey==='x_ROC' || item.boardKey==='x_OTHER') return 'Other';
-  if (FLEET_CATEGORY_FIX[item.label]) return FLEET_CATEGORY_FIX[item.label];
-  const id = (item.siteIds && item.siteIds.length) ? item.siteIds[0] : null;
-  const type = clGetAssetType(item.label, id);
-  return (type==='BESS'||type==='Solar'||type==='Wind') ? type : 'Other';
-}
-const FLEET_CAT_ORDER=['BESS','Solar','Wind','Other'];
-
-
-// Interim bridge while the team transitions to actually using this page —
-// reads whatever's currently flagged and formats it site-by-site, ready to
-// paste straight into Teams. Doesn't change anything about the page itself,
-// just reads what's already there.
-function copyRocPassdownText(){
-  const items = fleetAllItems()
-    .filter(i => siteStatusEntries(i.boardKey).length > 0)
-    .sort((a,b) => a.label.localeCompare(b.label));
-  if (!items.length) { showToast('Nothing flagged to copy'); return; }
-  const now = new Date();
-  const header = `ROC Passdown — ${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-  const body = items.map(item => {
-    const lines = siteStatusEntries(item.boardKey).map(e => '- ' + e.text).join('\n');
-    return `${item.label}:\n${lines}`;
-  }).join('\n\n');
-  const text = `${header}\n\n${body}`;
-  navigator.clipboard.writeText(text)
-    .then(() => showToast('Copied — ready to paste into Teams'))
-    .catch(() => showToast('Could not copy — try again'));
-}
-
-// "Since you were last here" — one line, not a badge on every card. Compares
-// against when this browser last opened the page (local only, not shared)
-// and pulls only the entries touched since then from siteStatusHistory.
-// Marking fleetLastViewed happens immediately on open, not after the query
-// resolves, so a slow network doesn't distort what counts as "since."
-//
-// fleetDigestRows holds the raw rows from that one query — the banner text
-// and its optional expanded detail are both built from this same cached
-// data, so opening/closing the detail never re-queries Firestore.
-let fleetDigestRows = null; // null = nothing to show; array = has entries
-let fleetDigestOpen = false;
-
-
-
-// Same brief line as before by default — the detail underneath only
-// exists in the DOM when actually opened, so the common case (glance and
-// move on) stays exactly as light as it already was.
-
-// Click anywhere outside an open note editor closes it — no Cancel/Close
-// button needed, one fewer thing on screen. Open-triggers (+ buttons, click
-// to edit) stop propagation so the same click that opens one can't also be
-// read as "clicked outside" and immediately close it again.
-document.addEventListener('click', function(ev){
-  let changed=false;
-  if (siteStatusEditingKey) {
-    const zone = document.querySelector('[data-status-zone="'+siteStatusEditingKey+'"]');
-    if (!zone || !zone.contains(ev.target)) { siteStatusEditingKey=null; changed=true; }
-  }
-  if (siteStatusEntryEditingId) {
-    const zone = document.querySelector('[data-entry-zone="'+siteStatusEntryEditingId+'"]');
-    if (!zone || !zone.contains(ev.target)) { siteStatusEntryEditingId=null; changed=true; }
-  }
-  if (fleetAddOpen) {
-    const zone = document.querySelector('[data-status-zone="fleet-add"]');
-    if (!zone || !zone.contains(ev.target)) { fleetAddOpen=false; fleetAddSelected=null; fleetAddQuery=''; changed=true; }
-  }
-});
-
-// ── SITE STATUS ───────────────────────────────────────────────────────────
-// Current, shared, real-time "what's actually going on" per site — separate
-// from the scan checkbox on purpose (see the board row split below) and
-// separate from S/localStorage on purpose: every operator needs to see the
-// SAME status, so this lives in Firestore like Shared Reminders / Team Notes,
-// not in the per-browser board state.
-//
-// Reminder for whoever's deploying this: siteStatus and siteStatusHistory
-// are NEW Firestore collections — they need their own security rules added
-// (same shape as sharedReminders/teamNotes/playbookSuggestions) or every
-// write will fail with "Missing or insufficient permissions".
-//
-// siteStatus/{boardKey}    — { siteLabel, entries: [{id,text,ts}], updatedAt }
-//                             A site can have several open items at once
-//                             (comms issue AND a derated inverter, say) —
-//                             each is its own entry, added and resolved
-//                             independently, never concatenated into one
-//                             shared blob a second note has to be typed
-//                             into around the first one.
-// siteStatusHistory (auto) — append-only. One doc per entry added, one per
-//                             entry resolved — this is what answers "when
-//                             was this first reported" later, and what the
-//                             manager History report reads from.
-let siteStatuses = {}; // boardKey -> {siteLabel, entries:[{id,text,ts}], updatedAt}
-let siteStatusEditingKey = null;
-
-
-// Defensive against older saved docs from before entries existed — treated
-// as having no open notes rather than crashing the render.
-function siteStatusEntries(boardKey) {
-  const s = siteStatuses[boardKey];
-  return (s && Array.isArray(s.entries)) ? s.entries : [];
-}
 
 
 
 
 
 
-// ── SITE HISTORY (manager report) ───────────────────────────────────────────
-// Reads siteStatusHistory — never writes. A generated view of the same data
-// operators already produce just by keeping status current, not a second
-// place anyone has to maintain. Site filter is applied client-side after a
-// date-range fetch, on purpose, so this doesn't need a Firestore composite
-// index to be configured before it works.
-//
-// Sort, quick-filter, and the summary line below all operate purely on
-// shLastRows, the rows already sitting in memory from the last query — no
-// extra Firestore reads, no new collections, nothing persisted.
-let shLastRows = [];
-let shSortKey = 'ts';
-let shSortDir = 'desc';
-let shFilterText = '';
-
-// Schedule has its own isoDate, but it's private to that module —
-// invisible from here even though it looks global. This is a standalone
-// copy so History never silently depends on another feature's internals.
-function shIsoDate(d){
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-}
 
 
-// Default window kept small on purpose — most of what's in this collection
-// right now is test data from building this feature. Widen with the date
-// pickers any time a real wider pull is actually needed.
-const SH_DEFAULT_DAYS = 7;
 
 
-function shSetSort(key){
-  if (shSortKey===key) { shSortDir = shSortDir==='asc' ? 'desc' : 'asc'; }
-  else { shSortKey=key; shSortDir = key==='ts' ? 'desc' : 'asc'; }
-  shRenderTableContainer();
-}
 
-function shApplyFilter(){
-  shFilterText = document.getElementById('sh-quickfilter').value;
-  shRenderTableContainer();
-}
 
-// Filter + sort happen fresh each render, straight off shLastRows — nothing
-// cached, nothing that can drift out of sync with what was actually fetched.
-function shGetDisplayRows(){
-  let rows = shLastRows;
-  const q = shFilterText.trim().toLowerCase();
-  if (q) {
-    rows = rows.filter(r => (r.siteLabel||'').toLowerCase().includes(q) || (r.text||'').toLowerCase().includes(q));
-  }
-  return [...rows].sort((a,b) => {
-    let av, bv;
-    if (shSortKey==='site') { av=(a.siteLabel||'').toLowerCase(); bv=(b.siteLabel||'').toLowerCase(); }
-    else if (shSortKey==='action') { av=a.action||''; bv=b.action||''; }
-    else { av=a.ts||0; bv=b.ts||0; }
-    if (av<bv) return shSortDir==='asc' ? -1 : 1;
-    if (av>bv) return shSortDir==='asc' ? 1 : -1;
-    return 0;
-  });
-}
 
-function shSortArrow(key){
-  if (shSortKey!==key) return '';
-  return shSortDir==='asc' ? ' ▲' : ' ▼';
-}
 
-// Builds the outer shell once per query — the filter input lives here and
-// is never rebuilt by typing, only by a fresh "Run report".
-function shRenderTable(){
-  const resultsEl=document.getElementById('sh-results');
-  if(!shLastRows.length){
-    resultsEl.innerHTML='<div class="empty-state compact"><div class="empty-state-icon">📋</div><div class="empty-state-title">No history in this range</div><div class="empty-state-sub">Try widening the date range.</div></div>';
-    return;
-  }
-  resultsEl.innerHTML=`<input type="text" id="sh-quickfilter" class="sh-quickfilter" placeholder="Filter these results — site or text..." value="${esc(shFilterText)}" oninput="shApplyFilter()">
-  <div id="sh-table-container"></div>`;
-  shRenderTableContainer();
-}
 
-// Everything that actually changes when you filter or sort — rebuilt on
-// every keystroke, but the input above it is untouched, so focus and
-// cursor position never get disturbed.
-function shRenderTableContainer(){
-  const containerEl=document.getElementById('sh-table-container');
-  if(!containerEl) return;
-  const rows=shGetDisplayRows();
 
-  const reported=shLastRows.filter(r=>r.action==='set').length;
-  const updated=shLastRows.filter(r=>r.action==='edit').length;
-  const resolved=shLastRows.filter(r=>r.action==='clear').length;
-  const summary = `<div class="sh-summary">${shLastRows.length} entries — ${reported} reported, ${updated} updated, ${resolved} resolved${shFilterText.trim() ? ` · showing ${rows.length} matching "${esc(shFilterText.trim())}"` : ''}</div>`;
 
-  if(!rows.length){
-    containerEl.innerHTML=`${summary}<div class="empty-state compact"><div class="empty-state-title">No matches</div><div class="empty-state-sub">Try a different filter term.</div></div>`;
-    return;
-  }
-  containerEl.innerHTML=`${summary}<table class="sh-table"><thead><tr>
-    <th class="sh-sortable" onclick="shSetSort('site')">Site${shSortArrow('site')}</th>
-    <th class="sh-sortable" onclick="shSetSort('ts')">When${shSortArrow('ts')}</th>
-    <th class="sh-sortable" onclick="shSetSort('action')">Action${shSortArrow('action')}</th>
-    <th>Text</th>
-  </tr></thead><tbody>
-  ${rows.map(r=>`<tr>
-    <td>${esc(r.siteLabel||'')}</td>
-    <td>${new Date(r.ts).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</td>
-    <td class="${r.action==='clear'?'sh-action-clear':r.action==='edit'?'sh-action-edit':'sh-action-set'}">${r.action==='clear'?'Resolved':r.action==='edit'?'Updated':'Reported'}</td>
-    <td>${esc(r.text||'')}</td>
-  </tr>`).join('')}
-  </tbody></table>`;
-}
+
+
+
+
+
+
+
+
+
 
 
 function saveSite(){
@@ -10194,140 +9964,17 @@ function logWeather(){
   try { navigator.clipboard.writeText(txt).then(() => showToast('✓ Weather copied, paste it into your log'), bad); } catch(e) { bad(); }
 }
 
-// ─── HANDOFF ────────────────────────────────────────────────────────────────
-const CL_KEY = 'rnwbl_chron_v1';
-let clEntries = [];
-let clSiteOptions = ''; // cached options HTML for inline selects
-
-function clInit() {
-  try { clEntries = JSON.parse(localStorage.getItem(CL_KEY) || '[]'); } catch(e) { clEntries = []; }
-  clPopulateSiteSelect();
-  spBuildSiteTable();
-  spInit();
-}
-
-function clPopulateSiteSelect() {
-  const allSites = [...SITES, ...WX_LOCS].sort((a,b) => (a.name||'').localeCompare(b.name||''));
-  const opts = allSites.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
-  clSiteOptions = `<option value="">(no site)</option>` + opts;
-  // Also populate the feed's own site select if it exists
-  const sel = document.getElementById('cl-site');
-  if (sel) { sel.innerHTML = clSiteOptions; sel.value = ''; }
-}
-
-function clSetTicket(id, val) {
-  const e = clEntries.find(x => x.id === id); if (!e) return;
-  e.ticket = val.trim();
-  try { localStorage.setItem(CL_KEY, JSON.stringify(clEntries)); } catch(e2) {}
-  clRenderPreview();
-}
-
-function clSetSite(id, val) {
-  const e = clEntries.find(x => x.id === id); if (!e) return;
-  e.site = val;
-  try { localStorage.setItem(CL_KEY, JSON.stringify(clEntries)); } catch(e2) {}
-  clRender();
-}
-
-function clSetCat(id, cat) {
-  const e = clEntries.find(x => x.id === id); if (!e) return;
-  e.cat = e.cat === cat ? '' : cat;
-  try { localStorage.setItem(CL_KEY, JSON.stringify(clEntries)); } catch(e2) {}
-  clRender();
-}
-
-function clStartEdit(id) {
-  const e = clEntries.find(x => x.id === id); if (!e) return;
-  const bodyEl = document.querySelector(`.cl-body[data-id="${id}"]`);
-  if (!bodyEl) return;
-  const inp = document.createElement('input');
-  inp.value = e.text;
-  inp.className = 'cl-edit-inp';
-  inp.onblur = () => { clSaveEdit(id, inp.value); };
-  inp.onkeydown = (ev) => { if (ev.key === 'Enter') inp.blur(); if (ev.key === 'Escape') clRender(); };
-  bodyEl.replaceWith(inp);
-  inp.focus();
-  inp.select();
-}
-
-function clSaveEdit(id, val) {
-  const e = clEntries.find(x => x.id === id); if (!e) return;
-  const trimmed = val.trim();
-  if (trimmed) e.text = trimmed;
-  try { localStorage.setItem(CL_KEY, JSON.stringify(clEntries)); } catch(e2) {}
-  clRender();
-}
-
-function clDelete(id) {
-  clEntries = clEntries.filter(x => x.id !== id);
-  try { localStorage.setItem(CL_KEY, JSON.stringify(clEntries)); } catch(e) {}
-  clRender();
-}
 
 
 
-// Classify a site name → 'BESS' | 'Solar' | 'Wind' | 'General'
-async function clSaveAsImage(e) {
-  if (typeof html2canvas === 'undefined') { try { await h2cLoad(); } catch(e) { showToast('Could not load the image tool. Check the connection and try again'); return; } }
-  const el = document.getElementById('cl-preview');
-  if (!el || !el.children.length) { showToast('No handoff content yet'); return; }
 
-  const btn = document.getElementById('cl-img-btn');
-  btn.textContent = '⏳ Generating…'; btn.disabled = true;
 
-  // Build a clean off-screen snapshot with a header stamp
-  const snap = document.createElement('div');
-  const now = new Date().toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-  const isDark = document.body.classList.contains('dark');
-  const bg  = isDark ? '#1e2228' : '#ffffff';
-  const txt = isDark ? '#e2e8f0' : '#1a202c';
-  const sub = isDark ? '#94a3b8' : '#64748b';
-  const bdr = isDark ? '#334155' : '#e2e8f0';
 
-  snap.style.cssText = `position:fixed;left:-9999px;top:0;background:${bg};padding:24px 28px;width:560px;
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;border-radius:12px;`;
-  snap.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;
-      margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid ${bdr};">
-      <div style="font-size:15px;font-weight:700;color:${txt};">RNWBL — Shift Handoff</div>
-      <div style="font-size:11px;color:${sub};">${now}</div>
-    </div>
-    <div style="font-size:12.5px;line-height:1.65;color:${txt};">${el.innerHTML}</div>`;
-  document.body.appendChild(snap);
 
-  try {
-    await h2cLoad();
-    const canvas = await html2canvas(snap, {
-      backgroundColor: bg, scale: 2, useCORS: true, logging: false, width: 560
-    });
-    document.body.removeChild(snap);
 
-    const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
 
-    // Try clipboard first, fallback to download
-    let clipped = false;
-    try {
-      if (navigator.clipboard?.write && window.ClipboardItem) {
-        await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
-        clipped = true; showToast('Handoff copied as image — paste anywhere ✓');
-      }
-    } catch(_) {}
 
-    if (!clipped) {
-      const url = URL.createObjectURL(blob);
-      const a = Object.assign(document.createElement('a'), {
-        href: url, download: `handoff-${new Date().toISOString().slice(0,10)}.png`
-      });
-      a.click(); URL.revokeObjectURL(url);
-      showToast('Handoff saved as PNG ✓');
-    }
-  } catch(err) {
-    if (document.body.contains(snap)) document.body.removeChild(snap);
-    showToast('Image capture failed');
-  } finally {
-    btn.textContent = '📸 Image'; btn.disabled = false;
-  }
-}
+
 const CL_SITE_TYPES = {
   // BESS
   PRGN1:'BESS',HARQ2:'BESS',KUNA1:'BESS',GLTA1:'BESS',COSO1:'BESS',
@@ -10361,18 +10008,8 @@ function clGetAssetType(siteName, siteId) {
   return 'General';
 }
 
-const CL_CATS = {
-  handoff:  { label: 'Handoff',  icon: '📋', cls: 'cl-cat-handoff' },
-  upcoming: { label: 'Upcoming', icon: '🕐', cls: 'cl-cat-upcoming' }
-};
-const CL_CAT_ORDER = ['handoff','upcoming'];
 
-// ─── SCRATCHPAD ────────────────────────────────────────────────────────────────
-const SP_KEY = 'rnwbl_scratchpad_v1';
-let scratchpad = [];
 
-// ─── SMART PUSH ────────────────────────────────────────────────────────────────
-let spSmartState = [];
 
 // ── Site alias engine ────────────────────────────────────────────────────────
 // Built dynamically from AS_SITES — the same site list that drives the Asset
@@ -10524,651 +10161,35 @@ function spHighlightPhrasesInText(text, phraseSpecs) {
   return out;
 }
 
-// Signal rule sets — each entry is [regex, human label, tag class, category hint]
-const SP_SIGNALS = [
-  // Active/handoff issues
-  [/\bcurtail/i,            'Curtailment', 'sp-tag-active',    'handoff'],
-  [/\bderat/i,              'Derate',      'sp-tag-active',    'handoff'],
-  [/\bO\.?I\b|operating instruction/i, 'OI', 'sp-tag-active', 'handoff'],
-  [/\boutage\b/i,           'Outage',      'sp-tag-active',    'handoff'],
-  [/\boffline\b/i,          'Offline',     'sp-tag-active',    'handoff'],
-  [/\btripp/i,              'Trip',        'sp-tag-active',    'handoff'],
-  [/\bfault\b/i,            'Fault',       'sp-tag-active',    'handoff'],
-  [/\balarm\b/i,            'Alarm',       'sp-tag-active',    'handoff'],
-  [/\bSCADA\b/,             'SCADA',       'sp-tag-active',    'handoff'],
-  [/\bcomm(unication)? loss\b|lost comm\b|no comm\b/i, 'Comm Loss', 'sp-tag-active', 'handoff'],
-  [/\btelemetry\b/i,        'Telemetry',   'sp-tag-active',    'handoff'],
-  [/\bvoltage\b/i,          'Voltage',     'sp-tag-active',    'handoff'],
-  [/\bAVR\b/,               'AVR',         'sp-tag-active',    'handoff'],
-  [/\bAGC\b/,               'AGC',         'sp-tag-active',    'handoff'],
-  [/\bfrequency\b/i,        'Frequency',   'sp-tag-active',    'handoff'],
-  [/\bADS\b/,               'ADS',         'sp-tag-warn',      'handoff'],
-  [/\bconstraint\b/i,       'Constraint',  'sp-tag-warn',      'handoff'],
-  [/\brestrict/i,           'Restricted',  'sp-tag-warn',      'handoff'],
-  [/\bSOC\b/,               'SOC',         'sp-tag-bess',      'handoff'],
-  [/\bdischarge\b/i,        'Discharge',   'sp-tag-bess',      'handoff'],
-  [/\bBESS\b/i,             'BESS',        'sp-tag-bess',      'handoff'],
-  [/\bMegapack\b|\bFluence\b/i, 'Storage', 'sp-tag-bess',     'handoff'],
-  [/\bBluence\b|\bTrimark\b|\bVantage\b/i, 'SCADA Platform', 'sp-tag-log', 'handoff'],
-  [/\bGrid Ops\b/i,         'Grid Ops',    'sp-tag-site',      'handoff'],
-  [/\bAPS\b/,               'APS',         'sp-tag-site',      'handoff'],
-  [/\bPG&?E\b/i,            'PG&E',        'sp-tag-site',      'handoff'],
-  [/\bSCE\b/,               'SCE',         'sp-tag-site',      'handoff'],
-  [/\bIPCO\b/,              'IPCO',        'sp-tag-site',      'handoff'],
-  [/\bSPP\b/,               'SPP',         'sp-tag-site',      'handoff'],
-  [/\bGridmatic\b/i,        'Gridmatic',   'sp-tag-site',      'handoff'],
-  [/\bTenaska\b/i,          'Tenaska',     'sp-tag-site',      'handoff'],
-  [/\bCopia\b/i,            'Copia',       'sp-tag-site',      'handoff'],
-  [/\bcontact[ed]?\b|\bnotif|\bcall[ed]?\b/i, 'Contact Made', 'sp-tag-log', 'handoff'],
-  [/\bmanual\b/i,           'Manual Ctrl', 'sp-tag-warn',      'handoff'],
-  [/\bVestas\b|\bGE wind\b/i, 'Wind',      'sp-tag-log',      'handoff'],
-  // Upcoming
-  [/\bschedul/i,            'Scheduled',   'sp-tag-upcoming',  'upcoming'],
-  [/\bupcoming\b/i,         'Upcoming',    'sp-tag-upcoming',  'upcoming'],
-  [/\btomorrow\b/i,         'Tomorrow',    'sp-tag-upcoming',  'upcoming'],
-  [/\bnext shift\b/i,       'Next Shift',  'sp-tag-upcoming',  'upcoming'],
-  [/\bwill be\b|\bwill need\b/i, 'Will Be', 'sp-tag-upcoming', 'upcoming'],
-  [/\bplan(ning)? to\b/i,   'Planning',    'sp-tag-upcoming',  'upcoming'],
-  [/\bexpect\b/i,           'Expected',    'sp-tag-upcoming',  'upcoming'],
-  [/\bEOD\b|end of (day|shift)\b/i, 'EOD', 'sp-tag-upcoming', 'upcoming'],
-  [/\bwatch for\b|\bstandby\b/i, 'Watch',  'sp-tag-upcoming',  'upcoming'],
-  [/\bat \d{1,2}:\d{2}/,   'Timed Event', 'sp-tag-upcoming',  'upcoming'],
-];
 
-// Resolution signals — these items get auto-skipped (operator can override)
-const SP_RESOLVED_RE = [
-  /\bresolved\b/i, /\bcleared\b/i, /\bback online\b/i, /\brestored\b/i,
-  /\bRTS\b/, /\breturned to service\b/i, /\bclosed\b/i,
-  /\bno further action\b/i, /\bNFA\b/, /\bback (up|to normal)\b/i,
-  /\bback in service\b/i, /\bback in auto\b/i
-];
 
-function spParse(text) {
-  const t = text;
 
-  // Site detection — matches code, friendly name, and common variants,
-  // sourced live from the Asset Scan site list (see spBuildSiteTable above)
-  const siteMatches = spDetectSites(t);
-  const sites = siteMatches.map(s => s.code);
 
-  // Log / OMS extraction — try OMS first, then whichever of "log #XXXX" or
-  // bare "#XXXX" spans MORE of the text (so "log #8423" strips as one full
-  // phrase rather than leaving an orphaned "log" behind when only "#8423"
-  // was captured). `ticket` stays digits-only — same as before, since other
-  // parts of the app (the ticket field, feed display) expect just the
-  // number; `ticketMatchedText` is the extra full-phrase capture used only
-  // for stripping/highlighting.
-  const omsM = t.match(/OMS\s*#?\s*\d+/i);
-  const logM = t.match(/\blog\s*#?\s*\d+/i);
-  const hashM = t.match(/#\d{3,}/);
-  let ticketMatch = omsM;
-  if (!ticketMatch) {
-    if (logM && hashM) ticketMatch = logM[0].length >= hashM[0].length ? logM : hashM;
-    else ticketMatch = logM || hashM;
-  }
-  const ticketMatchedText = ticketMatch ? ticketMatch[0] : '';
-  const ticket = (ticketMatchedText.match(/\d+/) || [''])[0];
 
-  // Run every signal rule
-  const isResolved = SP_RESOLVED_RE.some(re => re.test(t));
-  const hits = SP_SIGNALS.filter(([re]) => re.test(t));
-  const handoffHits = hits.filter(([,,, hint]) => hint === 'handoff').length;
-  const upcomingHits = hits.filter(([,,, hint]) => hint === 'upcoming').length;
 
-  // Build display tags (deduplicate label)
-  const seen = new Set();
-  const tags = [];
-  hits.forEach(([, label, cls]) => {
-    if (!seen.has(label)) { seen.add(label); tags.push({label, cls}); }
-  });
-  siteMatches.forEach(s => {
-    if (seen.has(s.code)) return;
-    seen.add(s.code);
-    // Show "Condor → CNDR1" when detected via a friendly-name alias, so the
-    // operator can see the match wasn't just the bare code, but keep it
-    // short — just the code — when there's no distinct friendly name.
-    const label = s.friendly ? `${s.friendly} → ${s.code}` : s.code;
-    tags.push({label, cls: 'sp-tag-site'});
-  });
-  if (ticket) tags.push({label: `#${ticket}`, cls: 'sp-tag-log'});
 
-  // Category decision
-  let cat, confidence;
-  if (isResolved) {
-    cat = 'skip'; confidence = 'high';
-  } else if (handoffHits > 0 && upcomingHits === 0) {
-    cat = 'handoff'; confidence = 'high';
-  } else if (upcomingHits > 0 && handoffHits === 0) {
-    cat = 'upcoming'; confidence = 'high';
-  } else if (upcomingHits > 0 && handoffHits > 0) {
-    // Both signals — explicit scheduling language wins for upcoming
-    cat = /schedul|will be|plan(ning)? to/i.test(t) ? 'upcoming' : 'handoff';
-    confidence = 'medium';
-  } else {
-    cat = 'handoff'; confidence = 'low'; // no keywords, default to handoff
-  }
 
-  return { cat, site: sites[0] || '', ticket, ticketMatchedText, tags, confidence, isResolved, siteMatches };
-}
 
 
-// Single source of truth for "what would get stripped from this row's text
-// right now" — reused by both the render function (to build the strike-
-// through preview + decide whether to show the ✨ cleaned badge) and the
-// push function (to build the actual pushed text), so they can never drift
-// out of sync with each other.
-function spComputeStripPhrases(item) {
-  const sitePhrase = (item.siteMatches.find(m => m.code === item.site) || {}).matchedText || '';
-  // Ticket stripping only makes sense if there's currently a non-empty
-  // ticket value AND that value still traces back to something detected in
-  // the raw text — if the operator clears the ticket field, there's nothing
-  // left in a field to justify hiding the phrase from the sentence.
-  const ticketPhrase = (item.ticket && item.ticketMatchedText) ? item.ticketMatchedText : '';
-  const phrasesToStrip = [];
-  if (item.stripSite && sitePhrase) phrasesToStrip.push(sitePhrase);
-  if (item.stripTicket && ticketPhrase) phrasesToStrip.push(ticketPhrase);
-  return { sitePhrase, ticketPhrase, phrasesToStrip };
-}
 
-// Pulls just the "signal" tag labels (Curtailment, SCADA, Voltage, etc.)
-// out of a parsed item's tag list, dropping the site/log tags which aren't
-// meaningful for similarity comparison.
-function spSignalLabels(tags) {
-  return (tags || []).filter(t => t.cls !== 'sp-tag-site' && t.cls !== 'sp-tag-log').map(t => t.label);
-}
 
-// Looks for an existing entry (already in the Shift Feed, or an earlier row
-// in the same Smart Push batch via extraCandidates) that shares both the
-// same site AND at least one overlapping signal — e.g. two separate notes
-// about CNDR1 that both mention curtailment. Deliberately conservative:
-// only runs when the candidate note has a detected site, since site-less
-// notes are too easy to false-positive on. This is framed as a soft
-// cross-reference, not an error — a repeat mention is often a legitimate
-// status update, not a mistake, so the UI treats it as "worth a glance,"
-// never a hard warning or a block.
-function spFindSimilarEntry(site, signalLabels, extraCandidates) {
-  if (!site || !signalLabels || !signalLabels.length) return null;
-  const signalSet = new Set(signalLabels);
-  const checkOne = (candSite, candText, candTime) => {
-    if (candSite !== site) return null;
-    const candTags = spSignalLabels(spParse(candText).tags);
-    return candTags.some(l => signalSet.has(l)) ? { text: candText, time: candTime } : null;
-  };
-  for (const entry of clEntries) { // newest-first, so the first hit is the most recent mention
-    const hit = checkOne(entry.site, entry.text, entry.time);
-    if (hit) return hit;
-  }
-  for (const cand of (extraCandidates || [])) {
-    const hit = checkOne(cand.site, cand.text, cand.time);
-    if (hit) return hit;
-  }
-  return null;
-}
 
-function spSmartRenderPanel() {
-  const panel = document.getElementById('sp-smart-panel');
-  if (!panel) return;
 
-  const pushCount = spSmartState.filter(s => !s.skip).length;
-  const skipCount = spSmartState.filter(s => s.skip).length;
 
-  const rows = spSmartState.map((item, i) => {
-    const confTag = item.confidence === 'low'
-      ? `<span class="sp-smart-tag sp-tag-warn" title="No RNWBL keywords detected — defaulting to Handoff. Review manually.">? No keywords</span>` : '';
-    const tagHTML = item.tags.map(t => `<span class="sp-smart-tag ${t.cls}">${esc(t.label)}</span>`).join('');
 
-    const catPills = ['handoff','upcoming','skip'].map(c => {
-      const labels = {handoff:'📋 Handoff', upcoming:'🕐 Upcoming', skip:'✕ Skip'};
-      const isSel = (item.skip && c === 'skip') || (!item.skip && item.cat === c);
-      return `<button class="sp-smart-cat${isSel ? ' sel-'+c : ''}" onclick="spSmartSetCat(${i},'${c}')">${labels[c]}</button>`;
-    }).join('');
 
-    const siteOpts = SP_SITE_TABLE.map(s =>
-      `<option value="${s.code}"${item.site===s.code?' selected':''}>${s.code}${s.friendly?' — '+esc(s.friendly):''}</option>`).join('');
 
-    // Recomputed on every render so it stays correct even if the operator
-    // manually changes the site dropdown or edits the ticket field after
-    // opening the panel.
-    const { sitePhrase, ticketPhrase, phrasesToStrip } = spComputeStripPhrases(item);
-    const rowTextHTML = spHighlightPhrasesInText(item.text, [
-      { phrase: sitePhrase,   strip: item.stripSite,   title: 'Hidden from the pushed text — the site already shows as its own tag' },
-      { phrase: ticketPhrase, strip: item.stripTicket, title: 'Hidden from the pushed text — the log/OMS # already shows as its own field' },
-    ]);
 
-    const siteToggle = sitePhrase
-      ? `<button class="sp-smart-strip-toggle${item.stripSite?' on':''}" onclick="spSmartToggleStrip(${i},'site')"
-           title="${item.stripSite ? 'Site name is hidden from the pushed text — click to keep it' : 'Site name will stay in the pushed text — click to hide it'}">
-           ${item.stripSite ? '🚫 site name hidden' : '👁 keep site name'}
-         </button>`
-      : '';
-    const ticketToggle = ticketPhrase
-      ? `<button class="sp-smart-strip-toggle${item.stripTicket?' on':''}" onclick="spSmartToggleStrip(${i},'ticket')"
-           title="${item.stripTicket ? 'Log/OMS # is hidden from the pushed text — click to keep it' : 'Log/OMS # will stay in the pushed text — click to hide it'}">
-           ${item.stripTicket ? '🚫 log # hidden' : '👁 keep log #'}
-         </button>`
-      : '';
-    const cleanedBadge = phrasesToStrip.length
-      ? `<span class="sp-smart-tag sp-tag-cleaned" title="This text will be trimmed of details that already show as their own tag/field">✨ cleaned</span>`
-      : '';
 
-    // Batch-local candidates are only the rows ABOVE this one — avoids two
-    // rows mutually flagging each other and keeps the message reading as
-    // "matches something already established" rather than ambiguous.
-    const similar = spFindSimilarEntry(item.site, spSignalLabels(item.tags), spSmartState.slice(0, i));
-    const similarBadge = similar
-      ? `<span class="sp-smart-tag sp-tag-similar" title="Also mentioned at ${esc(similar.time)}: “${esc(similar.text.slice(0,70))}${similar.text.length>70?'…':''}”">↻ mentioned earlier</span>`
-      : '';
 
-    return `
-    <div class="sp-smart-row${item.skip?' skipped':''}" id="sp-smart-row-${i}">
-      <div>
-        <div class="sp-smart-row-text">${rowTextHTML}</div>
-        <div class="sp-smart-tags">${cleanedBadge}${similarBadge}${confTag}${tagHTML}${siteToggle}${ticketToggle}</div>
-        <div class="sp-smart-controls">
-          ${catPills}
-          <select class="sp-smart-sel" title="Site" onchange="spSmartSetSite(${i},this.value)">
-            <option value="">no site</option>${siteOpts}
-          </select>
-          <input class="sp-smart-inp" value="${esc(item.ticket)}" placeholder="Log / OMS #"
-            title="Log or OMS number" oninput="spSmartSetTicket(${i},this.value)" onblur="spSmartRenderPanel()">
-        </div>
-      </div>
-      <span class="sp-time" style="flex-shrink:0;margin-top:2px;">${esc(item.time)}</span>
-    </div>`;
-  }).join('');
 
-  panel.innerHTML = `
-  <div class="sp-smart-panel-header">
-    <div>
-      <div class="sp-smart-panel-title">⚡ Smart Push — ${spSmartState.length} note${spSmartState.length!==1?'s':''} parsed</div>
-      <div class="sp-smart-panel-sub">Adjust category, site, or log # inline — then push to feed in one shot.</div>
-    </div>
-  </div>
-  <div class="sp-smart-rows">${rows}</div>
-  <div class="sp-smart-footer">
-    <button class="sp-smart-push" onclick="spSmartPush()">Push ${pushCount} to Feed →</button>
-    <button class="sp-smart-cancel" onclick="spSmartClose()">Cancel</button>
-    ${skipCount > 0 ? `<span class="sp-smart-skip-note">${skipCount} item${skipCount!==1?'s':''} marked Skip will stay in notepad</span>` : ''}
-  </div>`;
-}
 
-function spSmartSetCat(i, cat) {
-  spSmartState[i].cat = cat;
-  spSmartState[i].skip = (cat === 'skip');
-  spSmartRenderPanel();
-}
-function spSmartSetSite(i, val) {
-  spSmartState[i].site = val;
-  spSmartRenderPanel(); // site change can add/remove a strike-through match in the text preview
-}
-function spSmartSetTicket(i, val) { spSmartState[i].ticket = val.trim(); }
-function spSmartToggleStrip(i, kind) {
-  if (kind === 'ticket') spSmartState[i].stripTicket = !spSmartState[i].stripTicket;
-  else spSmartState[i].stripSite = !spSmartState[i].stripSite;
-  spSmartRenderPanel();
-}
 
-function spSmartPush() {
-  const toPush = spSmartState.filter(s => !s.skip);
-  if (!toPush.length) { showToast('No items to push — un-skip at least one', 'warn'); return; }
 
-  const now = new Date();
-  // Preserve note order: oldest first → unshift in reverse so newest ends up at top of feed
-  [...toPush].reverse().forEach(item => {
-    const { phrasesToStrip } = spComputeStripPhrases(item);
-    const finalText = phrasesToStrip.length
-      ? spCleanTextForPush(item.text, phrasesToStrip)
-      : item.text;
-    clEntries.unshift({
-      id: Date.now() + Math.random(),
-      ts: now.getTime(),
-      time: item.time || now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', hour12:false}),
-      cat: item.cat === 'skip' ? 'handoff' : item.cat,
-      site: item.site,
-      text: finalText,
-      ticket: item.ticket,
-      starred: false
-    });
-  });
-  try { localStorage.setItem(CL_KEY, JSON.stringify(clEntries)); } catch(e) {}
 
-  // Remove only pushed items from scratchpad; skipped notes stay
-  const pushedIds = new Set(toPush.map(s => s.id));
-  scratchpad = scratchpad.filter(s => !pushedIds.has(s.id));
-  try { localStorage.setItem(SP_KEY, JSON.stringify(scratchpad)); } catch(e) {}
 
-  const skipped = spSmartState.filter(s => s.skip).length;
-  spSmartClose();
-  renderScratchpad();
-  clRender();
-  clRenderPreview();
-  showToast(`Pushed ${toPush.length} note${toPush.length!==1?'s':''} to feed${skipped?' · '+skipped+' kept in notepad':''}`);
-}
 
-function spSmartClose() {
-  const panel = document.getElementById('sp-smart-panel');
-  if (panel) panel.classList.remove('open');
-  spSmartState = [];
-}
 
-function spInit() {
-  try { scratchpad = JSON.parse(localStorage.getItem(SP_KEY) || '[]'); } catch(e) { scratchpad = []; }
-  renderScratchpad();
-}
-
-
-
-
-function clGetDateLabel() {
-  const raw = document.getElementById('cl-date')?.value || document.getElementById('as-date')?.value || '';
-  if (!raw) { const n = new Date(); return `${n.getMonth()+1}/${n.getDate()}`; }
-  const [,m,d] = raw.split('-');
-  return `${parseInt(m)}/${parseInt(d)}`;
-}
-
-function clGetShiftLabel() {
-  return document.getElementById('cl-shift')?.value || document.getElementById('as-shift')?.value || '';
-}
-
-function spDelete(index) {
-  const item = scratchpad[index];
-  if (item) delete spPromoteState[item.id];
-  scratchpad.splice(index, 1);
-  try { localStorage.setItem(SP_KEY, JSON.stringify(scratchpad)); } catch(e) {}
-  renderScratchpad();
-}
-
-
-// Per-note state for the individual "Add to Handoff" promote menu — keyed
-// by the scratchpad item's stable id (not array index, which shifts as
-// notes are added/removed). Lazily initialized the first time a note's
-// menu is opened, via the exact same spParse() used by Smart Push All, so
-// a single note gets identical auto-detection/stripping to a batch push —
-// just scoped to one row instead of the whole notepad.
-let spPromoteState = {};
-
-function spTogglePromote(index) {
-  const item = scratchpad[index];
-  document.querySelectorAll('.sp-promote-menu').forEach(el => el.classList.remove('active'));
-  const menu = document.getElementById(`sp-promote-menu-${index}`);
-  if (!menu || !item) return;
-
-  menu.classList.add('active');
-  if (!spPromoteState[item.id]) {
-    const p = spParse(item.text);
-    spPromoteState[item.id] = {
-      site: p.site, ticket: p.ticket, ticketMatchedText: p.ticketMatchedText,
-      siteMatches: p.siteMatches, tags: p.tags,
-      cat: p.cat === 'skip' ? 'handoff' : p.cat, // this flow has no Skip option — resolved items default to Handoff
-      stripSite: true, stripTicket: true
-    };
-  }
-  spRenderPromoteMenu(index);
-}
-
-function spRenderPromoteMenu(index) {
-  const item = scratchpad[index];
-  const menu = document.getElementById(`sp-promote-menu-${index}`);
-  if (!item || !menu) return;
-  const st = spPromoteState[item.id];
-  if (!st) return;
-
-  const catBtns = [
-    {cat:'handoff',  label:'📋 Handoff'},
-    {cat:'upcoming', label:'🕐 Upcoming'}
-  ].map(({cat,label}) =>
-    `<button type="button" class="sp-promote-cat-btn${st.cat===cat?' sel':''}" onclick="spPromoteSetCat(${index},'${cat}')">${label}</button>`
-  ).join('');
-
-  const siteOpts = SP_SITE_TABLE.map(s =>
-    `<option value="${s.code}"${st.site===s.code?' selected':''}>${s.code}${s.friendly?' — '+esc(s.friendly):''}</option>`).join('');
-
-  const { sitePhrase, ticketPhrase, phrasesToStrip } = spComputeStripPhrases(st);
-  const previewHTML = spHighlightPhrasesInText(item.text, [
-    { phrase: sitePhrase,   strip: st.stripSite,   title: 'Hidden from the pushed text — the site already shows as its own tag' },
-    { phrase: ticketPhrase, strip: st.stripTicket, title: 'Hidden from the pushed text — the log/OMS # already shows as its own field' },
-  ]);
-  const cleanedBadge = phrasesToStrip.length
-    ? `<span class="sp-smart-tag sp-tag-cleaned" title="This text will be trimmed of details that already show as their own tag/field">✨ cleaned</span>` : '';
-  const similar = spFindSimilarEntry(st.site, spSignalLabels(st.tags));
-  const similarBadge = similar
-    ? `<span class="sp-smart-tag sp-tag-similar" title="Also mentioned at ${esc(similar.time)}: “${esc(similar.text.slice(0,70))}${similar.text.length>70?'…':''}”">↻ mentioned earlier</span>`
-    : '';
-  const siteToggle = sitePhrase
-    ? `<button type="button" class="sp-smart-strip-toggle${st.stripSite?' on':''}" onclick="spPromoteToggleStrip(${index},'site')"
-         title="${st.stripSite?'Site name is hidden from the pushed text — click to keep it':'Site name will stay in the pushed text — click to hide it'}">
-         ${st.stripSite?'🚫 site name hidden':'👁 keep site name'}</button>` : '';
-  const ticketToggle = ticketPhrase
-    ? `<button type="button" class="sp-smart-strip-toggle${st.stripTicket?' on':''}" onclick="spPromoteToggleStrip(${index},'ticket')"
-         title="${st.stripTicket?'Log/OMS # is hidden from the pushed text — click to keep it':'Log/OMS # will stay in the pushed text — click to hide it'}">
-         ${st.stripTicket?'🚫 log # hidden':'👁 keep log #'}</button>` : '';
-
-  menu.innerHTML = `
-    <div class="sp-promote-preview-row">
-      <div class="sp-promote-preview">${previewHTML}</div>
-      <div class="sp-promote-preview-tags">${cleanedBadge}${similarBadge}${siteToggle}${ticketToggle}</div>
-    </div>
-    <div class="sp-promote-grid">
-      <div class="sp-promote-col-type">
-        <div class="sp-promote-col-lbl">Type</div>
-        ${catBtns}
-      </div>
-      <div class="sp-promote-col-meta">
-        <div class="sp-promote-col-lbl">Site <span style="font-weight:400;color:var(--text3);">optional</span></div>
-        <select id="sp-site-${index}" style="width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 9px;color:var(--text);font-family:var(--f);font-size:12px;margin-bottom:8px;"
-          onchange="spPromoteSetSite(${index},this.value)">
-          <option value="">(no site)</option>${siteOpts}
-        </select>
-        <div class="sp-promote-col-lbl">Log / OMS # <span style="font-weight:400;color:var(--text3);">optional</span></div>
-        <input id="sp-ticket-${index}" value="${esc(st.ticket)}" placeholder="e.g. 8307" style="width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 9px;color:var(--text);font-family:var(--m);font-size:12px;"
-          oninput="spPromoteSetTicket(${index},this.value)" onblur="spRenderPromoteMenu(${index})">
-      </div>
-    </div>
-    <button class="sp-promote-send" onclick="spPromote(${index})">✓ Add to Shift Feed</button>`;
-}
-
-function spPromoteSetCat(index, cat) {
-  const item = scratchpad[index]; if (!item) return;
-  spPromoteState[item.id].cat = cat;
-  spRenderPromoteMenu(index);
-}
-function spPromoteSetSite(index, val) {
-  const item = scratchpad[index]; if (!item) return;
-  spPromoteState[item.id].site = val;
-  spRenderPromoteMenu(index); // site change can add/remove a strike-through match
-}
-function spPromoteSetTicket(index, val) {
-  const item = scratchpad[index]; if (!item) return;
-  spPromoteState[item.id].ticket = val.trim(); // no re-render here — avoid losing focus mid-type; onblur re-renders
-}
-function spPromoteToggleStrip(index, kind) {
-  const item = scratchpad[index]; if (!item) return;
-  const st = spPromoteState[item.id];
-  if (kind === 'ticket') st.stripTicket = !st.stripTicket;
-  else st.stripSite = !st.stripSite;
-  spRenderPromoteMenu(index);
-}
-
-function spPromote(index) {
-  const item = scratchpad[index];
-  if (!item) return;
-  const st = spPromoteState[item.id] || { cat:'handoff', site:'', ticket:'', siteMatches:[], stripSite:true, stripTicket:true };
-
-  const { phrasesToStrip } = spComputeStripPhrases(st);
-  const finalText = phrasesToStrip.length ? spCleanTextForPush(item.text, phrasesToStrip) : item.text;
-
-  const now = new Date();
-  const entry = {
-    id: Date.now(),
-    ts: now.getTime(),
-    time: now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', hour12:false}),
-    cat: st.cat || 'handoff',
-    site: st.site || '',
-    text: finalText,
-    ticket: st.ticket || '',
-    starred: false
-  };
-
-  clEntries.unshift(entry);
-  try { localStorage.setItem(CL_KEY, JSON.stringify(clEntries)); } catch(e) {}
-
-  delete spPromoteState[item.id];
-  scratchpad.splice(index, 1);
-  try { localStorage.setItem(SP_KEY, JSON.stringify(scratchpad)); } catch(e) {}
-
-  renderScratchpad();
-  clRender();
-  showToast(`Promoted to feed as ${CL_CATS[entry.cat]?.label||entry.cat}`);
-}
-
-function renderScratchpad() {
-  const list = document.getElementById('sp-list');
-  if (!list) return;
-
-  const footerWrap = document.getElementById('sp-smart-footer-wrap');
-  if (footerWrap) footerWrap.style.display = scratchpad.length ? 'flex' : 'none';
-
-  if (!scratchpad.length) {
-    // Close any open smart panel if pad is now empty
-    spSmartClose();
-    list.innerHTML = '<div class="empty-state compact"><div class="empty-state-icon">🗒️</div><div class="empty-state-title">Notepad is empty</div><div class="empty-state-sub">Type above and press Enter to capture a quick note.</div></div>';
-    return;
-  }
-
-  list.innerHTML = scratchpad.map((item, index) => {
-    return `
-    <div class="sp-row">
-      <span class="sp-time">${esc(item.time)}</span>
-      <span class="sp-text">${esc(item.text)}</span>
-      <button class="sp-promote${!clEntries.length && index===0?' sp-promote-loud':''}" onclick="spTogglePromote(${index})" title="Add this note to your Handoff">Add to Handoff</button>
-      <button class="sp-delete" onclick="spDelete(${index})" title="Delete">✕</button>
-    </div>
-    <div class="sp-promote-menu" id="sp-promote-menu-${index}"></div>`;
-  }).join('');
-}
-
-function clRender() {
-  const feed = document.getElementById('cl-feed'); if (!feed) return;
-
-  const prog = document.getElementById('cl-progress');
-  if (prog) {
-    prog.innerHTML = CL_CAT_ORDER.map(c => {
-      const n = clEntries.filter(e => e.cat === c).length;
-      const info = CL_CATS[c];
-      return `<span class="cl-progress-item${n?' filled':''}" title="${info.label}: ${n} item${n!==1?'s':''}">
-        <span class="cl-progress-dot"></span>${info.icon} ${info.label} <span style="font-family:var(--m);font-size:9.5px;">${n}</span>
-      </span>`;
-    }).join('');
-  }
-
-  if (!clEntries.length) {
-    feed.innerHTML = '<div class="empty-state compact"><div class="empty-state-icon">📡</div><div class="empty-state-title">No entries yet</div><div class="empty-state-sub">Promote a notepad item to start building your feed.</div></div>';
-  } else {
-    const catPillCls = {handoff:'active-handoff',upcoming:'active-upcoming'};
-    feed.innerHTML = clEntries.map(e => {
-      const info = CL_CATS[e.cat];
-      const catBadge = info ? `<span class="cl-cat ${info.cls}">${info.icon} ${info.label}</span>` : '';
-      const ticketBadge = `<input class="cl-ticket-inline" value="${esc(e.ticket||'')}" placeholder="Log #" title="Edit log/ticket number" onblur="clSetTicket(${e.id},this.value)" onkeydown="if(event.key==='Enter')this.blur();">`;
-      const siteSelect = `<select class="cl-inline-site" title="Edit site" onchange="clSetSite(${e.id},this.value)">${clSiteOptions}</select>`;
-      const catPills = CL_CAT_ORDER.map(c => {
-        const inf = CL_CATS[c];
-        return `<span class="cl-cat-pill${e.cat===c?' '+catPillCls[c]:''}" onclick="clSetCat(${e.id},'${c}')" title="${inf.label}">${inf.icon}</span>`;
-      }).join('');
-      return `<div class="cl-entry">
-        <span class="cl-time">${esc(e.time)}</span>
-        ${catBadge}${ticketBadge}${siteSelect}
-        <span class="cl-body" data-id="${e.id}" title="Click to edit" onclick="clStartEdit(${e.id})">${esc(e.text)}</span>
-        <div class="cl-cat-toggle">${catPills}</div>
-        <button class="cl-del" title="Delete entry" onclick="clDelete(${e.id})">✕</button>
-      </div>`;
-    }).join('');
-    clEntries.forEach(e => {
-      const sel = feed.querySelector(`select[onchange="clSetSite(${e.id},this.value)"]`);
-      if (sel) sel.value = e.site || '';
-    });
-  }
-  clRenderPreview();
-}
-
-// Stable-sorts entries within a category so items sharing the same site end
-// up adjacent to each other — purely a re-ordering, no new heading or label.
-// The first entry mentioning a given site "anchors" where that whole
-// cluster sits in reading order; entries with no site keep their original
-// relative position. Everything else about the draft's visual structure —
-// category headers, bullets, layout — stays exactly as it already is.
-function clGroupBySite(entries) {
-  const firstSeenAt = new Map();
-  entries.forEach((e, i) => {
-    if (e.site && !firstSeenAt.has(e.site)) firstSeenAt.set(e.site, i);
-  });
-  return entries
-    .map((e, i) => ({ e, i, anchor: e.site ? firstSeenAt.get(e.site) : i }))
-    .sort((a, b) => (a.anchor - b.anchor) || (a.i - b.i))
-    .map(x => x.e);
-}
-
-function clRenderPreview() {
-  const preview = document.getElementById('cl-preview'); if (!preview) return;
-  if (!clEntries.length) {
-    preview.innerHTML = '<div class="empty-state compact"><div class="empty-state-icon">📤</div><div class="empty-state-title">Nothing here yet</div><div class="empty-state-sub">Every promoted entry appears here, organized by section.</div></div>';
-    return;
-  }
-
-  // Date/shift header
-  const dateLabel = clGetDateLabel();
-  const shift = clGetShiftLabel();
-  const shiftLabel = shift ? ` ${shift} Shift` : ' Shift';
-  let html = `<div class="cl-hd-date-header">${dateLabel}${shiftLabel}</div>`;
-
-  const renderItems = (entries) => entries.map(e => {
-    const siteLabel   = e.site   ? `<span class="cl-hd-site-name">${esc(e.site)}</span> ` : '';
-    const ticketLabel = e.ticket ? ` <span class="cl-hd-time" style="opacity:.7;">#${esc(e.ticket)}</span>` : '';
-    return `<div class="cl-hd-item" data-id="${e.id}">
-      <span class="cl-hd-bullet">–</span>
-      <span class="cl-hd-text" contenteditable="true" spellcheck="false" data-id="${e.id}"
-        onblur="clPreviewEdit(${e.id},this)"
-        onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
-        ${siteLabel}${esc(e.text)}
-      </span>${ticketLabel}
-      <span class="cl-hd-time">${esc(e.time)}</span>
-      <span class="cl-hd-del" title="Remove" onclick="clPreviewDelete(${e.id})">✕</span>
-    </div>`;
-  }).join('');
-  CL_CAT_ORDER.forEach(cat => {
-    let entries = clEntries.filter(e => e.cat === cat);
-    if (!entries.length) return;
-    entries = clGroupBySite(entries);
-    const info = CL_CATS[cat];
-    html += `<div class="cl-hd-section">
-      <div class="cl-hd-section-hdr">
-        <span class="cl-hd-section-icon">${info.icon}</span>
-        <span class="cl-hd-section-label">${info.label}</span>
-        <span class="cl-hd-section-count">${entries.length} item${entries.length!==1?'s':''}</span>
-      </div>
-      <div class="cl-hd-sites">${renderItems(entries)}</div>
-    </div>`;
-  });
-  preview.innerHTML = html || '<div class="empty-state compact"><div class="empty-state-icon">📤</div><div class="empty-state-title">Nothing here yet</div><div class="empty-state-sub">Every promoted entry appears here, organized by section.</div></div>';
-}
-
-function clPreviewEdit(id, el) {
-  const e = clEntries.find(x => x.id === id); if (!e) return;
-  let raw = el.innerText.trim();
-  // Strip site name prefix if it was rendered inline and got captured as text
-  if (e.site && raw.startsWith(e.site)) {
-    raw = raw.slice(e.site.length).trim();
-  }
-  if (!raw) { clPreviewDelete(id); return; }
-  e.text = raw;
-  try { localStorage.setItem(CL_KEY, JSON.stringify(clEntries)); } catch(err) {}
-  clRender();
-}
-
-function clPreviewDelete(id) {
-  clEntries = clEntries.filter(x => x.id !== id);
-  try { localStorage.setItem(CL_KEY, JSON.stringify(clEntries)); } catch(e) {}
-  clRender();
-}
 
 // ─── FLEET WEATHER ────────────────────────────────────────────────────────────
 const WX_PINS_KEY = 'rnwbl_wx_pins_v3';
@@ -24290,12 +23311,15 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.80';
+const APP_VERSION = 'v5.81';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-26g', v:'v5.81', date:'Dec 26', title:'Log Builder search shortcut', items:[
+    ['Fixed','Press / on Log Builder to jump to the template search',null],
+    ['Changed','Removed leftover code from the old handoff pages. Every tool works the same',null]]},
   {id:'2026-12-26f', v:'v5.80', date:'Dec 26', title:'Site cards from any page', items:[
     ['New','Card icon next to the clock up top, or press c. Type a code, name or nickname and the site card slides out over the page you are on',null],
     ['New','The site you are working on is listed first, then your last four cards',null]]},
@@ -24852,7 +23876,7 @@ function kbClose(){ document.getElementById('kb-modal').classList.remove('open')
   const SEARCH_BY_VIEW = {
     'view-playbooks': 'pb-search-inp',
     'view-intel': 'wx-site-inp',
-    'view-tools': 'sw-tpl-search',
+    'view-swbuilder': 'sw-tpl-search',
   };
   const GO = { h:'home', p:'playbooks', a:'asset', t:'ops', l:'swbuilder', s:'schedule' };
 
@@ -24919,7 +23943,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <span style="cursor:default;display:inline-flex;padding:4px;margin:-4px;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg></span>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.80</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.81</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
