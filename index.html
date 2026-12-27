@@ -1684,6 +1684,51 @@ body.dark .nerc-study-container{
 .fiso-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--text3);margin-top:10px;}
 .fiso-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;}
 .rs-tab-learn #roc-sections{display:none;}
+/* Operator 1 prep, logging and Asset Scan lessons */
+#op1-page{display:none;} .rs-op1 #op1-page{display:block;}
+.rs-op1 .rs-tabs,.rs-op1 #roc-sections,.rs-op1 .rs-main .roc-widget{display:none!important;}
+.op1-g{font-size:13px;font-weight:700;color:var(--text);margin:20px 0 6px;}
+.op1-list{border:1px solid var(--border);border-radius:var(--r);background:var(--bg2);overflow:hidden;}
+.op1-i + .op1-i{border-top:1px solid var(--border);}
+.op1-i summary{display:flex;align-items:center;gap:11px;padding:11px 14px;cursor:pointer;list-style:none;}
+.op1-i summary::-webkit-details-marker{display:none;}
+.op1-i summary:hover .op1-t{color:var(--blue);}
+.op1-i summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;}
+.op1-dot{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;font-size:11px;font-weight:700;line-height:14px;text-align:center;color:#fff;}
+.op1-dot.on{background:var(--green);border-color:var(--green);}
+.op1-t{font-size:14px;color:var(--text);}
+.op1-n{margin-left:auto;font-size:12px;color:var(--text3);white-space:nowrap;}
+.op1-b{padding:2px 14px 14px 42px;}
+.op1-r{display:flex;gap:12px;padding:5px 0;font-size:13.5px;color:var(--text2);line-height:1.5;}
+.op1-r > b{width:126px;flex-shrink:0;font-weight:400;color:var(--text3);}
+.op1-r > span{display:flex;flex-wrap:wrap;gap:2px 16px;min-width:0;}
+.op1-r em{font-style:normal;font-size:12.5px;color:var(--text3);}
+.op1-a{font:inherit;padding:0;border:0;background:none;color:var(--blue);cursor:pointer;text-align:left;}
+.op1-a:hover{text-decoration:underline;}
+.op1-mark{margin-top:8px;}
+.lg-p{font-size:13px;color:var(--text2);line-height:1.55;margin:14px 0 0;} .lg-p b,.lg-ul b,.lg-say b{color:var(--text);}
+.lg-ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--text2);line-height:1.55;} .lg-ul li{margin:5px 0;}
+.lg-cap{font-size:12px;color:var(--text3);margin:12px 0 8px;}
+.lg-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.lg-f{font:inherit;text-align:left;padding:8px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg3);color:var(--text);cursor:pointer;min-width:0;}
+.lg-f small,.lg-ent small{display:block;font-size:11.5px;color:var(--text3);margin-bottom:2px;}
+.lg-f span{font-size:13px;overflow-wrap:anywhere;} .lg-f span.e{color:var(--text3);}
+.lg-f:hover{border-color:var(--border2);} .lg-f.on{border-color:var(--blue);background:var(--bbg);}
+.lg-say{scroll-margin:60px 0 40px;margin-top:10px;padding:11px 13px;border-radius:8px;background:var(--bbg);font-size:13px;color:var(--text2);line-height:1.55;}
+.lg-ent{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg3);font-size:13px;color:var(--text);}
+.lg-ent .w{grid-column:1/-1;}
+.lg-ev{padding:14px 16px;border:1px solid var(--border2);border-radius:8px;background:var(--bg3);font-size:15px;font-weight:600;color:var(--text);}
+.lg-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.lg-opts button{font:inherit;font-size:13px;text-align:left;padding:10px 12px;border:1px solid var(--border2);border-radius:8px;background:var(--bg2);color:var(--text2);cursor:pointer;}
+.lg-opts b{display:block;font-family:var(--m);font-size:12px;color:var(--text);}
+.lg-opts button:hover:not(:disabled){border-color:var(--blue);}
+.lg-opts button:disabled{cursor:default;opacity:.6;}
+.lg-opts button.ok{opacity:1;border-color:var(--green);background:var(--gbg);} .lg-opts button.no{opacity:1;border-color:var(--red);background:var(--rbg);}
+.lg-link{color:var(--blue);cursor:pointer;}
+@media (max-width:640px){
+  .lg-opts{grid-template-columns:1fr;} .lg-ent{grid-template-columns:1fr 1fr;}
+  .op1-b{padding-left:14px;} .op1-r{flex-direction:column;gap:1px;} .op1-r > b{width:auto;}
+}
 .rs-all .rs-tabs{display:none;}
 .rs-tab-learn .roc-w-eyebrow{display:none;}
 /* question list */
@@ -1904,6 +1949,11 @@ body.dark .roc-qt-rapid{background:#2b1e04;color:#f5a623;}
 .roc-drill-q-text{font-size:15px;line-height:1.65;margin-bottom:16px;font-weight:500;}
 .roc-drill-answer-area{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:14px;margin-bottom:14px;font-size:13px;color:var(--text2);line-height:1.7;display:none;}
 .roc-drill-answer-area.show{display:block;}
+.roc-drill-answer-area.play{background:transparent;border:0;padding:0;}
+.roc-drill-answer-area.graded .ord-clear{display:none;}
+.roc-auto{font-size:12.5px;font-weight:600;color:var(--text2);}
+.roc-auto i{font-style:normal;font-weight:400;color:var(--text2);margin-left:8px;}
+.roc-auto.got-it{color:var(--green);}.roc-auto.missed{color:var(--red);}.roc-auto.review-it{color:var(--amber);}
 .roc-drill-footer{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;}
 .roc-drill-conf-row{display:flex;gap:6px;}
 .roc-co{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;margin-top:1px;padding:1px 7px 1px 2px;border-radius:10px;
@@ -5364,6 +5414,7 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
       <button role="tab" data-rt="learn" onclick="rsTab('learn')">Learn</button>
       <button role="tab" data-rt="practice" class="on" onclick="rsTab('practice')">Practice <em id="rs-tab-n"></em></button>
     </div>
+    <div id="op1-page"></div>
     <div class="page-header rs-old">
       <div>
         <div class="page-title">ROC Study</div>
@@ -5479,6 +5530,29 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
       <div style="padding:14px 16px;display:none;" id="sm-solar"></div>
       <div style="padding:14px 16px;display:none;" id="sm-wind"></div>
       <div style="padding:14px 16px;display:none;" id="sm-bess"></div>
+    </div>
+
+    <div id="loglesson" class="roc-widget" style="display:none;">
+      <div class="roc-w-hdr" onclick="rocWToggle(this)"><span class="roc-w-eyebrow">LEARN</span><span style="font-size:15px;">📝</span>
+        <span class="roc-w-t">Logging</span>
+        <span class="roc-w-s">the log, the entry, the type</span><span class="roc-w-car">▾</span></div>
+      <div style="padding:14px 16px 0;">
+        <div class="tmr-seg">
+          <button class="tmr-seg-btn active" data-lg="form" onclick="lgTab('form')">Fill out the log</button>
+          <button class="tmr-seg-btn" data-lg="entry" onclick="lgTab('entry')">Write the entry</button>
+          <button class="tmr-seg-btn" data-lg="type" onclick="lgTab('type')">Pick the log type</button>
+        </div>
+      </div>
+      <div style="padding:14px 16px;" id="lg-form"></div>
+      <div style="padding:14px 16px;display:none;" id="lg-entry"></div>
+      <div style="padding:14px 16px;display:none;" id="lg-type"></div>
+    </div>
+
+    <div id="scanlesson" class="roc-widget" style="display:none;">
+      <div class="roc-w-hdr" onclick="rocWToggle(this)"><span class="roc-w-eyebrow">LEARN</span><span style="font-size:15px;">📋</span>
+        <span class="roc-w-t">Asset Scan</span>
+        <span class="roc-w-s">start to finish, and what counts</span><span class="roc-w-car">▾</span></div>
+      <div style="padding:14px 16px;" id="scl-body"></div>
     </div>
 
     <div id="vladder" class="roc-widget" style="display:none;">
@@ -5889,6 +5963,7 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
       <div class="roc-drill-answer-area" id="roc-drill-answer">Answer will appear here.</div>
       <div class="roc-drill-footer">
         <button class="roc-show-btn" id="roc-drill-show-btn" onclick="rocDrillShowAnswer()">Show Answer</button>
+        <button class="btn-p" id="roc-drill-next-btn" style="display:none;" onclick="rocDrillAutoNext()">Next question</button>
         <div class="roc-drill-conf-row" id="roc-drill-conf-row" style="display:none;">
           <button class="roc-conf-btn got-it" onclick="rocDrillNext('got-it')">✓ Got it</button>
           <button class="roc-conf-btn review-it" onclick="rocDrillNext('review-it')">~ Review</button>
@@ -10732,7 +10807,7 @@ const AS_SITES = [{"id": "ROCC1", "label": "ROCC1", "stats": "", "sections": [{"
 // The voltage band is read from AS_SITES so there is one source for it.
 // Missing facts show "not on file"; anyone can suggest a value, which lands in
 // the same review list as playbook suggestions and goes live in a later build.
-const SITE_INFO = {"ANGF1": {"name": "Angel Fire", "type": "Solar + BESS", "owner": "Kit Carson", "sc": "Guzman Energy", "top": "PNM / Kit Carson", "ba": "PNM", "rc": "RC West (CAISO)", "scada": "Trimark", "np": "PV 7.5 MW AC (7.7 DC) · BESS 3.75 MW / 7.5 MWh", "lgia": "7.5 MW", "poiKv": "12.8 kV", "resourceId": "EIA Plant ID 64695", "rocScope": "Full", "nercScope": "N/A"}, "AVLN1": {"name": "Avalon", "type": "Solar", "aka": ["Pima Mine Road"], "owner": "Arevon", "sc": "TEP", "top": "TEP", "ba": "TEP", "rc": "SPP RC (SPP West)", "scada": "SOLV · Power Factors", "np": "PV 29 MW AC (35 DC)", "lgia": "29 MW", "poi": "Avalon 46/34.5 kV Substation", "upstream": "TEP South", "rocScope": "Full", "nercScope": "TBD"}, "BLKW1": {"name": "Blackwell", "type": "Solar", "owner": "Southern", "sc": "PG&E", "top": "PG&E", "ba": "CAISO", "rc": "RC West (CAISO)", "scada": "Southern Co. HMI", "np": "PV 12 MW AC (16.2 DC)", "lgia": "12 MW", "poi": "Blackwell 1102 circuit", "poiKv": "11.7 kV", "upstream": "PG&E Blackwell Substation", "resourceId": "BLCKWL_6_SOLAR1", "rigId": "IRG201", "rocScope": "Full", "nercScope": "N/A"}, "BYPS1": {"name": "Bypass", "type": "BESS", "owner": "Aypa", "sc": "Constellation", "top": "Centerpoint", "ba": "ERCOT", "rc": "ERCOT", "scada": "Unity", "np": "BESS 200 MW / 400 MWh", "lgia": "200 MW", "poi": "WA Parish Generating Station", "poiKv": "~345 kV (QSE setpoint)", "upstream": "TIFSUB Substation", "rocScope": "Full", "nercScope": "GO + GOP"}, "COSO1": {"name": "Coso", "type": "BESS", "owner": "CAMS / Atlantica", "sc": "APX", "top": "SCE", "ba": "CAISO", "rc": "RC West (CAISO)", "scada": "ECI", "np": "BESS 60 MW / 240 MWh", "lgia": "60 MW", "poi": "BLM West Substation", "poiKv": "235 kV", "upstream": "Kramer", "resourceId": "BLM W_2_COSBT1", "rigId": "IRG492", "rocScope": "Full", "nercScope": "GOP"}, "CTLF": {"name": "Centennial Flats", "type": "Solar + BESS", "aka": ["CFLATS", "CTFL", "CTLF1", "CTLF2", "CTLF3", "Centennial"], "loc": "CTLF1", "owner": "Copia Power", "sc": "SCE (PV), Tenaska (BESS)", "top": "GridForce", "ba": "CAISO", "rc": "CAISO", "scada": "Trimark", "np": "PV 166.7 MW AC · BESS 267 MW / 1069 MWh (3 phases)", "lgia": "267 MW", "poiKv": "525 kV", "upstream": "DCRT Cielo Azul Substation", "resourceId": "CNTFLT_5_CFSBT1 to BT3 · CFSSR1 to SR3", "rocScope": "Full", "nercScope": "GOP", "note": "Marketing: Gridmatic (BESS)"}, "DBLO1": {"name": "Diablo", "type": "Wind", "owner": "Sequitur", "top": "PG&E", "np": "Wind 16.68 MW (31 turbines)", "poiKv": "230 kV", "resourceId": "FLOWD2_2_FPLWND", "rocScope": "Turbines"}, "DFRN1": {"name": "Dufferin", "type": "Wind", "owner": "Longyuan", "scada": "GE WindSCADA", "np": "Wind 91 MW", "poiKv": "230 kV", "svcStart": "12/14/2024", "svcEnd": "12/14/2029"}, "FRDN1": {"name": "Ferdinand", "type": "BESS", "owner": "Coval", "top": "CPS", "ba": "ERCOT", "np": "BESS 202.4 MW / 804.8 MWh (build 277.2 MW / 1108.8 MWh)", "lgia": "202.2 MW", "poi": "FERD_ESS", "poiKv": "142 kV", "upstream": "Leon Creek Substation", "rocScope": "Full", "nercScope": "GO + GOP", "svcStart": "3/15/2026"}, "FRMV1": {"name": "Farmersville", "type": "Solar", "owner": "Arevon", "sc": "SCE", "top": "SCE", "rc": "CAISO", "scada": "Power Factors", "np": "PV 4.5 MW AC (5.4 DC)", "lgia": "4.5 MW", "poi": "Orange Blossom 12 kV to Venida 12/66 kV", "resourceId": "RECTOR_2_CREST4 to CREST6 · SPRGVL_2_PTVSR1", "rigId": "IRG230", "rocScope": "Full", "nercScope": "N/A", "svcStart": "2/1/2023", "svcEnd": "1/31/2028"}, "GDWL1": {"name": "Goodwell", "type": "Wind", "owner": "Harbert", "scada": "Bluence", "np": "Wind 200 MW (100 turbines)", "poi": "Hitchland", "poiKv": "115 kV", "nercScope": "GO / GOP"}, "GLTA1": {"name": "Goleta", "type": "BESS", "aka": ["Sonar"], "owner": "GridStor", "sc": "APX", "top": "SCE Ventura Switching", "rc": "CAISO", "np": "BESS 60 MW / 160 MWh", "lgia": "60 MW", "poi": "Sonar", "poiKv": "66 kV", "upstream": "Isla Vista", "resourceId": "GOLETA_2_GE2BT3", "rocScope": "Full", "nercScope": "GO / GOP", "svcStart": "12/22/2023", "svcEnd": "12/22/2026", "note": "Call it \"Goleta Sonar BESS\" when calling SCE"}, "HARQ1": {"name": "Harquahala 1", "type": "Solar", "aka": ["Harquahala", "HARQ"], "owner": "Copia", "sc": "Zglobal", "top": "APS", "ba": "APS", "rc": "CAISO", "np": "PV 200 MW DC", "lgia": "150 MW AC", "poi": "HVSX (HVSUN)", "poiKv": "525 kV", "resourceId": "DLN_5_HARQSCEDYN", "rocScope": "Full", "nercScope": "GO / GOP", "svcStart": "5/14/2025", "svcEnd": "5/14/2030"}, "HARQ2": {"name": "Harquahala 2", "type": "Solar + BESS", "aka": ["Harquahala", "HARQ"], "owner": "Copia", "sc": "Zglobal", "top": "APS", "ba": "APS", "rc": "CAISO", "np": "PV 393 MW DC · BESS 300 MW / 1200 MWh", "lgia": "300 MW", "poi": "HVSX (HVSUN)", "poiKv": "525 kV", "resourceId": "PV DLY_5_HARQ-EN · BESS DLY_5_HARQ_BESS-EN", "rocScope": "Full", "nercScope": "GO / GOP", "svcStart": "5/14/2025", "svcEnd": "5/14/2030"}, "HNFD1": {"name": "Hanford", "type": "Solar", "owner": "Arevon", "rc": "CAISO", "scada": "Power Factors", "np": "PV 3.6 MW DC", "lgia": "3 MW", "resourceId": "RECTOR_2_CREST11 · CREST12 · HNFSR1", "rigId": "IRG230", "rocScope": "Full", "nercScope": "N/A", "svcStart": "2/1/2023", "svcEnd": "1/31/2028", "note": "Circuit info: per the TO, refer to it as the site on GB near Hanford, CA"}, "KUNA1": {"name": "Kuna", "type": "BESS", "owner": "Aypa", "sc": "Idaho Power", "top": "Idaho Power", "scada": "Ignition", "np": "BESS 150 MW / 600 MWh", "poiKv": "142 kV", "resourceId": "AVP_KUA_S_01", "svcStart": "5/15/2025"}, "LNDL1": {"name": "Lindahl", "type": "Wind", "scada": "Bluence", "np": "Wind 150 MW", "poiKv": "115 kV", "nercScope": "TO / TOP"}, "LSTH1": {"name": "Lost Hills 1", "type": "Solar", "aka": ["Lost Hills", "LSTH"], "owner": "Arevon", "sc": "SCE", "top": "PG&E", "rc": "CAISO", "scada": "Power Factors", "np": "PV 26 MW DC", "lgia": "20 MW", "poiKv": "12.47 kV", "upstream": "PG&E Twisselman Substation", "resourceId": "TWISSL_6_SOLAR1", "rigId": "IRG202", "rocScope": "Full", "nercScope": "TBD", "svcStart": "2/1/2023", "svcEnd": "1/31/2028"}, "LSTH2": {"name": "Lost Hills 2", "type": "Solar", "aka": ["Lost Hills", "LSTH"], "owner": "Southern", "np": "PV 20 MW AC (27.6 DC)", "lgia": "20 MW", "poiKv": "71 kV", "resourceId": "LHILLS_6_SOLAR1", "rigId": "IRG181", "rocScope": "Full"}, "MCLM1": {"name": "McLeans Mountain", "type": "Wind", "aka": ["McLeans"], "owner": "Northland", "scada": "GE WindSCADA", "np": "Wind 60 MW", "lgia": "60 MW", "rocScope": "Turbines only", "nercScope": "N/A"}, "MRCP": {"name": "Maricopa", "type": "Solar + BESS", "aka": ["MEC", "MEC1", "MEC2", "MRCP1", "MRCP2", "MECC"], "loc": "MRCP1", "owner": "Copia", "sc": "APS", "top": "APS", "ba": "APS", "rc": "APS", "scada": "Trimark", "np": "Phase 1 / 2: BESS 183.3 / 367.7 MW · 733.3 / 1470.7 MWh · PV 230.3 / 460.3 MW DC", "lgia": "183.3 / 367.7 MW AC", "poi": "Maricopa", "poiKv": "525 kV", "upstream": "APS Delaney"}, "NCLS1": {"name": "Nicolis", "type": "Solar", "aka": ["Nichols"], "owner": "Arevon", "rc": "CAISO", "scada": "Power Factors", "np": "PV 26 MW DC", "lgia": "22 MW", "poi": "Changala", "poiKv": "66 kV", "resourceId": "VESTAL_2_SOLAR1", "rigId": "IRG244", "rocScope": "Full", "nercScope": "GO / GOP", "svcStart": "2/1/2023", "svcEnd": "1/31/2028"}, "NSTR1": {"name": "Northstar", "type": "Solar", "scada": "Southern Co. HMI", "np": "PV 60 MW DC", "poiKv": "119 kV", "resourceId": "MNDOTA_1_SOLAR1", "rigId": "IRG193", "nercScope": "GO / GOP"}, "ORGN1": {"name": "Origin", "type": "Wind", "owner": "RNWBL (GO)", "scada": "Bluence", "np": "Wind 150 MW", "poi": "Carter County OG&E 138 kV Switchyard", "poiKv": "140.8 kV", "note": "SCADA setpoint 137.5 kV"}, "PDMT1": {"name": "Pediment", "type": "BESS", "top": "SRP", "iso": "CAISO to SPP", "np": "BESS 301 MW / 1206 MWh (build)", "lgia": "250 MW", "poi": "Pediment BESS I Substation", "upstream": "Browning Substation", "note": "Outage tickets in OMS (SPP). Outages to SRP use the SRP email template"}, "PRGN1": {"name": "Peregrine", "type": "BESS", "owner": "Arevon", "np": "BESS 200 MW / 430 MWh", "lgia": "200 MW", "poiKv": "230 kV", "resourceId": "PERGRN_2_PRSBT1", "rigId": "IRG649", "rocScope": "Full", "nercScope": "GOP"}, "PRSE1": {"name": "Prairie Rose", "type": "Wind", "owner": "Harbert / Exus", "sc": "NSP", "top": "Xcel", "ba": "MISO", "rc": "MISO", "scada": "GE WindSCADA · Bluence", "np": "Wind 200 MW", "lgia": "200 MW", "poi": "Prairie Rose 115 kV Switching Station", "poiKv": "115 kV", "upstream": "Pasqueflower Capacitor Station to Split Rock", "resourceId": "PIR", "rocScope": "Full", "nercScope": "GOP"}, "PRTV1": {"name": "Porterville", "type": "Solar", "owner": "Arevon", "sc": "SCE", "top": "SCE", "scada": "Power Factors", "np": "PV 3.6 MW DC", "lgia": "3 MW", "resourceId": "SPRGVL_2_CRST10 · CRST11 · SP6SR1 · SP6SR2", "rigId": "IRG230", "rocScope": "Full", "nercScope": "N/A", "svcStart": "2/1/2023", "svcEnd": "1/31/2028"}, "RKRG1": {"name": "Rocky Ridge", "type": "Wind", "owner": "Harbert", "scada": "Bluence · GE", "np": "Wind 150 MW", "poi": "Hobart Junction 138 kV", "poiKv": "141.3 kV", "resourceId": "RKY"}, "TLRE1": {"name": "Tulare", "type": "Solar", "owner": "Arevon", "sc": "SCE", "top": "SCE", "rc": "CAISO", "scada": "Power Factors", "np": "PV 3.6 MW DC", "lgia": "3 MW", "poi": "Linder 12 kV", "upstream": "Laurel 12/66 kV", "resourceId": "RECTOR_2_CREST7 · CREST8", "rigId": "IRG230", "rocScope": "Full"}, "TRPC1": {"name": "Tropico", "type": "Solar", "owner": "Arevon", "top": "SCE", "rc": "CAISO", "scada": "Power Factors", "np": "PV 18.2 MW DC", "lgia": "15.4 MW", "poi": "Drew Substation", "poiKv": "66 kV", "resourceId": "VESTAL_2_SOLAR2", "rigId": "IRG244", "rocScope": "Full", "nercScope": "TBD"}, "TSMS1": {"name": "Taos Mesa", "type": "Solar + BESS", "owner": "Kit Carson", "sc": "Guzman Energy", "np": "PV 19.7 MW DC · BESS 12 MW / 24 MWh", "lgia": "15 MW", "poiKv": "24.9 kV", "rocScope": "Full", "nercScope": "N/A"}, "VIDL1": {"name": "Vidal", "type": "Solar + BESS", "owner": "Aypa", "sc": "Tenaska", "top": "WAPA", "np": "BESS 160 MW / 640 MWh · PV 160 MW", "lgia": "160 MW", "poi": "Vidal Substation", "poiKv": "161 kV", "upstream": "WAPA Blythe / Headgate Rock", "resourceId": "VIDALS_1_VDSSB1", "nercScope": "GO + GOP", "svcStart": "12/1/2026", "note": "EPS controls until COD"}};
+const SITE_INFO = {"ANGF1": {"name": "Angel Fire", "type": "Solar + BESS", "owner": "Kit Carson", "sc": "Guzman Energy", "top": "PNM / Kit Carson", "ba": "PNM", "rc": "RC West (CAISO)", "scada": "Trimark", "np": "PV 7.5 MW AC (7.7 DC) · BESS 3.75 MW / 7.5 MWh", "lgia": "7.5 MW", "poiKv": "12.8 kV", "resourceId": "EIA Plant ID 64695", "rocScope": "Full", "nercScope": "N/A"}, "AVLN1": {"name": "Avalon", "type": "Solar", "aka": ["Pima Mine Road"], "owner": "Arevon", "sc": "TEP", "top": "TEP", "ba": "TEP", "rc": "SPP RC (SPP West)", "scada": "SOLV · Power Factors", "np": "PV 29 MW AC (35 DC)", "lgia": "29 MW", "poi": "Avalon 46/34.5 kV Substation", "upstream": "TEP South", "rocScope": "Full", "nercScope": "TBD"}, "BLKW1": {"name": "Blackwell", "type": "Solar", "owner": "Southern", "sc": "PG&E", "top": "PG&E", "ba": "CAISO", "rc": "RC West (CAISO)", "scada": "Southern Co. HMI", "np": "PV 12 MW AC (16.2 DC)", "lgia": "12 MW", "poi": "Blackwell 1102 circuit", "poiKv": "11.7 kV", "upstream": "PG&E Blackwell Substation", "resourceId": "BLCKWL_6_SOLAR1", "rigId": "IRG201", "rocScope": "Full", "nercScope": "N/A"}, "BYPS1": {"name": "Bypass", "type": "BESS", "owner": "Aypa", "sc": "Constellation", "top": "Centerpoint", "ba": "ERCOT", "rc": "ERCOT", "scada": "Unity", "np": "BESS 200 MW / 400 MWh", "lgia": "200 MW", "poi": "WA Parish Generating Station", "poiKv": "~345 kV (QSE setpoint)", "upstream": "TIFSUB Substation", "rocScope": "Full", "nercScope": "GO + GOP"}, "COSO1": {"name": "Coso", "type": "BESS", "owner": "CAMS / Atlantica", "sc": "APX", "top": "SCE", "ba": "CAISO", "rc": "RC West (CAISO)", "scada": "ECI", "np": "BESS 60 MW / 240 MWh", "lgia": "60 MW", "poi": "BLM West Substation", "poiKv": "235 kV", "upstream": "Kramer", "resourceId": "BLM W_2_COSBT1", "rigId": "IRG492", "rocScope": "Full", "nercScope": "GOP"}, "CTLF": {"name": "Centennial Flats", "type": "Solar + BESS", "aka": ["CFLATS", "CTFL", "CTLF1", "CTLF2", "CTLF3", "Centennial"], "loc": "CTLF1", "owner": "Copia Power", "sc": "SCE (PV), Tenaska (BESS)", "top": "GridForce", "ba": "CAISO", "rc": "CAISO", "scada": "Trimark", "np": "PV 166.7 MW AC · BESS 267 MW / 1069 MWh (3 phases)", "lgia": "267 MW", "poiKv": "525 kV", "upstream": "DCRT Cielo Azul Substation", "resourceId": "CNTFLT_5_CFSBT1 to BT3 · CFSSR1 to SR3", "rocScope": "Full", "nercScope": "GOP", "note": "Marketing: Gridmatic (BESS)"}, "DBLO1": {"name": "Diablo", "type": "Wind", "owner": "Sequitur", "top": "PG&E", "np": "Wind 16.68 MW (31 turbines)", "poiKv": "230 kV", "resourceId": "FLOWD2_2_FPLWND", "rocScope": "Turbines"}, "DFRN1": {"name": "Dufferin", "type": "Wind", "owner": "Longyuan", "scada": "GE WindSCADA", "np": "Wind 91 MW", "poiKv": "230 kV", "svcStart": "12/14/2024", "svcEnd": "12/14/2029"}, "FRDN1": {"name": "Ferdinand", "type": "BESS", "owner": "Coval", "top": "CPS", "ba": "ERCOT", "np": "BESS 202.4 MW / 804.8 MWh (build 277.2 MW / 1108.8 MWh)", "lgia": "202.2 MW", "poi": "FERD_ESS", "poiKv": "142 kV", "upstream": "Leon Creek Substation", "rocScope": "Full", "nercScope": "GO + GOP", "svcStart": "3/15/2026"}, "FRMV1": {"name": "Farmersville", "type": "Solar", "owner": "Arevon", "sc": "SCE", "top": "SCE", "rc": "CAISO", "scada": "Power Factors", "np": "PV 4.5 MW AC (5.4 DC)", "lgia": "4.5 MW", "poi": "Orange Blossom 12 kV to Venida 12/66 kV", "resourceId": "RECTOR_2_CREST4 to CREST6 · SPRGVL_2_PTVSR1", "rigId": "IRG230", "rocScope": "Full", "nercScope": "N/A", "svcStart": "2/1/2023", "svcEnd": "1/31/2028"}, "GDWL1": {"name": "Goodwell", "type": "Wind", "owner": "Harbert", "scada": "Bluence", "np": "Wind 200 MW (100 turbines)", "poi": "Hitchland", "poiKv": "115 kV", "nercScope": "GO / GOP"}, "GLTA1": {"name": "Goleta", "type": "BESS", "aka": ["Sonar"], "owner": "GridStor", "sc": "APX", "top": "SCE Ventura Switching", "rc": "CAISO", "np": "BESS 60 MW / 160 MWh", "lgia": "60 MW", "poi": "Sonar", "poiKv": "66 kV", "upstream": "Isla Vista", "resourceId": "GOLETA_2_GE2BT3", "rocScope": "Full", "nercScope": "GO / GOP", "svcStart": "12/22/2023", "svcEnd": "12/22/2026", "note": "Call it \"Goleta Sonar BESS\" when calling SCE"}, "HARQ1": {"name": "Harquahala 1", "type": "Solar", "aka": ["Harquahala", "HARQ"], "owner": "Copia", "sc": "Zglobal", "top": "APS", "ba": "APS", "rc": "CAISO", "np": "PV 200 MW DC", "lgia": "150 MW AC", "poi": "HVSX (HVSUN)", "poiKv": "525 kV", "resourceId": "DLN_5_HARQSCEDYN", "rocScope": "Full", "nercScope": "GO / GOP", "svcStart": "5/14/2025", "svcEnd": "5/14/2030"}, "HARQ2": {"name": "Harquahala 2", "type": "Solar + BESS", "aka": ["Harquahala", "HARQ"], "owner": "Copia", "sc": "Zglobal", "top": "APS", "ba": "APS", "rc": "CAISO", "np": "PV 393 MW DC · BESS 300 MW / 1200 MWh", "lgia": "300 MW", "poi": "HVSX (HVSUN)", "poiKv": "525 kV", "resourceId": "PV DLY_5_HARQ-EN · BESS DLY_5_HARQ_BESS-EN", "rocScope": "Full", "nercScope": "GO / GOP", "svcStart": "5/14/2025", "svcEnd": "5/14/2030"}, "HNFD1": {"name": "Hanford", "type": "Solar", "owner": "Arevon", "rc": "CAISO", "scada": "Power Factors", "np": "PV 3.6 MW DC", "lgia": "3 MW", "resourceId": "RECTOR_2_CREST11 · CREST12 · HNFSR1", "rigId": "IRG230", "rocScope": "Full", "nercScope": "N/A", "svcStart": "2/1/2023", "svcEnd": "1/31/2028", "note": "Circuit info: per the TO, refer to it as the site on GB near Hanford, CA"}, "KUNA1": {"name": "Kuna", "type": "BESS", "owner": "Aypa", "sc": "Idaho Power", "top": "Idaho Power", "scada": "Ignition", "np": "BESS 150 MW / 600 MWh", "poiKv": "142 kV", "resourceId": "AVP_KUA_S_01", "svcStart": "5/15/2025"}, "LNDL1": {"name": "Lindahl", "type": "Wind", "scada": "Bluence", "np": "Wind 150 MW", "poiKv": "115 kV", "nercScope": "TO / TOP"}, "LSTH1": {"name": "Lost Hills 1", "type": "Solar", "aka": ["Lost Hills", "LSTH"], "owner": "Arevon", "sc": "SCE", "top": "PG&E", "rc": "CAISO", "scada": "Power Factors", "np": "PV 26 MW DC", "lgia": "20 MW", "poiKv": "12.47 kV", "upstream": "PG&E Twisselman Substation", "resourceId": "TWISSL_6_SOLAR1", "rigId": "IRG202", "rocScope": "Full", "nercScope": "TBD", "svcStart": "2/1/2023", "svcEnd": "1/31/2028"}, "LSTH2": {"name": "Lost Hills 2", "type": "Solar", "aka": ["Lost Hills", "LSTH"], "owner": "Southern", "np": "PV 20 MW AC (27.6 DC)", "lgia": "20 MW", "poiKv": "71 kV", "resourceId": "LHILLS_6_SOLAR1", "rigId": "IRG181", "rocScope": "Full"}, "MCLM1": {"name": "McLeans Mountain", "type": "Wind", "aka": ["McLeans"], "owner": "Northland", "scada": "GE WindSCADA", "np": "Wind 60 MW", "lgia": "60 MW", "rocScope": "Turbines only", "nercScope": "N/A"}, "MRCP": {"name": "Maricopa", "type": "Solar + BESS", "aka": ["MEC", "MEC1", "MEC2", "MRCP1", "MRCP2", "MECC"], "loc": "MRCP1", "owner": "Copia", "sc": "APS", "top": "APS", "ba": "APS", "rc": "RC West (CAISO)", "scada": "Trimark", "np": "Phase 1 / 2: BESS 183.3 / 367.7 MW · 733.3 / 1470.7 MWh · PV 230.3 / 460.3 MW DC", "lgia": "183.3 / 367.7 MW AC", "poi": "Maricopa", "poiKv": "525 kV", "upstream": "APS Delaney"}, "NCLS1": {"name": "Nicolis", "type": "Solar", "aka": ["Nichols"], "owner": "Arevon", "rc": "CAISO", "scada": "Power Factors", "np": "PV 26 MW DC", "lgia": "22 MW", "poi": "Changala", "poiKv": "66 kV", "resourceId": "VESTAL_2_SOLAR1", "rigId": "IRG244", "rocScope": "Full", "nercScope": "GO / GOP", "svcStart": "2/1/2023", "svcEnd": "1/31/2028"}, "NSTR1": {"name": "Northstar", "type": "Solar", "scada": "Southern Co. HMI", "np": "PV 60 MW DC", "poiKv": "119 kV", "resourceId": "MNDOTA_1_SOLAR1", "rigId": "IRG193", "nercScope": "GO / GOP"}, "ORGN1": {"name": "Origin", "type": "Wind", "owner": "RNWBL (GO)", "scada": "Bluence", "np": "Wind 150 MW", "poi": "Carter County OG&E 138 kV Switchyard", "poiKv": "140.8 kV", "note": "SCADA setpoint 137.5 kV"}, "PDMT1": {"name": "Pediment", "type": "BESS", "top": "SRP", "iso": "CAISO to SPP", "np": "BESS 301 MW / 1206 MWh (build)", "lgia": "250 MW", "poi": "Pediment BESS I Substation", "upstream": "Browning Substation", "note": "Outage tickets in OMS (SPP). Outages to SRP use the SRP email template"}, "PRGN1": {"name": "Peregrine", "type": "BESS", "owner": "Arevon", "np": "BESS 200 MW / 430 MWh", "lgia": "200 MW", "poiKv": "230 kV", "resourceId": "PERGRN_2_PRSBT1", "rigId": "IRG649", "rocScope": "Full", "nercScope": "GOP"}, "PRSE1": {"name": "Prairie Rose", "type": "Wind", "owner": "Harbert / Exus", "sc": "NSP", "top": "Xcel", "ba": "MISO", "rc": "MISO", "scada": "GE WindSCADA · Bluence", "np": "Wind 200 MW", "lgia": "200 MW", "poi": "Prairie Rose 115 kV Switching Station", "poiKv": "115 kV", "upstream": "Pasqueflower Capacitor Station to Split Rock", "resourceId": "PIR", "rocScope": "Full", "nercScope": "GOP"}, "PRTV1": {"name": "Porterville", "type": "Solar", "owner": "Arevon", "sc": "SCE", "top": "SCE", "scada": "Power Factors", "np": "PV 3.6 MW DC", "lgia": "3 MW", "resourceId": "SPRGVL_2_CRST10 · CRST11 · SP6SR1 · SP6SR2", "rigId": "IRG230", "rocScope": "Full", "nercScope": "N/A", "svcStart": "2/1/2023", "svcEnd": "1/31/2028"}, "RKRG1": {"name": "Rocky Ridge", "type": "Wind", "owner": "Harbert", "scada": "Bluence · GE", "np": "Wind 150 MW", "poi": "Hobart Junction 138 kV", "poiKv": "141.3 kV", "resourceId": "RKY"}, "TLRE1": {"name": "Tulare", "type": "Solar", "owner": "Arevon", "sc": "SCE", "top": "SCE", "rc": "CAISO", "scada": "Power Factors", "np": "PV 3.6 MW DC", "lgia": "3 MW", "poi": "Linder 12 kV", "upstream": "Laurel 12/66 kV", "resourceId": "RECTOR_2_CREST7 · CREST8", "rigId": "IRG230", "rocScope": "Full"}, "TRPC1": {"name": "Tropico", "type": "Solar", "owner": "Arevon", "top": "SCE", "rc": "CAISO", "scada": "Power Factors", "np": "PV 18.2 MW DC", "lgia": "15.4 MW", "poi": "Drew Substation", "poiKv": "66 kV", "resourceId": "VESTAL_2_SOLAR2", "rigId": "IRG244", "rocScope": "Full", "nercScope": "TBD"}, "TSMS1": {"name": "Taos Mesa", "type": "Solar + BESS", "owner": "Kit Carson", "sc": "Guzman Energy", "np": "PV 19.7 MW DC · BESS 12 MW / 24 MWh", "lgia": "15 MW", "poiKv": "24.9 kV", "rocScope": "Full", "nercScope": "N/A"}, "VIDL1": {"name": "Vidal", "type": "Solar + BESS", "owner": "Aypa", "sc": "Tenaska", "top": "WAPA", "np": "BESS 160 MW / 640 MWh · PV 160 MW", "lgia": "160 MW", "poi": "Vidal Substation", "poiKv": "161 kV", "upstream": "WAPA Blythe / Headgate Rock", "resourceId": "VIDALS_1_VDSSB1", "nercScope": "GO + GOP", "svcStart": "12/1/2026", "note": "EPS controls until COD"}};
 const SC_ROWS = {
   who:  [['owner','Owner'],['sc','SC'],['top','TOP'],['ba','BA'],['scada','SCADA'],['upstream','Upstream']],
   rate: [['np','Nameplate'],['lgia','LGIA'],['poi','POI'],['band','V set / band'],['resourceId','Resource ID'],['scope','Scope'],['service','Service']]
@@ -15408,7 +15483,7 @@ function bcHideExample() { document.getElementById('bc-example-modal').style.dis
 
 const ROC_QUESTIONS = [
 {"id": "ns1", "lvl": 2, "cat": "plant", "type": "pick-one", "q": "In an email thread about a new site, someone writes “SC slipped two weeks.” What do you figure out first?", "choices": ["Which SC they mean: substantial completion or scheduling coordinator", "Whether Tenaska has been told", "Whether the LGIA is signed", "Whether the ROC takes command sooner"], "answer": 0, "a": "<strong>Which SC.</strong> In a project schedule SC is <em>substantial completion</em> (owner ↔ EPC). In market conversations it’s the <em>scheduling coordinator</em> (Tenaska). Both show up in the same threads, and they mean very different things for the ROC."},
-{"id": "ns2", "lvl": 2, "cat": "plant", "type": "conceptual", "q": "A site you’ve never dispatched starts throwing alarms on SCADA months before its COD. What’s going on, and what do you do?", "a": "It’s most likely been <strong>backfed</strong>: energized from the grid so station service, controls and comms are live, even though it isn’t generating or commercial yet. Pre-COD sites are controlled by <strong>EPS</strong>, not the ROC. Don’t send commands. Route what you see per the team’s process for pre-COD sites."},
+{"id": "ns2", "lvl": 2, "cat": "plant", "type": "conceptual", "q": "A site you’ve never dispatched starts throwing alarms on SCADA months before its COD. What’s going on, and what do you do?", "a": "It’s most likely been <strong>backfed</strong>: energized from the grid so station service, controls and comms are live, even though it isn’t generating or commercial yet. Pre-COD sites are controlled by <strong>EPS</strong>, not the ROC. Don’t send commands. Tell EPS what you see, and log it."},
 {"id": "ns3", "lvl": 2, "cat": "plant", "type": "pick-one", "q": "Substantial completion was signed yesterday. COD is next week. Who is normally sending commands to the site today?", "choices": ["The ROC", "EPS", "The owner directly", "The scheduling coordinator"], "answer": 1, "a": "<strong>EPS.</strong> Care, custody and control moves to the owner at substantial completion, but ROC command authority typically starts at COD. That window is the gap: the owner owns it, EPS is still driving. Confirm per site which date the handoff is actually tied to."},
 {"id": "ns4", "lvl": 2, "cat": "plant", "type": "conceptual", "q": "What is care, custody and control (CCC), and how is it different from substantial completion?", "a": "<strong>Substantial completion</strong> is the milestone: a date and a certificate between the owner and the EPC. <strong>CCC</strong> is one of the things that transfers on that date: responsibility for the plant. It can transfer in pieces (phased completion on big solar and BESS sites), the substation often turns over first, and the EPC contract defines exactly what moves and when."},
 {"id": "ns5", "lvl": 2, "cat": "plant", "type": "pick-one", "q": "Where does a new resource’s Resource ID come from?", "choices": ["The interconnection agreement", "ISO registration (CAISO NRI / Master File)", "The EPC at substantial completion", "The offtaker at COD"], "answer": 1, "a": "<strong>ISO registration.</strong> In CAISO the resource is set up through New Resource Implementation and the Master File, which is where the Resource ID comes from. In ERCOT the equivalent is Resource Integration with the RARF. That ID is what you later see on ADS and outage cards."},
@@ -15432,9 +15507,9 @@ const ROC_QUESTIONS = [
 
   {id:'g4', lvl:1, cat:'grid', type:'conceptual',
    q:'What does the TOP (Transmission Operator) do, and when does a GOP need to interact with them?',
-   a:'The <strong>TOP (Transmission Operator)</strong> manages the transmission system in real time — they control the high-voltage network the plant interconnects to. The TO (Transmission Owner) owns the infrastructure; the TOP operates it.<br><br>A GOP must contact the TOP when:<ul><li>Performing <strong>HV breaker operations</strong> — TOP permission is required before opening or closing the high-voltage interconnect</li><li>A plant event affects transmission flows or limits</li><li>Planned outages require coordination with the transmission system</li></ul>The switching SOP is clear: <strong>request permission from TOP before any HV breaker operation.</strong> This is a TOP-003 requirement.'},
+   a:'The <strong>TOP (Transmission Operator)</strong> manages the transmission system in real time — they control the high-voltage network the plant interconnects to. The TO (Transmission Owner) owns the infrastructure; the TOP operates it.<br><br>A GOP must contact the TOP when:<ul><li>Performing <strong>HV breaker operations</strong> — TOP permission is required before opening or closing the high-voltage interconnect</li><li>A plant event affects transmission flows or limits</li><li>Planned outages require coordination with the transmission system</li></ul>The switching SOP is clear: <strong>request permission from TOP before any HV breaker operation.</strong>'},
 
-  {id:'g7', lvl:2, cat:'grid', type:'conceptual',
+  {id:'g7', lvl:1, cat:'grid', type:'conceptual',
    q:'What is the RC (Reliability Coordinator), and who is ours?',
    a:'The RC holds the highest real-time operational authority on the grid — above the ISO and the BA. '
    + 'Its job is <strong>wide-area reliability</strong>: watching the whole interconnection rather than one '
@@ -15446,15 +15521,9 @@ const ROC_QUESTIONS = [
    + '<strong>WECC is not the RC.</strong> WECC is the Regional Entity — compliance, standards and '
    + 'planning. It audits and enforces; it does not operate anything in real time. The RC used to be Peak '
    + 'Reliability, which wound down in 2019 when CAISO took the role on.'},
-    {id:'g9', lvl:3, cat:'grid', type:'conceptual',
+    {id:'g9', lvl:1, cat:'grid', type:'conceptual',
    q:'What is the DP (Distribution Provider), and do we ever deal with them?',
-   a:'The DP owns and operates the distribution system — the lower-voltage network, typically below 35 kV, '
-   + 'that carries power the last stretch to end consumers.<br><br>'
-   + '<strong>In practice we almost never interact with them.</strong> Our sites interconnect at transmission '
-   + 'voltage, so the TOP is the authority we deal with for switching and voltage. Worth knowing the term for '
-   + 'the exam and for reading a one-line, but it is not a number you will be calling.<br><br>'
-   + 'The exception is a resource that interconnects at distribution voltage — smaller or behind-the-meter '
-   + 'plant — where the DP becomes the grid interface instead of the TOP.'},
+   a:'The DP owns and operates the distribution system: the lower-voltage network, typically below 35 kV, that carries power the last stretch to customers.<br><br><strong>Most of our sites connect at transmission voltage</strong>, so the TOP is who we deal with for switching and voltage.<br><br><strong>Some small sites don’t:</strong> Angel Fire, Blackwell, Farmersville, Lost Hills 1, Taos Mesa and Tulare connect at distribution voltage. Check the site card for who to call.'},
     {id:'g10', lvl:2, cat:'grid', type:'recognition',
    q:'Most of our sites are CAISO. What roles is CAISO actually playing, and where does the RC sit?',
    a:'<strong>It depends on the site.</strong> CAISO <em>can</em> hold three roles at once, and for most of our CAISO-market sites it does \u2014 but that is a fact about those sites, not a rule about CAISO. Check which entity is named for the site you are working. Where CAISO does hold all three, '
@@ -15471,7 +15540,7 @@ const ROC_QUESTIONS = [
    + 'entirely separate organisation. SPP runs its own RC for other entities. Our SPP and ERCOT sites answer to different entities again. Never assume the three roles are one phone number \u2014 check it per site.'},
     {id:'v1', lvl:1, cat:'voltage', type:'conceptual',
    q:'What is the purpose of AVR, and what does the voltage setpoint/band mean in practice?',
-   a:'<strong>AVR (Automatic Voltage Regulator)</strong> automatically adjusts the generator\'s excitation to hold the terminal voltage at a defined setpoint. Without it, voltage would drift with every load change and the operator would have to manually adjust excitation constantly.<br><br><strong>Voltage Setpoint</strong>: the target voltage the AVR is trying to maintain (e.g., 115 kV, 525 kV — set per the interconnection agreement).<br><strong>Voltage Band</strong>: the acceptable operating range around that setpoint (e.g., 498.75 kV–551.25 kV for a 525 kV system). The plant must stay within this band. Exceedance triggers notification to the ISO/TOP and may require action.<br><br>NERC <strong>VAR-002</strong> requires AVR to remain in automatic mode.'},
+   a:'<strong>AVR (Automatic Voltage Regulator)</strong> holds voltage at the POI. On our sites the plant controller (PPC) does it by moving MVARs up or down across the inverters or turbines. Without it, you would be chasing every load change by hand.<br><br><strong>Voltage setpoint</strong>: the target it is holding (e.g. 525 kV), from the TOP’s voltage schedule.<br><strong>Voltage band</strong>: how far it can move and still be OK (e.g. 498.75 to 551.25 kV). Outside the band, call the TOP.<br><br><strong>VAR-002</strong> wants AVR in automatic unless the TOP says otherwise.'},
 
   {id:'re1', lvl:2, cat:'grid', type:'conceptual',
    q:'What is a Regional Entity, and which ones cover our sites?',
@@ -15498,7 +15567,7 @@ const ROC_QUESTIONS = [
 
   {id:'v4', lvl:2, cat:'voltage', type:'terminology',
    q:'Define leading vs lagging power factor. When does each apply?',
-   a:'<strong>Leading PF (capacitive)</strong>: current leads voltage — the system is generating MVARs. This raises voltage. Typical during light load or when capacitor banks are on.<br><strong>Lagging PF (inductive)</strong>: current lags voltage — the system is consuming MVARs. This depresses voltage. Typical during heavy load or when motors and transformers are heavily loaded.<br><br>Generators can operate in either mode by adjusting AVR excitation. Understanding PF helps diagnose whether a voltage condition is being driven by the load profile or the reactive power balance.'},
+   a:'Think of it from the plant’s side.<ul><li><strong>Lagging</strong>: we are producing MVARs, which pushes voltage <strong>up</strong>. Used when voltage is low, like heavy load.</li><li><strong>Leading</strong>: we are absorbing MVARs, which pulls voltage <strong>down</strong>. Used when voltage is high, like light load overnight.</li></ul>Textbooks often describe it from the load’s side, where it reads the other way round. On SCADA, go by the MVAR direction: are we producing or absorbing?'},
 
   {id:'v5', pb:'voltage', lvl:1, cat:'voltage', type:'application',
    q:'Voltage is out of band at one of your sites. What do you do?',
@@ -15509,7 +15578,7 @@ const ROC_QUESTIONS = [
    + 'equipment varies with the condition; the sequence does not.</li>'
    + '<li><strong>Check AVR is in automatic</strong> and on the correct setpoint. If it is not, that is ours to '
    + 'report.</li>'
-   + '<li><strong>Log it.</strong> Time, condition, who you spoke to, what they directed, what you did.</li>'
+   + '<li><strong>Log it.</strong> Keep it short: voltage is out of band and you called. The time is stamped for you, and From and To show who called who.</li>'
    + '</ul>'
    + '<strong>No email for this one.</strong> Out of band is routine — the log is the record and that is '
    + 'enough.<br><br>'
@@ -15530,9 +15599,9 @@ const ROC_QUESTIONS = [
    a:'<strong>MVAR affects voltage more directly.</strong> Reactive power controls the electromagnetic field that sustains voltage magnitude. MW (real power) primarily affects frequency and real power flow.<br><br>This matters because during a voltage event, the first lever is <strong>reactive power</strong> — not real power. Adjusting MW dispatch won\'t fix a voltage problem. You need caps, reactors, or AVR action. Understanding this prevents operators from chasing the wrong variable.'},
 
   // ── AVR continued
-  {id:'v8', pb:'avr', lvl:2, cat:'voltage', type:'conceptual',
+  {id:'v8', co:1, pb:'avr', lvl:1, cat:'voltage', type:'conceptual',
    q:'What happens if AVR is taken off automatic (switched to manual)? What is required?',
-   a:'In manual mode, excitation is fixed and will NOT respond to voltage changes or disturbances. Risks:<ul><li>Voltage drifts uncontrolled with load changes</li><li>Generator may inject or absorb excessive VARs and trip on limits</li><li>Automatic reactive support during a grid disturbance is lost</li><li>This is a <strong>VAR-002 deviation</strong> — notification required</li></ul><strong>Required action:</strong> Notify your <strong>Transmission Operator</strong> any time AVR comes off automatic. VAR-002 puts this obligation between the GOP and its associated TOP — not the ISO and not the SC. Report immediately, every occurrence, however brief — do not wait to see whether it clears itself. Document time off auto, reason, and restoration, and return to automatic as soon as possible.'},
+   a:'In manual, the plant stops adjusting MVARs on its own. Voltage drifts with every load change and nobody is catching it.<ul><li>The plant can end up making or absorbing too many MVARs and trip on limits</li><li>The grid loses our automatic help during a disturbance</li></ul><strong>Our rule: call the TOP right away, every time, however brief.</strong> NERC allows 30 minutes. We don’t wait to see if it clears.<br><br>Then get it back in auto and log the time off, the reason, who you spoke to and the time restored. The call goes to the <strong>TOP</strong>, not the ISO and not the SC (VAR-002).'},
 
   // ══ DISPATCH: ADS / AGC ═══════════════════════════════════════════════════
 
@@ -15578,7 +15647,7 @@ const ROC_QUESTIONS = [
    q:'What are the 8 key things an operator needs to be able to navigate to on SCADA/HMI?',
    a:'Per the competency framework:<ul><li><strong>1. AVR status / Voltage at POI / Cap bank status</strong></li><li><strong>2. Site setpoint vs. actual power</strong> (ADS/AGC)</li><li><strong>3. Site current MWh capability / ±0 MW state</strong></li><li><strong>4. Alarms pages</strong> — active and historical</li><li><strong>5. Breaker statuses and breaker controls</strong></li><li><strong>6. Battery status and battery controls</strong></li><li><strong>7. HMI / Manual control screens</strong></li><li><strong>8. Power setpoint and voltage setpoint screens</strong></li></ul>Being able to navigate to all eight without hesitation is the baseline for independent operations.'},
 
-  {id:'s3', lvl:2, cat:'scada', type:'application', pb:'comms-loss',
+  {id:'s3', lvl:1, cat:'scada', type:'application', pb:'comms-loss',
    q:'How would you notice a site has lost comms, and what do you do about it?',
    a:'<strong>How you notice.</strong> There is usually no alarm — a site cannot report that it stopped '
    + 'talking to you, because the message would have to travel over the link that just failed.<ul>'
@@ -15591,7 +15660,7 @@ const ROC_QUESTIONS = [
    + 'playbook, and log it as COMSC.<br><br>'
    + '<strong>Worth separating:</strong> inverter-level comms loss is not site comms loss. If you can still see '
    + 'the site but not one inverter, the link is fine and the problem is on site.'},
-    {id:'s4', pb:'bess-oscillation', lvl:2, cat:'scada', type:'scenario',
+    {id:'s4', pb:'fire-alarm', lvl:2, cat:'scada', type:'scenario',
    q:'SCENARIO: Battery temperature is rising AND an HVAC alarm is active. Why is this combination dangerous?',
    a:'<strong>Thermal runaway risk.</strong> BESS cells generate heat during charge/discharge. HVAC removes that heat. If HVAC fails while the battery is running, there is no cooling — temperature climbs unchecked.<br><ul><li>Cell temps rising → accelerated degradation → venting → potential fire or explosion</li><li>This is a <strong>safety-critical cascade</strong>, not just an equipment alarm</li></ul><strong>Immediate actions:</strong><ol style="margin-left:14px;"><li>Derate or take BESS offline per emergency SOP</li><li>Notify site management and fire/safety teams</li><li>Notify SC of loss of resource capability</li><li>Do not restore until HVAC is confirmed operational and temps have returned to safe range</li><li>Log every action with exact timestamps</li></ol>'},
 
@@ -15628,7 +15697,7 @@ const ROC_QUESTIONS = [
 
   {id:'pr1', co:1, lvl:1, cat:'procedures', type:'procedure',
    q:'Walk through the start-of-shift turnover — 12 steps in order.',
-   a:'<ol style="margin-left:14px;"><li>Notify ROC in Teams chat that you are on the way</li><li>Clock in at the office door (DSPTCH)</li><li>Check the dry-erase / outage board</li><li>Receive instructions from offgoing operator (Teams or in person)</li><li>Log into D1/D2 duty site SCADAs</li><li>Fill out (ROCC1) Operator Log — Onsite</li><li>Complete Asset Scanning Tool and upload</li><li>Leave instructions for oncoming operator in Teams/turnover</li><li>Fill out (ROCC1) Operator Log — Offsite</li><li>Ensure you log out of all sites directly</li><li>Leave the ROCC only after relief is logged into their sites</li><li>Clock out (DSPTCH)</li></ol><strong>Step 11 is non-negotiable:</strong> the ROCC cannot be without coverage. Your accountability doesn\'t end until relief is confirmed online.'},
+   a:'<ol style="margin-left:14px;"><li>Notify ROC in Teams chat that you are on the way</li><li>Clock in at the office door (DSPTCH)</li><li>Check the dry-erase / outage board</li><li>Receive instructions from offgoing operator (Teams or in person)</li><li>Log into the SCADAs for your position’s sites</li><li>Fill out (ROCC1) Operator Log — Onsite</li><li>Complete Asset Scanning Tool and upload</li><li>Leave instructions for oncoming operator in Teams/turnover</li><li>Fill out (ROCC1) Operator Log — Offsite</li><li>Ensure you log out of all sites directly</li><li>Leave the ROCC only after relief is logged into their sites</li><li>Clock out (DSPTCH)</li></ol><strong>Step 11 is non-negotiable:</strong> the ROCC cannot be without coverage. Your accountability doesn\'t end until relief is confirmed online.'},
 
   {id:'pr2', co:1, pb:'staysafe', stepwise:true, lvl:1, cat:'procedures', type:'procedure',
    q:'What is the StaySafe Lone Worker protocol? Walk through the 4 steps.',
@@ -15636,13 +15705,13 @@ const ROC_QUESTIONS = [
 
   {id:'pr4', pb:'operating-instruction', stepwise:true, lvl:1, cat:'procedures', type:'procedure',
    q:'Walk through the Operating Instruction procedure under COM-002 — 5 steps.',
-   a:'<ol style="margin-left:14px;"><li><strong>Receive</strong> the Operating Instruction from the issuing authority (ISO, TOP, SC)</li><li><strong>Repeat the instruction back correctly</strong> — verbatim repeat-back confirms both parties have the same understanding</li><li><strong>Execute</strong> the Operating Instruction</li><li><strong>Respond to the authority</strong> — confirm success or failure of execution</li><li><strong>Log in accordance</strong> — document instruction received, time, who issued it, action taken, outcome. Attach a picture if received and confirmed on the ADS board, along with all call logs if received by phone.</li></ol>COM-002 makes the repeat-back mandatory — it is not optional. A missed readback is a standard violation even if the instruction was executed correctly.'},
+   a:'<ol style="margin-left:14px;"><li><strong>Receive</strong> the Operating Instruction from the <strong>RC, BA or TOP</strong>. CAISO can be the RC or the BA; the SC can’t issue one</li><li><strong>Repeat the instruction back correctly</strong> — your own words or theirs, then get their “that’s correct” before you act</li><li><strong>Execute</strong> the Operating Instruction</li><li><strong>Respond to the authority</strong> — confirm success or failure of execution</li><li><strong>Log in accordance</strong> — document instruction received, time, who issued it, action taken, outcome. Attach a picture if received and confirmed on the ADS board, along with all call logs if received by phone.</li></ol><strong>Repeat it back every time.</strong> During an Emergency, a missed repeat-back is a COM-002 violation by itself, even if you did the right thing.'},
 
   // ══ NERC STANDARDS ════════════════════════════════════════════════════════
 
-  {id:'n1', lvl:2, cat:'standards', type:'standard',
+  {id:'n1', co:1, lvl:2, cat:'standards', type:'standard',
    q:'VAR-002: What does it require of a GOP and when is a violation triggered?',
-   a:'<strong>VAR-002 (Voltage and Reactive)</strong> requires Generator Operators to:<ul><li>Operate AVR in <strong>automatic voltage control mode</strong>, or in a different control mode as instructed by the Transmission Operator</li><li>Maintain the <strong>voltage schedule provided by the TOP</strong></li><li>Manage reactive power resources to support that schedule</li><li><strong>Notify the Transmission Operator immediately</strong> of an AVR status change, or of a change in reactive capability</li></ul>A violation is triggered when AVR is off automatic and the GOP fails to notify its TOP. Start-up, shutdown and testing are handled by prior arrangement with the TOP.<br><br><strong>The obligation runs to the Transmission Operator</strong> — not the ISO and not the SC. Enforcement actions under VAR-002 are consistently for failing to notify the TOP.'},
+   a:'<strong>VAR-002 (Voltage and Reactive)</strong> requires Generator Operators to:<ul><li>Operate AVR in <strong>automatic voltage control mode</strong>, or in a different control mode as instructed by the Transmission Operator</li><li>Maintain the <strong>voltage schedule provided by the TOP</strong></li><li>Manage reactive power resources to support that schedule</li><li><strong>Notify the Transmission Operator within 30 minutes</strong> of an AVR status change, or of a change in reactive capability</li></ul><strong>Our rule: call the TOP right away, every time, however brief.</strong> NERC allows 30 minutes. We don’t wait to see if it clears. Same for a drop in MVAR capability.<br><br>A violation is triggered when AVR is off automatic and the GOP fails to notify its TOP in time. Start-up, shutdown and testing are handled by prior arrangement with the TOP.<br><br><strong>The obligation runs to the Transmission Operator</strong> — not the ISO and not the SC. Enforcement actions under VAR-002 are consistently for failing to notify the TOP.'},
 
   {id:'n2', lvl:2, cat:'standards', type:'standard',
    q:'TOP-003: What does it require a GOP to supply, and what does this look like day-to-day?',
@@ -15660,7 +15729,7 @@ const ROC_QUESTIONS = [
 
   {id:'pa1', lvl:2, cat:'plant', type:'conceptual',
    q:'What are the voltage classifications used in power plant architecture? Give the ranges.',
-   a:'<ul><li><strong>Extra-Low Voltage (ELV)</strong>: Less than 50V — DC string level at solar panels</li><li><strong>Low Voltage (LV)</strong>: 1V to 1,000V — inverter AC output, battery module level</li><li><strong>Medium Voltage (MV)</strong>: 1 kV to 35 kV — collector system, step-up transformers</li><li><strong>High Voltage (HV)</strong>: Above 35 kV — transmission interconnect, POI</li></ul>Operationally: when you\'re requesting TOP permission, you\'re working in the HV zone. When field techs are working on inverters, that\'s LV/MV.'},
+   a:'<ul><li><strong>Extra-Low Voltage (ELV)</strong>: Less than 50V — a single solar panel, about 40 V</li><li><strong>Low Voltage (LV)</strong>: 50V to 1,000V — inverter AC output, battery modules</li><li><strong>Medium Voltage (MV)</strong>: 1 kV to 35 kV — collector system, step-up transformers</li><li><strong>High Voltage (HV)</strong>: Above 35 kV — transmission interconnect, POI</li></ul><strong>Don’t call a solar string low voltage.</strong> Panels in series add up, so a string can reach about <strong>1,500 V DC. Treat it as dangerous.</strong><br><br>Operationally: when you\'re requesting TOP permission, you\'re working in the HV zone. When field techs are working on inverters, that\'s LV/MV.'},
 
   {id:'pa2', lvl:2, cat:'plant', type:'conceptual',
    q:'Explain the energy conversion chain for PV solar, wind, and battery storage.',
@@ -15678,7 +15747,7 @@ const ROC_QUESTIONS = [
 
   {id:'rf3', lvl:1, cat:'voltage', type:'rapid',
    q:'AVR vs AGC — one line each on what each controls.',
-   a:'<strong>AVR → Voltage</strong> (adjusts excitation to hold terminal voltage / reactive power)<br><strong>AGC → MW</strong> (adjusts real power output per ISO dispatch signal)'},
+   a:'<strong>AVR → Voltage</strong> (moves MVARs to hold voltage at the POI)<br><strong>AGC → MW</strong> (moves real power to follow the ISO signal)'},
 
   {id:'r3', lvl:3, cat:'scada', type:'rapid',
    q:'State the one-line diagram symbol for: Breaker, Transformer, Switch.',
@@ -15687,7 +15756,7 @@ const ROC_QUESTIONS = [
    q:'What is a PPC, and what is it doing between the ISO setpoint and the equipment?',
    a:'The <strong>Plant Power Controller</strong> takes a plant-wide setpoint and distributes it across the individual inverters, turbines or PCS units, then trims continuously to hold the plant at that target at the point of interconnection.<ul><li>Receives the setpoint from SCADA / ADS / AGC</li><li>Splits it across available equipment, accounting for whatever is derated or offline</li><li>Regulates to the <strong>POI</strong>, not the sum of the equipment</li><li>Runs the control mode the TOP schedule requires</li></ul><strong>Why it matters:</strong> when a site is not following dispatch, the PPC is the layer between \u201cthe setpoint arrived\u201d and \u201cthe equipment moved.\u201d A setpoint visible in SCADA with no MW response usually means the PPC is in the wrong mode, has a limit applied, or has lost communication with the equipment beneath it.<br><br><strong>Modes to recognise:</strong> active power control, voltage control, power factor control, and manual/local — where the PPC stops regulating and holds whatever it was last given.'},
   {id:'op7', co:1, pb:'site-de-rated', stepwise:true, lvl:1, cat:'procedures', type:'procedure',
-   q:'Walk through the outage ticket procedure — what are the 4 steps?',
+   q:'Walk through the outage ticket procedure — what are the 5 steps?',
    a:'<ol style="margin-left:14px;"><li><strong>Identify the outage</strong> — what is out, when it started, and whether it is forced or planned</li><li><strong>Submit the ticket</strong> — as required and as prescribed by the SC</li><li><strong>Update as conditions change</strong> — revise the end time or capacity as better information arrives</li><li><strong>File with the CPUC</strong> for Peregrine or Northstar if the outage is \u226550MW</li><li><strong>Close the ticket</strong> — once the equipment is returned and output is confirmed recovered</li></ol>The step most often missed is the last one. A ticket left open after the equipment is back keeps the site showing derated to the SC and the market, with nothing alarming to tell you.'},
   {id:'s6', pb:'comms-loss', lvl:2, cat:'scada', type:'application',
    q:'How would you recognize a communication issue versus an equipment issue?',
@@ -15763,7 +15832,7 @@ const ROC_QUESTIONS = [
   {id:'pr13', lvl:3, cat:'operations', type:'scenario',
    q:'What would you do if you observed another operator taking shortcuts with procedures?',
    a:'<ul><li>Address the concern professionally</li><li><strong>Ensure safe operation immediately</strong></li><li>Correct the issue if possible</li><li>Discuss the procedure with the operator</li><li>Escalate to supervision if the behavior continues or presents significant risk</li><li>Document concerns appropriately if required</li></ul>See something, say something.'},
-  {id:'s7', pb:'site-trip', lvl:3, cat:'scada', type:'application',
+  {id:'s7', pb:'site-trip', lvl:1, cat:'scada', type:'application',
    q:'How would you identify a site trip?',
    a:'Signs that point to a trip:<ul><li><strong>High side breaker open</strong></li><li><strong>The TO reports the site tripped</strong></li><li><strong>Frozen data or a complete loss of comms</strong>: a trip can look like this, but so can a comms failure</li></ul><strong>Before you call it a trip, confirm generation actually changed, not just your visibility.</strong> Check output on another platform or the POI meter, and ask the QSE or TO whether they still see the site. An open high side while the site is still producing is NOT a trip, and neither is a comms loss with output unchanged.<br><br>Once confirmed, work the Site Trip playbook. Notify TOP first and confirm they see the same breaker position.'},
   {id:'mt1', lvl:3, cat:'scada', type:'matching',
@@ -15794,7 +15863,7 @@ const ROC_QUESTIONS = [
      ['Security alarm', 1],
      ['Single inverter offline, site output otherwise normal', 1]]},
    a:'<strong>None of these is a no-action alarm.</strong> The question is only whether it interrupts what you are doing right now.<br><br><strong>Drop what you are doing</strong> — it can hurt someone, or it takes the site off the grid:<ul><li><strong>Fire or smoke</strong>, <strong>battery thermal</strong>, <strong>HVAC with temperature rising</strong> — safety, and the thermal ones can run away</li><li><strong>Breaker or inverter trip</strong> — generation is already lost</li><li><strong>Loss of comms</strong> — not dangerous in itself, but you have lost the ability to see everything else on this list</li></ul><strong>Work the normal process</strong> — still gets attention today, just not ahead of the above:<ul><li><strong>Transformer alarm</strong> — dispatch a tech to investigate</li><li><strong>Security alarm</strong> — dispatch a tech and notify your supervisor. A site break-in can be a CIP reportable event, so it is logged as a Regulatory Event</li><li><strong>Single inverter offline</strong> — log it, email the owner, and monitor. Site output is otherwise normal, so it is a derate rather than an event</li></ul>An HVAC alarm on its own would be the normal process. <strong>HVAC plus rising temperature is a thermal condition</strong>, which is why it moves up.<br><br><strong>Whichever bucket it lands in, never silence an unacknowledged alarm before you understand what caused it.</strong>'},
-  {id:'bk2', pb:'site-trip', lvl:2, cat:'scada', type:'sorting',
+  {id:'bk2', pb:'site-trip', lvl:1, cat:'scada', type:'sorting',
    q:'Site trip, or not a site trip?',
    buckets:{ names:['Site trip','Not a trip'], items:[
      ['High-side breaker shows open, no generation', 0],
@@ -15805,12 +15874,12 @@ const ROC_QUESTIONS = [
      ['One feeder open, rest of the plant generating', 1],
      ['Site at reduced output following a curtailment setpoint', 1]]},
    a:'<strong>An open breaker with the site still producing is an indication problem, not a trip.</strong> Confirm output with the SC before submitting anything — the Site Trip playbook has a branch for exactly this.<br><br>A single open feeder is a partial derate. Following a curtailment setpoint is the plant doing what it was told.'},
-  {id:'pk1', lvl:2, cat:'standards', type:'pick-one',
+  {id:'pk1', co:1, lvl:1, cat:'standards', type:'pick-one',
    q:'AVR drops out of automatic. Who must be notified?',
    choices:['The ISO','The Scheduling Coordinator','The Transmission Operator','The site owner'],
    answer:2,
-   a:'<strong>VAR-002 puts the obligation between the GOP and its associated TOP.</strong> Not the ISO, not the SC. NERC enforcement actions under VAR-002 are consistently for failing to notify the TOP.<br><br>Notify immediately, every occurrence, however brief.'},
-  {id:'pk2', co:1, lvl:2, cat:'procedures', type:'pick-one',
+   a:'<strong>VAR-002 puts the obligation between the GOP and its associated TOP.</strong> Not the ISO, not the SC. NERC enforcement actions under VAR-002 are consistently for failing to notify the TOP.<br><br><strong>Our rule: call the TOP right away, every time, however brief.</strong> NERC allows 30 minutes. We don’t wait to see if it clears.'},
+  {id:'pk2', co:1, lvl:1, cat:'procedures', type:'pick-one',
    q:'An outage of 50MW or more at Peregrine or Northstar requires an extra filing. With whom?',
    choices:['NERC','WECC','CPUC','The Balancing Authority'],
    answer:2,
@@ -15858,7 +15927,29 @@ const ROC_QUESTIONS = [
    + 'What it does need is <strong>notification</strong>. The SC is bidding capacity the plant no longer has, and '
    + 'only you can see that. The same is true at the top of the range: a full battery cannot charge.<br><br>'
    + 'Worth separating from the other causes \u2014 comms, control mode and plant limit all look like "not '
-   + 'following" on SCADA, and the response to each is different.'}
+   + 'following" on SCADA, and the response to each is different.'},
+
+  {id:'lg1', co:1, lvl:1, cat:'procedures', type:'matching',
+   q:'Match each event to its SoftWrench log type.',
+   match:[['Voltage goes out of band', 'REGEV, regulatory event'], ['Site is stuck at 70% after an inverter fault', 'UNPDE, unplanned derate'],
+          ['Nuisance fire alarm', 'GENIS, general issue'], ['You can\u2019t see the site on SCADA', 'COMSC, communication / SCADA'],
+          ['The TOP asks for last Tuesday\u2019s MW output', 'DRQST, data request']],
+   a:'Voltage out of band is a <strong>regulatory event, not an outage</strong>, because the site is still running. A derate means it still runs at less than full capacity. If it couldn\u2019t run at all, it would be UNPOU.'},
+
+  {id:'lg2', co:1, lvl:1, cat:'procedures', type:'pick-one',
+   q:'A tech opens a feeder breaker under a switching order. Do you tick Breaker Trip on the log?',
+   choices:['No. Someone opened it on purpose', 'Yes. Any open breaker counts', 'Yes, but only if the site loses MW', 'Only if the TOP asks for it'], answer:0,
+   a:'<strong>Tick it when a breaker trips, not when someone opens it.</strong>'},
+
+  {id:'as1', co:1, lvl:1, cat:'procedures', type:'pick-one',
+   q:'You export your Asset Scan with only the Solar filter on and no Responsibility picked. Does it count?',
+   choices:['No. Pick your Responsibility or use All, then export again', 'Yes. Any export counts for the shift', 'Yes, and it covers the other operators too', 'Only if you finish it before 10:00'], answer:0,
+   a:'You still get the file, but it <strong>doesn\u2019t count for the scan reminder</strong>. Pick your Responsibility (D1 to D3, N1 or N2) and export again.'},
+
+  {id:'as2', co:1, lvl:1, cat:'procedures', type:'pick-one',
+   q:'When does the Asset Scan reminder turn red for your position?',
+   choices:['4 hours into the shift', 'As soon as the shift starts', '8 hours into the shift', 'When the shift ends'], answer:0,
+   a:'<strong>10:00 on days and 22:00 on nights, Arizona time.</strong> Each position is tracked on its own, so someone else\u2019s scan doesn\u2019t clear yours. Do it at the start of the shift and you never see it.'}
 ];
 
 // Labels and icons for each study topic. Referenced by rocRender, the drill
@@ -16451,11 +16542,11 @@ const CK_INFO = {
     log:'The instruction, why it couldn\u2019t be followed, who you told and when.', lt:'OPINST', pb:'operating-instruction' },
   var3:{ std:'VAR-002 R3', when:'30 min', t:'AVR / voltage control status change',
     starts:'The AVR, PSS or alternative voltage controlling device changes status. For our sites, usually the PPC dropping out of voltage control.',
-    you:'Notify your TOP within 30 minutes of the change. If it\u2019s back within 30 minutes, no call is required; log it anyway.',
+    you:'Our rule: call the TOP right away, every time, even if it comes back. NERC\u2019s limit is 30 minutes from the change.',
     log:'Time of change, time restored or time TOP notified, who you spoke to.', lt:'REGEV', pb:'avr' },
   var4:{ std:'VAR-002 R4', when:'30 min', t:'Reactive capability change',
     starts:'Reactive capability changes for any reason other than an R3 status change (equipment out, a limit).',
-    you:'Notify your TOP within 30 minutes of becoming aware. Back within 30 minutes: no call required.',
+    you:'Our rule: call the TOP right away, every time, even if it comes back. NERC\u2019s limit is 30 minutes from when you become aware.',
     log:'What changed, MVAR impact, time aware, time TOP notified.', lt:'REGEV' },
   eop: { std:'EOP-004', when:'24 hrs', t:'Event report',
     starts:'An event on the EOP-004 Attachment 1 list: damage or destruction, a physical threat, a qualifying loss of generation, and others.',
@@ -16465,8 +16556,8 @@ const CK_INFO = {
 // Three deadline columns, each row a plain "if this, do that". Readable without tapping.
 const CK_COLS = [
   { cls:'now', icon:'⚡', t:'Right away', sub:'on the call', rows:[['com','TOP gives an instruction','Repeat it back'],['top','You can’t carry it out','Tell the TOP why']] },
-  { cls:'m30', icon:'⏱️', t:'30 min', sub:'from the change', rows:[['var3','PPC drops out of AVR','Call the TOP'],['var4','MVAR capability drops','Call the TOP']],
-    note:'Back within 30 min? No call. Still log it.' },
+  { cls:'m30', icon:'⏱️', t:'30 min', sub:'NERC limit \u00b7 we call right away', rows:[['var3','PPC drops out of AVR','Call the TOP'],['var4','MVAR capability drops','Call the TOP']],
+    note:'NERC limit is 30 min. Our rule: call right away, even if it comes back. Log it.' },
   { cls:'h24', icon:'📅', t:'24 hrs', sub:'from recognizing it', rows:[['eop','Reportable event: damage, threat, big gen loss','Escalate so the report gets filed']],
     note:'Weekend: end of next business day.' }
 ];
@@ -16805,7 +16896,7 @@ function hvTick(){
   const n = document.getElementById('hv-note');
   if (n && Date.now() - hvEvAt > 3500) {
     let html = '', bad = false, pb = [];
-    if (!auto) { html = '<b>AVR is off, so you’re the AVR.</b> Every move the grid makes, you have to chase with MVARs by hand. That’s why VAR-002 wants AVR in auto, and why an AVR status change means <b>notifying the TOP within 30 minutes</b>.'; bad = true; pb.push('avr'); }
+    if (!auto) { html = '<b>AVR is off, so you’re the AVR.</b> Every move the grid makes, you have to chase with MVARs by hand. That’s why VAR-002 wants AVR in auto, and why an AVR status change means <b>calling the TOP right away</b> (NERC limit is 30 minutes).'; bad = true; pb.push('avr'); }
     else if (HV_EV[hvEv].note && (hvEv !== 'trip' || out)) { html = HV_EV[hvEv].note; bad = out; }
     if (out) pb.push('voltage');
     if (html && auto && P <= 30 && !out) html += ' <span style="color:var(--text3);">(Notice MW barely moved the voltage. MVARs do the work.)</span>';
@@ -18159,6 +18250,8 @@ function rocWidgets(f){
     el.style.display = on ? '' : 'none'; if (on && fn) { fn(); rocWRestore(id); } };
   show('scadasim',  f === 'operations', wlRender);
   show('smon',      f === 'procedures', smRender);
+  show('loglesson', f === 'procedures', lgRender);
+  show('scanlesson', f === 'procedures', sclRender);
   show('vladder',   f === 'voltage',  vbRender);
   show('dtimeline', false, dtRender);   // retired: Follow the Dispatch covers ADS vs AGC; kept for easy return
   show('fdisp',     f === 'dispatch', fdRender);
@@ -18317,10 +18410,16 @@ function rocSave() {
 }
 
 function rocResetProgress() {
-  if (!confirm('Reset all ROC Study progress? This cannot be undone.')) return;
+  if (!confirm('Reset all ROC Study progress on this computer? Do this before a new person starts. It cannot be undone.')) return;
   rocProgress = {};
   rocSave();
-  rocRender();
+  rocSched = {}; rocSaveSched();                     // or the next person's quiz thinks nothing is due
+  ROC_QUESTIONS.forEach(q => { if (rocIsAuto(q)) rocClearPicks(q.id); });
+  rocRevealed = {}; rocStepAt = {};
+  try { localStorage.removeItem('roc_op1_ready'); } catch(e) {}
+  op1Open = {};
+  rsTab('learn');
+  rocSetFilter('grid');
 }
 
 // ── Study page shell ───────────────────────────────────────────────────
@@ -18334,10 +18433,10 @@ const RS_DESC = {
   operations:'Judgement calls at the desk, and who to tell',
   standards:'The NERC families behind what we do, and why',
   plant:'From the inverter to the POI: what is on the one-line' };
-const RS_ICON = { grid:'M4 6h16M4 12h16M4 18h16', voltage:'M13 2L4 14h7l-1 8 9-12h-7z', dispatch:'M3 12h4l3-8 4 16 3-8h4', scada:'M3 4h18v12H3zM8 20h8M12 16v4',
+const RS_ICON = { op1:'M9 11l3 3 8-8M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1h9', grid:'M4 6h16M4 12h16M4 18h16', voltage:'M13 2L4 14h7l-1 8 9-12h-7z', dispatch:'M3 12h4l3-8 4 16 3-8h4', scada:'M3 4h18v12H3zM8 20h8M12 16v4',
   procedures:'M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01', operations:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3', standards:'M6 2h9l5 5v15H6zM14 2v6h6', plant:'M3 21V10l6 4V10l6 4V4h6v17z' };
 function rsIco(k, n){ return '<svg width="' + (n||16) + '" height="' + (n||16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + (RS_ICON[k] || RS_ICON.grid) + '"/></svg>'; }
-let rsTabNow = (() => { try { return localStorage.getItem('rsTab') || 'practice'; } catch(e) { return 'practice'; } })();
+let rsTabNow = (() => { try { return localStorage.getItem('rsTab') || 'learn'; } catch(e) { return 'learn'; } })();
 function rsTab(t){
   rsTabNow = t; try { localStorage.setItem('rsTab', t); } catch(e) {}
   const w = document.getElementById('roc-wrap'); if (!w) return;
@@ -18352,7 +18451,10 @@ function rsCounts(qs){
 }
 function rsShell(){
   const rail = document.getElementById('rs-rail'), head = document.getElementById('rs-head'); if (!rail || !head) return;
-  rail.innerHTML = '<div class="rs-eyebrow">ROC STUDY</div>' + ROC_CATEGORIES.map(c => {
+  const op1 = rocFilter === 'op1', op1n = op1Count();
+  rail.innerHTML = '<div class="rs-eyebrow">ROC STUDY</div>'
+    + '<button class="rs-ri' + (op1 ? ' on' : '') + (op1n.r === op1n.n ? ' done' : '') + '" onclick="rocSetFilter(\'op1\')">' + rsIco('op1') + '<span>Operator 1 prep</span><em>' + op1n.r + '/' + op1n.n + '</em></button>'
+    + '<div class="rs-rail-sep"></div>' + ROC_CATEGORIES.map(c => {
       const k = rsCounts(ROC_QUESTIONS.filter(q => q.cat === c.key)), done = k.g + k.r + k.m;
       return '<button class="rs-ri' + (rocFilter === c.key ? ' on' : '') + (k.g === k.n ? ' done' : '') + '" onclick="rocSetFilter(\'' + c.key + '\')">' + rsIco(c.key) + '<span>' + esc(RS_SHORT[c.key] || c.label) + '</span><em>' + done + '/' + k.n + '</em></button>';
     }).join('')
@@ -18360,6 +18462,8 @@ function rsShell(){
     + '<button class="rs-ri' + (rocFilter === 'all' ? ' on' : '') + '" onclick="rocSetFilter(\'all\')"><span>All questions</span><em>' + ROC_QUESTIONS.length + '</em></button>'
     + '<button class="rs-rail-x" onclick="rocOpenScope()">Mixed quiz\u2026</button>'
     + '<button class="rs-rail-x" onclick="rocResetProgress()">Reset progress</button>';
+  const wrap = document.getElementById('roc-wrap'); if (wrap) wrap.classList.toggle('rs-op1', op1);
+  if (op1) { if (wrap) wrap.classList.remove('rs-all'); op1Render(head); return; }
   const all = rocFilter === 'all';
   const cat = ROC_CATEGORIES.find(c => c.key === rocFilter);
   const qs = all ? ROC_QUESTIONS : ROC_QUESTIONS.filter(q => q.cat === rocFilter);
@@ -18378,10 +18482,211 @@ function rsShell(){
   rsTab(all ? 'practice' : rsTabNow);
 }
 
+// ── Operator 1 prep ────────────────────────────────────────────────────
+// Follows the Operator 1 competency checklist, plus the first calls for a trip,
+// voltage and comms loss. Links to what is already here; holds no content of its
+// own. "Ready" marks are the trainee's own, on this browser only. Not a sign-off.
+const OP1 = [
+  ['Know it', [
+    { id:'roles', t:'Three ROC responsibilities', learn:[['Site Monitoring: the 3 checks', () => op1Learn('procedures', 'smon', () => op1Seg('sm', 'checks'))]],
+      q:['g11'], show:'Name all three and what you watch for each' },
+    { id:'grid', t:'Grid entities', learn:[['Who\u2019s calling, and the hierarchy', () => op1Learn('grid', 'gh-widget-container')]],
+      q:['g1','g2','g3','g4','mt2','g7','g9','rf2'], show:'Say who each one is and when you would call them' },
+    { id:'avr', t:'AVR and voltage', learn:[['Hold the Voltage', () => op1Learn('voltage', 'vladder')]],
+      q:['v1','v2','rf3'], show:'Explain AVR, setpoint and band in your own words' },
+    { id:'he', t:'Hour ending', learn:[['Hour ending table in the Toolbox', () => op1HourEnding()]],
+      q:['rf1'], show:'Say which hour HE 12 covers' } ]],
+  ['Run the shift', [
+    { id:'turnover', t:'Start and end of shift turnover', learn:[['Daily Checklist playbook', () => rocGoPlaybook('daily-checklist')]],
+      q:['pr1'], show:'Do a full turnover, both ends' },
+    { id:'scan', t:'Asset Scan', learn:[['Asset Scan lesson', () => op1Learn('procedures', 'scanlesson')]],
+      q:['as1','as2'], show:'Complete a scan and upload it to SoftWrench' },
+    { id:'log', t:'Logging', learn:[['Logging lesson', () => op1Learn('procedures', 'loglesson', () => lgTab('form'))], ['Log Types playbook', () => rocGoPlaybook('log-types')]],
+      q:['lg1','lg2'], show:'Create a log: site, type, GADS code, dates and an entry. Then a visitor log' },
+    { id:'ticket', t:'Outage tickets', learn:[['Site De-Rated playbook', () => rocGoPlaybook('site-de-rated')]],
+      q:['op7','pk2'], show:'Fill out a ticket, notify the owner and site, log it, add it to the Outage Board' } ]],
+  ['Read the site', [
+    { id:'scada', t:'SCADA navigation', learn:[['Find It on SCADA', () => op1Learn('scada', 'atriage', () => op1Seg('at', 'find'))]],
+      q:['s1'], show:'Find all 8 on a live site without help' },
+    { id:'dispatch', t:'Dispatch: ADS and AGC', learn:[['Follow the Dispatch', () => op1Learn('dispatch', 'fdisp')]],
+      q:['d1','d1b','d2','d4','d5'], show:'Find the setpoint on the ADS board, then on SCADA, and say if the site is following' },
+    { id:'alarms', t:'Alarms', learn:[['Alarm Triage', () => op1Learn('scada', 'atriage', () => op1Seg('at', 'triage'))]],
+      q:['bk1','s4'], show:'Say which alarms interrupt you now and who you call' },
+    { id:'solar', t:'Solar', learn:[['Site Monitoring: Solar', () => op1Learn('procedures', 'smon', () => op1Seg('sm', 'solar'))]],
+      q:['op1'], show:'Read inverter status, irradiance and output, and spot a derated inverter' },
+    { id:'wind', t:'Wind', learn:[['Site Monitoring: Wind', () => op1Learn('procedures', 'smon', () => op1Seg('sm', 'wind'))], ['Units Off playbook', () => rocGoPlaybook('units-off')]],
+      q:['op2'], show:'Find a tripped turbine and reset it per the SOP' },
+    { id:'bess', t:'BESS', learn:[['Site Monitoring: BESS', () => op1Learn('procedures', 'smon', () => op1Seg('sm', 'bess'))]],
+      q:['op5'], show:'Say if it is fully available, then walk the derate start to finish' } ]],
+  ['Calls and events', [
+    { id:'oi', t:'Operating Instruction', learn:[['Operating Instruction playbook', () => rocGoPlaybook('operating-instruction')]],
+      q:['pr4','n3'], show:'Take a practice call: repeat back, carry out, report back, log' },
+    { id:'staysafe', t:'StaySafe', learn:[['StaySafe playbook', () => rocGoPlaybook('staysafe')]],
+      q:['pr2'], show:'Walk a missed check-in out loud' },
+    { id:'hail', t:'Hail stow', learn:[['Hail Stow playbook', () => rocGoPlaybook('hail-stow')]],
+      q:['op4'], show:'Walk a stow and the return to tracking' },
+    { id:'switch', t:'Feeder switching', learn:[['Feeder isolation diagram', () => op1Learn('plant', 'dia-picker', () => diaTab('fiso', document.querySelector('[data-dia="fiso"]')))], ['Feeder Switching playbook', () => rocGoPlaybook('feeder-switching')]],
+      q:['op6','pa9'], show:'Follow a switching order with a tech and say where you call the TOP' } ]],
+  ['First calls', [
+    { id:'trip', t:'Site trip', learn:[['Site Trip playbook', () => rocGoPlaybook('site-trip')]],
+      q:['s7','bk2'], show:'Say how you know it is a trip and who you call first' },
+    { id:'oob', t:'Voltage out of band or AVR out', learn:[['Voltage playbook', () => rocGoPlaybook('voltage')], ['AVR playbook', () => rocGoPlaybook('avr')]],
+      q:['v5','v8','pk1'], show:'Make the practice call to the TOP' },
+    { id:'comms', t:'Comms loss', learn:[['Comms Loss playbook', () => rocGoPlaybook('comms-loss')]],
+      q:['s3','s6'], show:'Tell comms loss from a trip, and make the calls' } ]]
+];
+let op1Open = {};
+function op1Items(){ return OP1.reduce((a, g) => a.concat(g[1]), []); }
+function op1Marks(){ try { const m = JSON.parse(localStorage.getItem('roc_op1_ready') || '{}'); return m && typeof m === 'object' ? m : {}; } catch(e) { return {}; } }
+function op1Count(){ const m = op1Marks(), it = op1Items(); return { r: it.filter(x => m[x.id]).length, n: it.length }; }
+function op1Toggle(id){
+  const m = op1Marks(); if (m[id]) delete m[id]; else m[id] = 1;
+  safeLocalSet('roc_op1_ready', JSON.stringify(m)); rsShell();
+  const b = document.querySelector('[data-op1="' + id + '"] .op1-mark'); if (b) b.focus({ preventScroll: true });
+}
+function op1Go(id, n){ const x = op1Items().find(i => i.id === id); if (x && x.learn[n]) x.learn[n][1](); }
+function op1Check(id){ const x = op1Items().find(i => i.id === id); if (x) rocStartDrill({ kind:'ids', value:x.q, title:x.t, every:true }); }
+function op1Mixed(){ rocStartDrill({ kind:'ids', value:op1Items().reduce((a, x) => a.concat(x.q), []), title:'Operator 1 prep' }); }
+// Pick a segment on a lesson card the same way a click would.
+function op1Seg(k, v){ const b = document.querySelector('[data-' + k + '="' + v + '"]'); if (b) b.click(); }
+function op1Learn(topic, wid, fn){
+  rocSetFilter(topic); rsTab('learn');
+  const w = document.getElementById(wid); if (!w) return;
+  if (w.classList.contains('collapsed')) { const h = w.querySelector('.roc-w-hdr'); if (h) h.click(); }
+  if (fn) { try { fn(); } catch(e) {} }
+  setTimeout(() => window.scrollTo({ top: Math.max(0, w.getBoundingClientRect().top + window.scrollY - 76) }), 60);
+}
+function op1HourEnding(){
+  switchView('ops', null);
+  try { qcTab('he', document.querySelector('[data-qc="he"]')); } catch(e) {}
+  setTimeout(() => { const el = document.getElementById('he-conv-inp'), c = el && el.closest('.tool-card');
+    if (c) { c.scrollIntoView({ block:'center' }); c.classList.add('std-flash'); setTimeout(() => c.classList.remove('std-flash'), 2200); } }, 80);
+}
+function op1Render(head){
+  const box = document.getElementById('op1-page'); if (!box) return;
+  const m = op1Marks(), c = op1Count();
+  head.innerHTML = '<div><div class="ey">NEW OPERATORS</div><h1>Operator 1 prep</h1><p>The Operator 1 checklist, plus the first calls. Learn it here, then show your trainer at the desk.</p></div>'
+    + '<div class="act"><button class="btn-p" onclick="op1Mixed()">Quiz Operator 1</button></div>'
+    + '<div class="rs-prog" style="flex-basis:100%"><div class="rs-bar"><i class="g" style="width:' + (c.r / c.n * 100).toFixed(2) + '%"></i></div>'
+    + '<span><b class="g">' + c.r + '</b> of ' + c.n + ' ready to show \u00b7 your own marks on this computer, not a sign-off</span></div>';
+  box.innerHTML = OP1.map(g => '<h2 class="op1-g">' + esc(g[0]) + '</h2><div class="op1-list">' + g[1].map(x => {
+      const k = rsCounts(ROC_QUESTIONS.filter(q => x.q.includes(q.id))), on = !!m[x.id];
+      return '<details class="op1-i" data-op1="' + x.id + '"' + (op1Open[x.id] ? ' open' : '') + ' ontoggle="op1Open[\'' + x.id + '\']=this.open">'
+        + '<summary><span class="op1-dot' + (on ? ' on' : '') + '">' + (on ? '\u2713' : '') + '</span><span class="op1-t">' + esc(x.t) + '</span><span class="op1-n">' + (on ? 'Ready to show' : k.g ? k.g + '/' + k.n + ' got it' : '') + '</span></summary>'
+        + '<div class="op1-b">'
+        + '<div class="op1-r"><b>Learn it</b><span>' + x.learn.map((l, n) => '<button class="op1-a" onclick="op1Go(\'' + x.id + '\',' + n + ')">' + esc(l[0]) + ' \u203a</button>').join('') + '</span></div>'
+        + '<div class="op1-r"><b>Check yourself</b><span><button class="op1-a" onclick="op1Check(\'' + x.id + '\')">' + k.n + (k.n === 1 ? ' question' : ' questions') + ' \u203a</button>'
+        + (k.g + k.r + k.m ? '<em>' + [k.g && k.g + ' got it', k.r && k.r + ' review', k.m && k.m + ' missed'].filter(Boolean).join(' \u00b7 ') + '</em>' : '') + '</span></div>'
+        + '<div class="op1-r"><b>Show your trainer</b><span>' + esc(x.show) + '</span></div>'
+        + '<button class="tbtn op1-mark' + (on ? ' active-btn' : '') + '" aria-pressed="' + on + '" onclick="op1Toggle(\'' + x.id + '\')">' + (on ? '\u2713 Ready to show' : 'Mark ready to show') + '</button>'
+        + '</div></details>';
+    }).join('') + '</div>').join('');
+}
+
+// ── Logging lesson ─────────────────────────────────────────────────────
+// The form mirrors the fields on a real monthly voltage log, in our own layout.
+const LG_F = [
+  ['Log ID', '12234', 'Quote this number when someone asks for the log. The number in the web address is a different one.'],
+  ['Status *', 'Active', 'Active while the log is still open.'],
+  ['Location *', 'NSTR1', 'The site.'],
+  ['Asset', '', 'The equipment that is out. Blank here, because nothing is broken.'],
+  ['Log Type', 'REGEV', 'What kind of event it is. Voltage out of band is a Regulatory Event (Non-Outage), because the site is still running.'],
+  ['Log Type Classification', '', 'A subtype for technical issues. Blank when it doesn\u2019t apply, like here.'],
+  ['GADS Cause Code', '25140 SCADA: Solar Plant Control System', 'The system the event ties to. Pick it from the drop-down in SoftWrench.'],
+  ['Origination', '', 'Set when you create the log. Blank when it doesn\u2019t apply, like here.'],
+  ['Breaker Trip', 'Not ticked', 'Tick it when a breaker trips. Leave it alone when someone opened the breaker on purpose.'],
+  ['Reported By *', 'You', 'Whoever creates the log.'],
+  ['Forecasted Start / Stop', '', 'When planned work is expected to run. Blank here, because nobody planned it.'],
+  ['Actual Start / Stop', '12/01 00:00 to 12/31 23:59', 'When it really started and ended. This one runs all month, so every voltage call goes in the same log.']
+];
+const LG_T = [
+  ['A site trips on a fault and can\u2019t run', 'UNPOU', ['UNPDE','MANOU','GENIS'], 'It can\u2019t run and nobody planned it, so it is an unplanned outage.'],
+  ['A site is stuck at 70% after an inverter fault', 'UNPDE', ['UNPOU','CURTA','MANDE'], 'It still runs, just not at full capacity. That is a derate.'],
+  ['A part is close to failing, but it will last until next week\u2019s repair', 'MANOU', ['UNPOU','PLNOU','PLOPR'], 'It has to be able to run until the following week. If it can\u2019t, it is UNPOU.'],
+  ['The yearly outage that has been on the calendar for months', 'PLNOU', ['MANOU','UNPOU','PLOPR'], 'Scheduled well in advance, and usually in the plant budget.'],
+  ['Voltage goes out of band', 'REGEV', ['UNPDE','GENIS','ADVRY'], 'It takes action to stay in compliance, and the site is still running.'],
+  ['AVR stops working', 'REGEV', ['COMSC','GENIS','UNPDE'], 'Same as voltage: it takes action to stay in compliance.'],
+  ['Someone breaks into a site', 'REGEV', ['SAFET','VISIT','GENIS'], 'SoftWrench lists a break-in here, as a CIP exception.'],
+  ['A nuisance fire alarm', 'GENIS', ['SAFET','REGEV','COMSC'], 'It is on site, but it doesn\u2019t affect generation.'],
+  ['You can\u2019t see the site on SCADA', 'COMSC', ['UNPOU','GENIS','REGEV'], 'Any comms or SCADA problem that stops us monitoring the site.'],
+  ['ADS curtails a site below what it could make', 'CURTA', ['OPINST','UNPDE','PLNDE'], 'Any curtailment below maximum output, automatic or manual.'],
+  ['The TO calls and tells you to shut the site down', 'OPINST', ['CURTA','ADVRY','UNPOU'], 'A command to change the state of the site is an Operating Instruction.'],
+  ['You put an inverter back on after an outage', 'PLOPR', ['GENIS','PLNOU','ADVRY'], 'Any action on site that affects how the equipment runs, like re-energizing.'],
+  ['A wildfire is burning near a site', 'SAFET', ['GENIS','REGEV','ADVRY'], 'Any hazard that would stop people doing their jobs on site.'],
+  ['The TOP asks for a site\u2019s MW output for last Tuesday', 'DRQST', ['ADVRY','OPINST','REGEV'], 'Any request for data from an outside NERC entity.'],
+  ['The TOP lets you know about line work nearby. No shutdown needed', 'ADVRY', ['OPINST','DRQST','PLNOU'], 'They are telling you something, and the plant doesn\u2019t have to do anything.'],
+  ['A contractor arrives at a site', 'VISIT', ['SAFET','ADVRY','PLOPR'], 'Get their first and last name, company, cell number, reason, and times in and out.']
+];
+let lgF = 4, lgDeck = [], lgI = 0, lgScore = 0, lgOpts = [];
+function lgName(code){ for (const g of LOG_TYPES) { const x = g.items.find(i => i.code === code); if (x) return x.name; } return code; }
+function lgTab(k){
+  document.querySelectorAll('[data-lg]').forEach(b => b.classList.toggle('active', b.dataset.lg === k));
+  ['form','entry','type'].forEach(x => { const el = document.getElementById('lg-' + x); if (el) el.style.display = x === k ? '' : 'none'; });
+  if (k === 'type' && !lgDeck.length) lgStart();
+}
+function lgRender(){
+  const e = document.getElementById('lg-entry'); if (!e || e.childElementCount) return;
+  lgForm();
+  e.innerHTML = '<div class="lg-ent"><div><small>Timestamp</small>Stamped for you</div><div><small>Entry Type</small>External Communication Sent</div><div><small>From</small>ROC: you</div><div><small>To</small>PGE</div>'
+    + '<div class="w"><small>Long Description</small>Voltage is high out of band. AVR enabled and responding. No line assistance needed.</div></div>'
+    + '<p class="lg-p"><b>Short but descriptive.</b> Think about what someone will ask when they read it, and answer that. Not every entry needs all the answers.</p>'
+    + '<ul class="lg-ul"><li><b>A voltage call needs very little.</b> It is out of band and you called. That\u2019s it.</li>'
+    + '<li><b>A trip needs more,</b> because people will ask more. What happened, what is out, who knows, what happens next?</li>'
+    + '<li><b>Don\u2019t repeat what the log already has.</b> The time is stamped, and From and To show who called who.</li>'
+    + '<li><b>\u201cNo line assistance needed\u201d</b> means we didn\u2019t ask the TOP for help bringing voltage down. We don\u2019t ask unless they tell us it has to come down.</li>'
+    + '<li><b>A visitor log</b> (VISIT) needs their first and last name, company, cell number, the reason they are there, and times in and out.</li></ul>';
+}
+function lgForm(){
+  const el = document.getElementById('lg-form'); if (!el) return;
+  el.innerHTML = '<p class="lg-p" style="margin-top:0;"><b>Same issue, same site, log still open?</b> Open that log and use Add Log. <b>New event?</b> Start a new log.</p>'
+    + '<div class="lg-cap">Example: a month of voltage calls for one site. Tap a field. * means required.</div>'
+    + '<div class="lg-grid">' + LG_F.map((f, i) => '<button class="lg-f' + (i === lgF ? ' on' : '') + '" aria-pressed="' + (i === lgF) + '" onclick="lgPick(' + i + ')"><small>' + f[0] + '</small><span' + (f[1] ? '' : ' class="e"') + '>' + (f[1] || 'Blank') + '</span></button>').join('') + '</div>'
+    + '<div class="lg-say" aria-live="polite"><b>' + LG_F[lgF][0].replace(' *', '') + '.</b> ' + LG_F[lgF][2] + '</div>';
+}
+function lgPick(i){ lgF = i; lgForm(); const b = document.querySelectorAll('#lg-form .lg-f')[i]; if (b) b.focus({ preventScroll: true });
+  const y = document.querySelector('#lg-form .lg-say'); if (y) y.scrollIntoView({ block:'nearest' }); }   // only moves on small screens
+function lgStart(){ lgDeck = atShuffle(LG_T).slice(0, 10); lgI = 0; lgScore = 0; lgShow(); }
+function lgShow(){
+  const el = document.getElementById('lg-type'); if (!el) return;
+  const foot = '<div class="vl-foot">All 16 types are in the <a class="lg-link" onclick="rocGoPlaybook(\'log-types\')">Log Types playbook</a>.</div>';
+  if (lgI >= lgDeck.length) {
+    el.innerHTML = '<div class="at-done"><b>' + lgScore + ' / ' + lgDeck.length + '</b> right.</div><button class="at-next" onclick="lgStart()">Run it again</button>' + foot; return;
+  }
+  const c = lgDeck[lgI]; lgOpts = atShuffle([c[1]].concat(c[2]));
+  el.innerHTML = '<div class="atd-top"><span>Which log type?</span><span id="lg-n">' + (lgI + 1) + ' / ' + lgDeck.length + ' \u00b7 ' + lgScore + ' right</span></div>'
+    + '<div class="lg-ev">' + c[0] + '</div><div class="lg-opts">' + lgOpts.map((o, i) => '<button onclick="lgAns(' + i + ')"><b>' + o + '</b>' + esc(lgName(o)) + '</button>').join('') + '</div><div id="lg-fb" aria-live="polite"></div>' + foot;
+}
+function lgAns(i){
+  const c = lgDeck[lgI], right = lgOpts[i] === c[1]; if (right) lgScore++;
+  document.querySelectorAll('#lg-type .lg-opts button').forEach((b, n) => { b.disabled = true; if (lgOpts[n] === c[1]) b.classList.add('ok'); else if (n === i) b.classList.add('no'); });
+  document.getElementById('lg-n').textContent = (lgI + 1) + ' / ' + lgDeck.length + ' \u00b7 ' + lgScore + ' right';
+  document.getElementById('lg-fb').innerHTML = '<div class="at-fb ' + (right ? 'ok' : 'no') + '"><b>' + (right ? 'Right.' : 'Not this one.') + ' ' + c[1] + ', ' + esc(lgName(c[1])) + '.</b> ' + c[3] + '</div>'
+    + '<button class="at-next" onclick="lgI++;lgShow()">' + (lgI + 1 < lgDeck.length ? 'Next event' : 'See results') + '</button>';
+}
+
+// ── Asset Scan lesson ──────────────────────────────────────────────────
+// KEEP IN STEP with asrRecordExport and ASR_DUE_H if the scan rules change.
+function sclRender(){
+  const el = document.getElementById('scl-body'); if (!el || el.childElementCount) return;
+  const step = (n, a, b) => '<div class="vl-step on"><span class="vl-n">' + n + '</span><div class="vl-b"><strong>' + a + '</strong><span>' + b + '</span></div></div>';
+  el.innerHTML = '<p class="lg-p" style="margin-top:0;"><b>Do it at the start of every shift.</b></p>'
+    + step(1, 'Check the top of the page', 'Date, Operator and Shift.')
+    + step(2, 'Set your Responsibility', 'D1, D2 or D3 on days, N1 or N2 on nights. It shows only your sites. Picking your name fills it in when you\u2019re on the schedule.')
+    + step(3, 'Go through your sites', 'Voltage, output and equipment for each one, read from SCADA.')
+    + step(4, 'Export CSV', 'This is what marks your scan done.')
+    + step(5, 'Upload the file to SoftWrench', 'Exporting doesn\u2019t upload it for you.')
+    + '<div class="lg-cap" style="margin-top:16px;">What counts</div><ul class="lg-ul" style="margin-top:4px;">'
+    + '<li><b>Your position only.</b> Your export never clears anyone else\u2019s scan.</li>'
+    + '<li><b>Only while your shift is on.</b> Days run 06:00 to 18:00, nights 18:00 to 06:00.</li>'
+    + '<li><b>Not a filtered export.</b> With no Responsibility picked, an export of only Solar, Wind or BESS won\u2019t count.</li>'
+    + '<li><b>Due by 10:00 or 22:00, Arizona time.</b> After that, a red bar names anyone who hasn\u2019t exported.</li></ul>'
+    + '<button class="tbtn" style="margin-top:12px;" onclick="switchView(\'asset\',null);window.scrollTo({top:0})">Open Asset Scan \u203a</button>';
+}
+
 function rocSetFilter(f, btn) {
   rocFilter = f;
   document.querySelectorAll('.roc-topic-card,.roc-ftag-dropdown').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  if (btn && btn.classList) btn.classList.add('active');   // 'keep' is a flag, not a button
 
   // rocRender carries over whichever sections are open in the DOM. After a
   // topic change those belong to the topic being left, so the section the
@@ -18465,6 +18770,9 @@ function rocTypeBadge(type) {
     recognition:['roc-qt-recognition','Recognition'],
     rapid:      ['roc-qt-rapid','Rapid Fire'],
     simulation: ['roc-qt-simulation','Simulation'],
+    'pick-one': ['roc-qt-recognition','Pick one'],
+    sorting:    ['roc-qt-recognition','Sorting'],
+    matching:   ['roc-qt-recognition','Matching'],
   };
   const t = map[type] || ['roc-qt-conceptual', type];
   return `<span class="roc-q-type-badge ${t[0]}">${t[1]}</span>`;
@@ -18509,8 +18817,42 @@ function rocDueLabel(qid){
 }
 function rocDueCount(list){ return list.filter(q => rocIsDue(q.id)).length; }
 
+// Ordering, matching, sorting and pick-one questions have a right answer, so
+// they score themselves. The first answer counts: getting it right on a retry
+// does not turn a miss into a pass until the question comes back due.
+function rocIsAuto(q) { return !!(q && (q.order || q.match || q.buckets || q.choices)); }
+function rocAutoRight(q) {
+  if (q.order)   { const p = rocOrderPick[q.id] || [];  return p.length === q.order.length && p.every((v, n) => v === n); }
+  if (q.match)   { const l = rocMatchLink[q.id] || {};  return q.match.every((x, i) => l[i] === i); }
+  if (q.buckets) { const b = rocBucketPick[q.id] || {}; return q.buckets.items.every((it, i) => b[i] === it[1]); }
+  return rocPickSel[q.id] === q.answer;
+}
+function rocClearPicks(qid) {
+  delete rocOrderPick[qid]; delete rocOrderDone[qid]; delete rocMatchLink[qid]; delete rocMatchDone[qid]; delete rocMatchSel[qid];
+  delete rocBucketPick[qid]; delete rocBucketDone[qid]; delete rocPickSel[qid];
+  if (rocOrderShuffle.cache) delete rocOrderShuffle.cache[qid];
+  if (rocMatchOrder.cache) { delete rocMatchOrder.cache[qid + 'R']; delete rocMatchOrder.cache[qid + 'P']; }
+}
+function rocInDrill(qid) {
+  const m = document.getElementById('roc-drill-modal'), q = rocDrillQueue[rocDrillIdx];
+  return !!(m && !m.classList.contains('hidden') && q && q.id === qid);
+}
+function rocAutoGrade(qid) {
+  const q = ROC_QUESTIONS.find(x => x.id === qid), v = document.getElementById('view-roc'), drill = rocInDrill(qid);
+  // Question of the Day on Home is just for fun and does not touch anyone's progress.
+  if (!rocIsAuto(q) || (!drill && !(v && v.classList.contains('active')))) return;
+  const right = rocAutoRight(q);
+  if (!right) rocMark(qid, 'missed');
+  else if (rocIsDue(qid) || !rocProgress[qid]) rocMark(qid, 'got-it');
+  if (drill) rocDrillAutoDone(right);
+}
+
 function rocConfButtons(qid) {
   const p = rocProgress[qid];
+  if (rocIsAuto(ROC_QUESTIONS.find(x => x.id === qid))) {
+    const due = p ? rocDueLabel(qid) : '';
+    return '<span class="roc-auto ' + (p || '') + '">' + (p === 'got-it' ? '\u2713 Got it' : p === 'missed' ? '\u2717 Missed' : p === 'review-it' ? '~ Review' : 'Not answered yet') + (due ? '<i>' + due + '</i>' : '') + '</span>';
+  }
   return `<button class="roc-conf-btn${p==='got-it'?' got-it':''}" onclick="rocMark('${qid}','got-it')">✓ Got it</button>
     <button class="roc-conf-btn${p==='review-it'?' review-it':''}" onclick="rocMark('${qid}','review-it')">~ Review</button>
     <button class="roc-conf-btn${p==='missed'?' missed':''}" onclick="rocMark('${qid}','missed')">✗ Missed</button>`;
@@ -18662,7 +19004,7 @@ function rocOrderTap(qid, i) {
   if (at >= 0) picked.splice(at, 1); else picked.push(i);
   rocOrderPaint(qid);
 }
-function rocOrderCheck(qid){ rocOrderDone[qid] = true; rocOrderPaint(qid); }
+function rocOrderCheck(qid){ rocOrderDone[qid] = true; rocOrderPaint(qid); rocAutoGrade(qid); }
 function rocOrderReset(qid){
   rocOrderPick[qid] = []; rocOrderDone[qid] = false;
   if (rocOrderShuffle.cache) delete rocOrderShuffle.cache[qid];
@@ -18759,7 +19101,7 @@ function rocMatchTapR(qid, ri) {
   rocMatchSel[qid] = undefined;
   rocMatchPaint(qid);
 }
-function rocMatchCheck(qid){ rocMatchDone[qid] = true; rocMatchPaint(qid); }
+function rocMatchCheck(qid){ rocMatchDone[qid] = true; rocMatchPaint(qid); rocAutoGrade(qid); }
 function rocMatchReset(qid){
   rocMatchLink[qid] = {}; rocMatchDone[qid] = false; rocMatchSel[qid] = undefined;
   if (rocMatchOrder.cache) { delete rocMatchOrder.cache[qid + 'R']; }
@@ -18818,7 +19160,7 @@ function rocBucketTap(qid, i, bi){
   (rocBucketPick[qid] || (rocBucketPick[qid] = {}))[i] = bi;
   rocBucketPaint(qid);
 }
-function rocBucketCheck(qid){ rocBucketDone[qid] = true; rocBucketPaint(qid); }
+function rocBucketCheck(qid){ rocBucketDone[qid] = true; rocBucketPaint(qid); rocAutoGrade(qid); }
 function rocBucketReset(qid){ rocBucketPick[qid] = {}; rocBucketDone[qid] = false; rocBucketPaint(qid); }
 function rocBucketPaint(qid){ rocPaintAll(qid, 'Your sort', rocBucketHtml); }
 
@@ -18832,7 +19174,8 @@ function rocPickHtml(qid) {
   if (!q || !q.choices) return '';
   const sel = rocPickSel[qid];
   let h = '<div class="bk-lead">' + (sel !== undefined ? '' : 'Pick one.') + '</div><div class="pk-list">';
-  q.choices.forEach((ch, i) => {
+  rocMatchOrder(qid, q.choices.length, 'P').forEach(i => {
+    const ch = q.choices[i];
     let cls = 'pk-opt';
     if (sel !== undefined) {
       if (i === q.answer) cls += ' pk-right';
@@ -18850,13 +19193,14 @@ function rocPickHtml(qid) {
   }
   return h;
 }
-function rocPickTap(qid, i){ rocPickSel[qid] = i; rocPickPaint(qid); }
-function rocPickReset(qid){ rocPickSel[qid] = undefined; rocPickPaint(qid); }
+function rocPickTap(qid, i){ rocPickSel[qid] = i; rocPickPaint(qid); rocAutoGrade(qid); }
+function rocPickReset(qid){ rocClearPicks(qid); rocPickPaint(qid); }
 function rocPickPaint(qid){ rocPaintAll(qid, 'Your answer', rocPickHtml); }
 
 // Interactive questions can be on screen twice: in ROC Study and on the Home
 // card as Question of the Day. Both share one state, so paint both.
 function rocPaintAll(qid, label, fn){
+  if (rocInDrill(qid)) document.getElementById('roc-drill-answer').innerHTML = fn(qid);
   const el = document.getElementById('roc-ans-' + qid);
   if (el) el.innerHTML = '<span class="roc-a-label">' + label + '</span>' + fn(qid);
   const hp = document.getElementById('qotd-play');
@@ -18958,7 +19302,7 @@ function rocRender() {
           <div class="roc-answer${rocRevealed[q.id] ? ' show' : ''}" id="roc-ans-${q.id}">
             <span class="roc-a-label">${q.order ? 'Your order' : q.match ? 'Your matches' : q.buckets ? 'Your sort' : q.choices ? 'Your answer' : 'Answer'}</span>${q.order ? rocOrderHtml(q.id) : q.match ? rocMatchHtml(q.id) : q.buckets ? rocBucketHtml(q.id) : q.choices ? rocPickHtml(q.id) : q.stepwise ? rocStepHtml(q.id) : q.a}${rocPbLink(q)}
           </div>
-          <div class="rq-grade"><span>How did you do?</span><div class="roc-confidence" data-conf="${q.id}">${rocConfButtons(q.id)}</div></div>
+          <div class="rq-grade"><span>${rocIsAuto(q) ? 'Scores itself. First answer counts.' : 'How did you do?'}</span><div class="roc-confidence" data-conf="${q.id}">${rocConfButtons(q.id)}</div></div>
         </div>`;
       }
     });
@@ -18978,6 +19322,7 @@ function rocScopePool(scope) {
   const base = ROC_QUESTIONS.filter(q => q.type !== 'simulation');
   if (!scope || scope.kind === 'all') return base;
   if (scope.kind === 'level') return base.filter(q => q.lvl === scope.value);
+  if (scope.kind === 'ids') return base.filter(q => scope.value.includes(q.id));
   return base.filter(q => q.cat === scope.value);
 }
 
@@ -19015,7 +19360,8 @@ function rocStartDrill(scope) {
   rocCloseScope();
   rocDrillScope = scope || { kind: 'all' };
   const pool = rocScopePool(rocDrillScope);
-  let due = pool.filter(q => rocIsDue(q.id));
+  const every = rocDrillScope.every;                 // Check yourself asks all of them, due or not
+  let due = every ? pool : pool.filter(q => rocIsDue(q.id));
   rocDrillWasDue = due.length;
   if (!due.length) due = pool;                      // nothing due: free practice
   // oldest due first, so the most overdue clears first
@@ -19026,11 +19372,12 @@ function rocStartDrill(scope) {
     if (!sb) return 1;
     return sa.due - sb.due;
   });
-  rocDrillQueue = due.slice(0, 10);
+  rocDrillQueue = every ? due : due.slice(0, 10);
   rocDrillIdx = 0;
   rocDrillResults = [];
   const sc = rocDrillScope;
   const scopeName = sc.kind === 'all' ? 'All topics'
+    : sc.kind === 'ids' ? sc.title
     : sc.kind === 'level' ? ROC_LEVEL_LABELS[sc.value]
     : (ROC_CATEGORIES.find(x => x.key === sc.value) || {}).label || sc.value;
   const ht = document.getElementById('roc-drill-hdr-title');
@@ -19041,6 +19388,7 @@ function rocStartDrill(scope) {
 
 function rocCloseDrill() {
   document.getElementById('roc-drill-modal').classList.add('hidden');
+  if (rocFilter === 'op1') { try { rsShell(); } catch(e) {} }   // show what was answered before closing
 }
 
 function rocDrillShowQ() {
@@ -19052,7 +19400,8 @@ function rocDrillShowQ() {
   const typeMap = {conceptual:['roc-qt-conceptual','Conceptual'],scenario:['roc-qt-scenario','Scenario'],
     application:['roc-qt-application','Application'],terminology:['roc-qt-terminology','Terminology'],
     procedure:['roc-qt-procedure','Procedure'],standard:['roc-qt-standard','Standard'],
-    recognition:['roc-qt-recognition','Recognition'],rapid:['roc-qt-rapid','Rapid Fire']};
+    recognition:['roc-qt-recognition','Recognition'],rapid:['roc-qt-rapid','Rapid Fire'],
+    'pick-one':['roc-qt-recognition','Pick one'],sorting:['roc-qt-recognition','Sorting'],matching:['roc-qt-recognition','Matching']};
   const t = typeMap[q.type]||['roc-qt-conceptual',q.type];
   const tb = document.getElementById('roc-drill-type-badge');
   tb.className = 'roc-q-type-badge '+t[0]; tb.textContent = t[1];
@@ -19061,10 +19410,33 @@ function rocDrillShowQ() {
   const coEl = document.getElementById('roc-drill-co'); if (coEl) coEl.innerHTML = rocCoBadge(q);
   document.getElementById('roc-drill-q-text').textContent = q.q;
   const ans = document.getElementById('roc-drill-answer');
-  ans.innerHTML = q.a; ans.classList.remove('show');
-  const showBtn = document.getElementById('roc-drill-show-btn');
-  showBtn.style.display=''; showBtn.textContent='Show Answer';
+  const showBtn = document.getElementById('roc-drill-show-btn'), nextBtn = document.getElementById('roc-drill-next-btn');
+  const auto = rocIsAuto(q);
+  ans.classList.remove('graded'); ans.classList.toggle('play', auto);
+  if (auto) {
+    rocClearPicks(q.id);
+    ans.innerHTML = q.order ? rocOrderHtml(q.id) : q.match ? rocMatchHtml(q.id) : q.buckets ? rocBucketHtml(q.id) : rocPickHtml(q.id);
+  } else ans.innerHTML = q.a;
+  ans.classList.toggle('show', auto);
+  showBtn.style.display = auto ? 'none' : ''; showBtn.textContent='Show Answer';
+  nextBtn.style.display = 'none';
   document.getElementById('roc-drill-conf-row').style.display='none';
+}
+let rocDrillAutoConf = null;
+function rocDrillAutoDone(right) {
+  rocDrillAutoConf = right ? 'got-it' : 'missed';
+  document.getElementById('roc-drill-answer').classList.add('graded');
+  const b = document.getElementById('roc-drill-next-btn');
+  b.textContent = rocDrillIdx + 1 >= rocDrillQueue.length ? 'See results' : 'Next question';
+  b.style.display = '';
+}
+// Already marked and scheduled when it was checked, so only record the result.
+function rocDrillAutoNext() {
+  const q = rocDrillQueue[rocDrillIdx];
+  if (q && rocDrillAutoConf) rocDrillResults.push({ id: q.id, q: q.q, cat: q.cat, conf: rocDrillAutoConf });
+  rocDrillAutoConf = null;
+  rocDrillIdx++;
+  if (rocDrillIdx >= rocDrillQueue.length) rocDrillFinish(); else rocDrillShowQ();
 }
 
 function rocDrillShowAnswer() {
@@ -19136,7 +19508,7 @@ function rocCloseDrillResults() {
 // actually been used for a while, not built speculatively up front.
 const PB_CHECK_KEY = 'rnwbl_pb_checks_v1';
 const PB_CATEGORY_ORDER = ['Site Events','Dispatch & Compliance','Safety','Shift Routine','Comms Escalation'];
-const PB_PLAYBOOKS = [{"id": "Operating Instruction", "sheetTitle": "Operating Instruction", "phases": [{"name": "ISSUED BY CAISO BOARD", "steps": [{"text": "Receive Operating Instruction", "notes": ["Take Picture of the Board and attach to Log."]}, {"text": "Capture the 4 parts", "notes": ["What (the action or MW) · Start time · Stop time · Why (the reason)", "Read all 4 off the board before you execute"]}, {"text": "Execute the Operating Instruction", "notes": ["Follow direction on CAISO Board."]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}, {"name": "ISSUED BY PHONE", "steps": [{"text": "Receive Operating Instruction", "notes": ["Confirm if unsure it’s an operating instruction."]}, {"text": "Capture the 4 parts", "notes": ["What (the action or MW) · Start time · Stop time · Why (the reason)", "!Ask for any part they didn't give before you repeat it back"]}, {"text": "Repeat Instruction Back Correctly", "notes": ["Use 3-Way Comms. Ask if correct."]}, {"text": "Execute the Operating Instruction", "notes": ["Complete with authority on phone or call back after completion."]}, {"text": "Respond to authority Success/Failure", "notes": ["If Instruction completed off phone, call back."]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance."]}, {"text": "Log It", "notes": ["Via Softwrench."]}, {"text": "Inform Supervisor", "notes": ["So that call logs can be pulled."]}]}], "notes": ["Some operating instructions may de-rate or place the site in outage, follow those procedures as neccesary.", "If at any point a call is made to or received from authority switch to Phone Instructions"], "icon": "📋", "category": "Dispatch & Compliance", "trigger": "CAISO board or a caller issues a direct operating instruction", "stepCount": 13, "slug": "operating-instruction", "choose": "How was the instruction issued?", "choosePrompt": "How was the instruction issued?"}, {"id": "Not Following ADS", "sheetTitle": "Not Following ADS", "phases": [{"name": "If SOC is near 100%", "steps": [{"text": "Notify SC", "notes": ["Let the QSE know the site is near/at full SOC."]}, {"text": "Submit Outage Card", "notes": ["Only if QSE requests."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}, {"name": "IF SOC is Not Limited - Manual Setpoints Work", "steps": [{"text": "Check ADS Board", "notes": ["If applicable. Confirm the new setpoint is there and assigned to the correct Resource ID"]}, {"text": "Check SCADA", "notes": ["Did the plant's control system receive the new setpoint?", "Is the inverter/BESS in Remote/Auto or stuck in Local/Manual?"]}, {"text": "Active Alarms", "notes": ["Derate, trip, communication loss, or protective limit?"]}, {"text": "Notify SC", "notes": ["Site is not currently following dispatch."]}, {"text": "Complete A/S Outage Card", "notes": ["As needed &/Or as directed"]}, {"text": "Operate Plant with Manual Setpoint", "notes": ["If possible and acceptable via QSE."]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}, {"name": "IF SOC is Not Limited - Manual Setpoints DO NOT Work", "steps": [{"text": "Check ADS Board", "notes": ["If applicable. Confirm the new setpoint is there and assigned to the correct Resource ID"]}, {"text": "Check SCADA", "notes": ["Did the plant's control system receive the new setpoint?", "Is the inverter/BESS in Remote/Auto or stuck in Local/Manual?"]}, {"text": "Active Alarms", "notes": ["Derate, trip, communication loss, or protective limit?"]}, {"text": "Notify SC", "notes": ["Site is not currently following dispatch."]}, {"text": "Complete Outage Card", "notes": ["Full Site Outage"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}], "notes": ["If at any point you are unable to keep up with Manual Setpoints as a result of site unable to follow dispatch, place a full site outage"], "icon": "🎯", "category": "Dispatch & Compliance", "trigger": "Site isn't tracking CAISO ADS dispatch setpoints", "stepCount": 18, "slug": "not-following-ads", "choose": "What is the state of charge?", "choosePrompt": "What is the SOC condition?"}, {"id": "Not Following AGC", "sheetTitle": "Not Following AGC", "phases": [{"name": "If SOC is Limited", "steps": [{"text": "Notify SC", "notes": ["Let the QSE know the site is near/at full SOC."]}, {"text": "Submit Outage Card", "notes": ["Only if QSE requests."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}, {"name": "IF SOC is Not Limited - ADS Works", "steps": [{"text": "Check ADS Board", "notes": ["If applicable. Confirm AGC = Yes and assigned to the correct Resource ID"]}, {"text": "Check SCADA", "notes": ["Did the plant's control system receive the new setpoint?", "Is the inverter/BESS in Remote/Auto or stuck in Local/Manual?"]}, {"text": "Active Alarms", "notes": ["Derate, trip, communication loss, or protective limit?"]}, {"text": "Notify SC", "notes": ["Site is not currently following dispatch."]}, {"text": "Complete A/S Outage Card", "notes": ["As needed"]}, {"text": "Operate Plant in ADS mode", "notes": ["If possible and acceptable via QSE."]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}, {"name": "IF SOC is Not Limited - ADS DOES NOT WORK", "steps": [{"text": "Check ADS Board", "notes": ["If applicable. Confirm AGC = Yes and assigned to the correct Resource ID"]}, {"text": "Check SCADA", "notes": ["Did the plant's control system receive the new setpoint?", "Is the inverter/BESS in Remote/Auto or stuck in Local/Manual?"]}, {"text": "Active Alarms", "notes": ["Derate, trip, communication loss, or protective limit?"]}, {"text": "Notify SC", "notes": ["Site is not currently following dispatch."]}, {"text": "Complete A/S Outage Card", "notes": ["As needed"]}, {"text": "Operate Plant with Manual Setpoint", "notes": ["If possible and acceptable via QSE."]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}], "notes": ["If at any point you are unable to keep up with Manual Setpoints, place a full site outage"], "icon": "📉", "category": "Dispatch & Compliance", "trigger": "Site isn't tracking AGC dispatch", "stepCount": 19, "slug": "not-following-agc", "choose": "What is the state of charge?", "choosePrompt": "What is the SOC condition?"}, {"id": "Site Trip", "sheetTitle": "SITE TRIP", "phases": [{"name": "Start", "steps": [{"text": "Identify Site Trip", "notes": ["High side open · Frozen SCADA data · Comms loss · TO reports a trip"], "jump": {"phase": 2, "label": "Breaker open but still producing?"}}, {"text": "Notify TOP", "notes": ["Inquire Possible Reason. Confirm TOP sees the same breaker position."]}, {"text": "Notify SC", "notes": ["Take direction from the SC operator"]}, {"text": "Complete Outage Card", "notes": ["As required & as perscribed by the SC", "Submit with QSE as 0MWh/0MW, 0/0/0/0"]}, {"text": "Dispatch Field", "notes": ["Coordinate retrieval of Event Files"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance, plus Joe M, Frank and Jacob V"]}, {"text": "Notify 3AC", "notes": ["Call 1-800 number to get On Call. Tech to coordinate event files to 3AC POC."]}, {"text": "Log It", "notes": ["Via Softwrench"]}, {"text": "Update Outage Boad", "notes": ["Via Microsoft Lists"]}, {"text": "Coordinate Root Cause Analysis", "notes": ["Via Email Chain"]}]}, {"name": "Resolution", "steps": [{"text": "Notify TOP", "notes": ["Request Permission to re-enter Grid"]}, {"text": "Notify SC", "notes": ["Request Permission to re-enter Market"]}, {"text": "Close In Site", "notes": ["Follow Swithcing Procedure"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance, plus Joe M, Frank and Jacob V"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}, {"name": "WIND — Breaker Open, Still Producing", "steps": [{"text": "Confirm Production With SC", "notes": ["SC confirms MW output despite the open high-side breaker"]}, {"text": "Leave Site Producing", "notes": ["!Absent an operating instruction: do NOT submit an Outage Card, do NOT update the Outage Board"]}, {"text": "Notify TOP", "notes": ["Report back that the site is producing despite the open breaker indication"]}, {"text": "Dispatch Field", "notes": ["Confirm the high side is actually closed in — expected, since the site is producing"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance, plus Joe M, Frank and Jacob V"]}, {"text": "Field Tech Confirms Breaker Position", "notes": ["Tech reports breaker position back to ROC"]}, {"text": "Notify TOP", "notes": ["Confirm the line is closed"]}, {"text": "Notify Owner & SCADA Vendor", "notes": ["Investigate why SCADA indicated open while the breaker was closed and producing"]}, {"text": "Log It", "notes": ["Via Softwrench. Note breaker indicated open with site producing."]}]}], "notes": ["Assume site trip if no parties can confirm comms to site", "A wind site showing an open high-side breaker while still producing is not a trip — confirm output with the SC before submitting any outage"], "icon": "⚠️", "category": "Site Events", "trigger": "Site has tripped offline", "stepCount": 24, "slug": "site-trip"}, {"id": "Feeder Trip", "sheetTitle": "FEEDER TRIP", "phases": [{"name": "Start", "steps": [{"text": "Identify Feeder Trip", "notes": ["Feeder / MV breaker open, high side still closed", "A group of inverters dropped together; output down by about that feeder's share", "High side open too? That's a Site Trip: use that playbook"]}, {"text": "Check What's Left", "notes": ["Other feeders healthy, PPC holding the rest of the site", "Note the MW lost"]}, {"text": "Notify SC", "notes": ["Report reduced capacity. Take direction from the SC operator"]}, {"text": "Complete Outage Card", "notes": ["As directed by the SC. A derate card is likely needed", "Available MW = site capacity minus the tripped feeder"]}, {"text": "Cap Bank or Reactive Device Feeder?", "notes": ["Notify TOP within 30 min: reactive capability changed (VAR-002 R4)", "Normal PV / BESS feeder: no TOP call needed"]}, {"text": "Dispatch Field", "notes": ["Relay targets, event files, inspect the feeder", "!Don't reclose until the field clears it"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance, plus Joe M, Frank and Jacob V"]}, {"text": "Notify 3AC", "notes": ["Always try them. Call 1-800 number to get On Call. Tech to coordinate event files to 3AC POC."]}, {"text": "Log It", "notes": ["Via Softwrench. Note feeder number and relay targets."]}, {"text": "Update Outage Board", "notes": ["Via Microsoft Lists"]}, {"text": "Coordinate Root Cause Analysis", "notes": ["Via Email Chain"]}]}, {"name": "Resolution", "steps": [{"text": "Field Clears the Feeder", "notes": ["Tech confirms it's safe to re-energize"]}, {"text": "Notify SC", "notes": ["Before returning the capacity"]}, {"text": "Close the Feeder", "notes": ["Follow the Feeder Switching playbook, Re-energize steps", "No TOP permission needed to close a feeder"]}, {"text": "End Derate", "notes": ["Close out the outage card with the SC"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance, plus Joe M, Frank and Jacob V"]}, {"text": "Update Outage Board", "notes": ["Via Microsoft Lists"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": ["Feeder trip: high side closed, site online at reduced output. High side open: Site Trip playbook", "If the high side breaker trips, the feeders likely trip too: work it as a Site Trip", "At a BESS or hybrid site, a feeder trip can change available MW and SOC: make sure the SC has it"], "icon": "⚡", "category": "Site Events", "trigger": "A feeder breaker has opened, site still online at reduced output", "slug": "feeder-trip", "stepCount": 18}, {"id": "Comms Loss", "sheetTitle": "COMMS LOSS", "phases": [{"name": "Comms Loss Start", "steps": [{"text": "Identify Issue", "notes": ["Re-Fresh SCADA, Try another IP address, Try another Login"], "jump": {"playbook": "bluence-comms-loss", "label": "Bluence comms loss?"}}, {"text": "Notify TOP", "notes": ["Confirm their Comms. If No take direction from TOP"]}, {"text": "Notify SC", "notes": ["Confirm their Comms. If No take direction from SC"]}, {"text": "Complete Metering/Telemetry Card", "notes": ["As needed &/or as directed"]}, {"text": "Notify Field", "notes": ["Via call or email"]}, {"text": "Notify Network Vendor", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Log It", "notes": ["Via Softwrench"]}, {"text": "Update Outage Boad", "notes": ["Via Microsoft Lists"]}, {"text": "Coordinate Root Cause Analysis", "notes": ["Via Email Chain"]}]}, {"name": "Resolution", "steps": [{"text": "Notify TOP", "notes": ["when comms are restored - if taken offline request permission to re-enter the grid"]}, {"text": "Notify SC", "notes": ["when comms are restored - if taken offline request permission to re-enter the market"]}, {"text": "Close Metering/Telemetry Card", "notes": ["If one was opened"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": ["Assume site trip if no parties can confirm comms to site"], "icon": "📡", "category": "Site Events", "trigger": "Lost SCADA / communications to a site", "stepCount": 15, "slug": "comms-loss"}, {"id": "Internet Outage", "sheetTitle": "Internet Outage", "phases": [{"name": null, "steps": [{"text": "Confirm it's the ROC's internet", "notes": ["Several PCs, Teams and web pages are all down, not just one SCADA"]}, {"text": "Get back online using backup methods", "notes": ["Move to a laptop, use the backup VPN, a hotspot, or all of the above", "Each site's backup access is in Credentials (GridSec details live there too)", "Log back into all sites and note any you still can't see"]}, {"text": "Check the internet provider's status", "notes": ["Look at the provider's outage page (e.g. Lumen) to see if there's a known outage", "Provider and outage page info are in Credentials"]}, {"text": "Notify Manager, Supervisor, Network Engineer, Reed, Katie & IT", "notes": ["Create a Teams chat with everyone and keep updates there", "Call from the ROC cell phone; IT by phone and email"]}, {"text": "Notify TOP & SC for any site you can't see", "notes": ["Only tell them you've lost visibility", "Use the ROC cell phone"]}, {"text": "Keep good notes", "notes": ["Times, what's down, who you told. These go into Softwrench once you're back"]}, {"text": "Internet restored: log back into all sites", "notes": ["Back on the main network"]}, {"text": "Notify TOP & SC visibility is restored", "notes": ["Only the ones you told you'd lost visibility"]}, {"text": "Notify everyone the internet is back", "notes": ["Post in the Teams chat"]}, {"text": "Log It", "notes": ["Via Softwrench, from your notes"]}]}], "notes": ["For a single site losing internet, use Comms Loss"], "icon": "🌐", "category": "Site Events", "trigger": "Internet is down at the ROC office", "slug": "internet-outage", "stepCount": 10}, {"id": "Bluence Comms Loss", "sheetTitle": "Bluence Comms Loss", "phases": [{"name": "Start", "steps": [{"text": "Identify Issue", "notes": ["Re-Fresh SCADA, Try another IP address, Try another Login"]}, {"text": "Submit support tickets immediately", "notes": ["Opoura, EXUS and Isotrol", "Report the Bluence issue and begin troubleshooting/restoration"]}, {"text": "Call ENEL", "notes": ["Contact ENEL and ask them to confirm whether the ICCP Setpoint data is showing STALE or ACTIVE."]}, {"text": "Call SPP", "notes": ["Contact SPP and ask whether they are also seeing the ICCP Setpoint as STALE or ACTIVE.", "If STALE: Submit a metering/telemetry ticket immediately.", "If ACTIVE: Ask SPP for guidance on how they would like us to proceed while Bluence is unavailable."]}, {"text": "Notify SC", "notes": ["If SPP is not the SC for this site"]}, {"text": "Notify Field", "notes": ["Via call or email"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC"]}, {"text": "Log It", "notes": ["Via Softwrench"]}, {"text": "Update Outage Board", "notes": ["Via Microsoft Lists"]}]}, {"name": "Resolution", "steps": [{"text": "Confirm Bluence is communicating normally", "notes": []}, {"text": "Contact SPP again", "notes": ["Confirm whether the ICCP Setpoint data is STALE or ACTIVE"]}, {"text": "Close Metering/Telemetry ticket", "notes": ["If one was opened"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": ["Bluence is one of two SCADAs used for wind — voltage stays visible on the other, so this is not a full loss of site visibility"], "icon": "📡", "category": "Site Events", "trigger": "Bluence unavailable at a Harbert wind site", "slug": "bluence-comms-loss", "stepCount": 14}, {"id": "Site De-Rated", "sheetTitle": "Site De-Rated", "phases": [{"name": "De-Rate Start", "steps": [{"text": "Identify Name Plate", "notes": ["Via Plant Info"]}, {"text": "Determine if Fully Availble/Derated", "notes": []}, {"text": "Submit De-rate/Outage to QSE", "notes": ["Via portal/form. Call to confirm"]}, {"text": "Notify Owner Contacts", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Update Outage Board", "notes": ["Via Microsoft Lists"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}, {"name": "De-Rate End", "steps": [{"text": "Update/End Outage", "notes": ["Via Portal/Email"]}, {"text": "Notify Owner Contacts", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Update Outage Board", "notes": ["Via Microsoft Lists"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": [], "icon": "📉", "category": "Site Events", "trigger": "Site is operating below full nameplate capacity", "stepCount": 10, "slug": "site-de-rated"}, {"id": "AVR", "sheetTitle": "Site Not in AVR", "phases": [{"name": "Not in AVR", "steps": [{"text": "Notify TOP", "notes": ["Per VAR-002 this is mandatory"]}, {"text": "Return site to AVR immediately", "notes": ["VIA Scada, Onsite team or other means"]}, {"text": "Take Direction From TOP", "notes": ["If AVR cannot be restored — TOP directs until automatic control is regained"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC"]}, {"text": "Update Outage Boad", "notes": ["Via Microsoft Lists"]}, {"text": "Coordinate Root Cause Analysis", "notes": ["Via Email Chain"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}, {"name": "Resolution", "steps": [{"text": "Notify TOP", "notes": ["Request Permission to re-enter Grid"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": [], "icon": "🔌", "category": "Dispatch & Compliance", "trigger": "Site has dropped out of Automatic Voltage Regulation (VAR-002)", "stepCount": 10, "slug": "avr"}, {"id": "Voltage", "sheetTitle": "Voltage Out of Band", "phases": [{"name": "Start", "steps": [{"text": "Notify TOP", "notes": ["Site voltage is outside the required band"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}, {"name": "Resolution", "steps": [{"text": "Notify TOP", "notes": ["If voltage returns in-band within 24 hours"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": [], "icon": "⚡", "category": "Dispatch & Compliance", "trigger": "Site voltage is outside the required band", "stepCount": 4, "slug": "voltage"}, {"id": "Daily Checklist", "sheetTitle": "Daily Checklist", "phases": [{"name": "Start of shift", "steps": [{"text": "Please notify the ROC in the Teams chat that you are on the way.", "notes": []}, {"text": "Clock into work when at the office door (DSPTCH)", "notes": []}, {"text": "Check Dryerase/Outage board", "notes": []}, {"text": "Receive instructions from offgoing operator/teams", "notes": ["Verbally and via Teams chat"]}, {"text": "Log into D1/D2 duty sites SCADA's", "notes": []}, {"text": "Fill out (ROCC1) Operator Log (Onsite)", "notes": ["Via Softwrench"]}, {"text": "Complete Asset Scanning Tool/Upload", "notes": []}]}, {"name": "End of shift", "steps": [{"text": "Leave instructions for oncoming operator in teams/turnover", "notes": ["Verbally and via Teams chat"]}, {"text": "Fillout (ROCC1) Operator Log (Offsite)", "notes": ["Via Softwrench"]}, {"text": "Ensure you log out of all sites directly", "notes": []}, {"text": "Leave the ROCC only after relief is logged into their sites.", "notes": []}, {"text": "Clock out (DSPTCH)", "notes": []}]}], "notes": [], "icon": "✅", "category": "Shift Routine", "trigger": "Start / end of shift routine — resets each shift", "stepCount": 12, "slug": "daily-checklist"}, {"id": "Fire Alarm", "sheetTitle": "Fire Alarm", "phases": [{"name": null, "steps": [{"text": "Recieve Fire alarm from Hiller or other service provider", "notes": []}, {"text": "Notify Field Team/Review Cameras if Available", "notes": ["Via Email, include Field, ROC, Ownership"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Coordinate Response – Confirm False Alarm", "notes": ["Work with field team/cameras to determine real vs. false"]}, {"text": "Notify Alarm Company if False Alarm", "notes": ["So they can call off the fire department if already dispatched"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": [], "icon": "🔥", "category": "Site Events", "trigger": "Fire alarm received from a site", "stepCount": 6, "slug": "fire-alarm"}, {"id": "Units Off", "sheetTitle": "Units Offline", "phases": [{"name": "Solar", "steps": [{"text": "Identify each inverters status Online/Offine/Comms Loss", "notes": []}, {"text": "Locate current Irradiance", "notes": []}, {"text": "Identify if any unit is de-rated", "notes": ["Vs Peers", "Check to see if site is now derated. Move to Site De Rate Playbook"]}, {"text": "Notify Site Team", "notes": []}, {"text": "Notify Owner Contacts", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}, {"name": "Bess", "steps": [{"text": "Identify each inverter/battery status Online/Offline/Comms Loss/Faulted", "notes": []}, {"text": "Identify if any unit is de-rated", "notes": ["Vs Peers", "Check to see if site is now derated. Move to Site De Rate Playbook"]}, {"text": "Notify Site Team", "notes": []}, {"text": "Notify Owner Contacts", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}, {"name": "Wind", "steps": [{"text": "Identify a tripped turbine", "notes": ["Via Scada"]}, {"text": "Reset the turbine", "notes": ["According to, and only if permitted by, the site-specific SOP"]}, {"text": "Notify Site Team", "notes": []}, {"text": "Notify Owner Contacts", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Log It", "notes": ["Via Softwrench & the Turbine Trip Logs"]}]}], "notes": [], "icon": "🔧", "category": "Site Events", "trigger": "One or more inverters / turbines offline (Solar, BESS, or Wind)", "stepCount": 16, "slug": "units-off", "choose": "What kind of site?", "choosePrompt": "What type of site?"}, {"id": "Hail Stow", "sheetTitle": "Hail Stow", "phases": [{"name": null, "steps": [{"text": "Identify Alert: damaging hail", "notes": ["(≥ 1 inch in diameter)"]}, {"text": "Log into NXNavigator", "notes": []}, {"text": "Stow Site", "notes": ["Emergency Stow"]}, {"text": "Notify Site Owner/Field/Scheduling Coordinator", "notes": []}, {"text": "Initiate Auto Tracking once all clear is received", "notes": ["All clear arrives via Indji Watch, text or email"]}, {"text": "Update SC & Ownership Communication Thread", "notes": ["Confirm the site is back to auto tracking"]}, {"text": "Log it", "notes": []}]}], "notes": [], "icon": "🌨️", "category": "Site Events", "trigger": "Damaging hail alert — emergency stow needed", "stepCount": 7, "slug": "hail-stow"}, {"id": "Contact Escalation", "sheetTitle": "Contact Escalation", "choose": "S&B or Wind?", "phases": [{"name": "S&B", "steps": [{"text": "Contact Site Lead", "notes": ["If the site has one — some sites go straight to the Regional Manager", "Wait 10 minutes for an answer before escalating"]}, {"text": "Contact Regional Manager", "notes": ["Wait 10 minutes for an answer before escalating"]}, {"text": "Contact S&B Director", "notes": ["Cole Berman", "Wait 10 minutes for an answer before escalating"]}, {"text": "Contact VP of Maintenance & Reliability", "notes": ["Troy Ryan"]}]}, {"name": "Wind", "steps": [{"text": "Contact Site Lead", "notes": ["If the site has one — some sites go straight to the Site Manager", "Wait 10 minutes for an answer before escalating"]}, {"text": "Contact Site Manager", "notes": ["Wait 10 minutes for an answer before escalating"]}, {"text": "Contact Director of Wind Maintenance", "notes": ["Michael Montes", "Wait 10 minutes for an answer before escalating"]}, {"text": "Contact VP of Maintenance & Reliability", "notes": ["Troy Ryan"]}]}], "notes": ["Work down the list in order — only escalate to the next contact when the one above does not answer"], "icon": "📞", "category": "Comms Escalation", "trigger": "Need to reach plant leadership about a site issue", "stepCount": 8, "slug": "contact-escalation"}, {"id": "Feeder Switching", "sheetTitle": "Feeder Switching", "phases": [{"name": "Prepare", "steps": [{"text": "Receive switching procedures", "notes": []}, {"text": "Ensure proper outage/derate is in place", "notes": []}, {"text": "Follow along with tech", "notes": ["Confirm all steps leading up to start of de-energization have been executed"]}, {"text": "Confirm the field is clear", "notes": []}]}, {"name": "De-energize", "steps": [{"text": "Disable Megapack / Sole Bank in Standby Mode", "notes": []}, {"text": "Open AC breakers / shut down PE inverters", "notes": []}, {"text": "Open feeder / MV breakers", "notes": []}, {"text": "Request permission from TOP to open HV breaker", "notes": ["!Always request permission from the TOP to exit or return to the grid"]}, {"text": "Open HV breaker", "notes": []}]}, {"name": "Re-energize", "steps": [{"text": "Request permission from TOP to close HV breaker", "notes": ["!Always request permission from the TOP to exit or return to the grid"]}, {"text": "Close HV breaker", "notes": []}, {"text": "Close MV / feeder breakers", "notes": ["Allow MVARs to stabilize"]}, {"text": "Close AC breakers / turn on PE inverters", "notes": []}, {"text": "Enable Megapacks / Sole Bank in “BESS On”", "notes": []}, {"text": "Follow along with tech", "notes": ["Confirm all steps leading up to energization are complete"]}]}, {"name": "Close out", "steps": [{"text": "End outage / derate", "notes": []}, {"text": "Notify owner contacts", "notes": ["Via Email, include Field, ROC"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": ["Worked alongside the field tech throughout — the ROC operates remotely while the tech confirms each step on site"], "icon": "🔓", "category": "Site Events", "trigger": "Planned feeder switching, de-energization and return to service", "slug": "feeder-switching", "stepCount": 18}, {"id": "StaySafe", "sheetTitle": "StaySafe Lone Worker", "phases": [{"name": null, "steps": [{"text": "Alarm received via StaySafe", "notes": []}, {"text": "Make a single attempt to reach the tech", "notes": []}, {"text": "Attempt to reach supervisor or a nearby employee", "notes": []}, {"text": "After 10 minutes, contact local emergency authorities", "notes": ["!Request a welfare check — do not wait longer than 10 minutes"]}]}], "notes": ["The 10 minute mark is from the original alarm, not from the last call attempt"], "icon": "🦺", "category": "Safety", "trigger": "StaySafe alarm received for a lone worker", "slug": "staysafe", "stepCount": 4}, {"id": "BESS Oscillation", "sheetTitle": "BESS Oscillation Event", "phases": [{"name": null, "steps": [{"text": "Confirm event timing", "notes": []}, {"text": "Notify QSE and TO immediately", "notes": ["!Operate based on their requests — likely will be a forced outage"]}, {"text": "Determine whether oscillations are ongoing", "notes": []}, {"text": "Review site MW and MVAR response", "notes": []}, {"text": "Verify equipment status", "notes": []}, {"text": "Review alarms and event logs", "notes": []}, {"text": "Notify required stakeholders", "notes": ["Owner, Field, ROC"]}, {"text": "Coordinate with site personnel", "notes": []}, {"text": "Follow applicable operating procedures", "notes": ["Check the binder if unsure"]}, {"text": "Continue monitoring until the system stabilizes", "notes": []}, {"text": "Log It", "notes": ["Via Softwrench. Document the entire event."]}]}], "notes": [], "icon": "📉", "category": "Site Events", "trigger": "BESS site reports an oscillation event", "slug": "bess-oscillation", "stepCount": 11}, {"id": "Log Types", "sheetTitle": "Operator Log Types", "phases": [{"name": "Outages & Derates", "steps": [{"text": "UNPOU — Unplanned Outage", "notes": ["Mechanical, electrical or control system trip, or an operator-initiated trip on a unit alarm. Unit cannot run under forced outage rules."]}, {"text": "PLNOU — Planned Outage", "notes": ["Scheduled well in advance, normally carried in the plant budget."]}, {"text": "MANOU — Maintenance Outage", "notes": ["Close to failure or needing modification, where the unit can run until the following week.", "!If it cannot run that long it is a forced outage (UNPOU), not a maintenance outage"]}, {"text": "UNPDE — Unplanned Derate", "notes": ["Unit can still run, but not at full capacity."]}, {"text": "PLNDE — Planned Derate", "notes": ["Planned deration of an operational unit."]}, {"text": "MANDE — Maintenance Derate", "notes": ["Planned deration tied to maintenance work."]}]}, {"name": "Operational Impact", "steps": [{"text": "COMSC — Communication / SCADA", "notes": ["Loss of comms or SCADA that stops the ROC monitoring equipment on site."]}, {"text": "CURTA — Curtailment", "notes": ["Automatic or manual planned curtailment below maximum production."]}, {"text": "GENIS — General Issue", "notes": ["General issue on site that does not affect generation."]}]}, {"name": "Compliance Reporting", "steps": [{"text": "ADVRY — Advisory", "notes": ["Operator-to-operator communication, or external NERC communication needing no plant operation."]}, {"text": "PLOPR — Plant Operation", "notes": ["Action on site affecting the functionality of plant equipment."]}, {"text": "OPINST — Operating Instruction", "notes": ["Command from real-time operations personnel to change or preserve the state of a BES element."]}, {"text": "REGEV — Regulatory Event", "notes": ["Any event requiring action to stay in compliance."]}]}, {"name": "Other", "steps": [{"text": "VISIT — Visitor", "notes": ["Any visitor to site, with company, contact, reason and times in and out."]}, {"text": "WRNTY — Warranty", "notes": ["Any warranty claim submitted for any equipment."]}, {"text": "SAFET — Safety", "notes": ["Hazardous condition preventing personnel performing their duties."]}]}], "notes": ["Reference, not a procedure — nothing here needs ticking off. Same list is in the Toolbox."], "icon": "📒", "category": "Shift Routine", "trigger": "Choosing the right log type when writing an operator log", "slug": "log-types", "stepCount": 16}];
+const PB_PLAYBOOKS = [{"id": "Operating Instruction", "sheetTitle": "Operating Instruction", "phases": [{"name": "ISSUED BY CAISO BOARD", "steps": [{"text": "Receive Operating Instruction", "notes": ["Take Picture of the Board and attach to Log."]}, {"text": "Capture the 4 parts", "notes": ["What (the action or MW) · Start time · Stop time · Why (the reason)", "Read all 4 off the board before you execute"]}, {"text": "Execute the Operating Instruction", "notes": ["Follow direction on CAISO Board."]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}, {"name": "ISSUED BY PHONE", "steps": [{"text": "Receive Operating Instruction", "notes": ["Confirm if unsure it’s an operating instruction."]}, {"text": "Capture the 4 parts", "notes": ["What (the action or MW) · Start time · Stop time · Why (the reason)", "!Ask for any part they didn't give before you repeat it back"]}, {"text": "Repeat Instruction Back Correctly", "notes": ["Use 3-Way Comms. Ask if correct."]}, {"text": "Execute the Operating Instruction", "notes": ["Complete with authority on phone or call back after completion."]}, {"text": "Respond to authority Success/Failure", "notes": ["If Instruction completed off phone, call back."]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance."]}, {"text": "Log It", "notes": ["Via Softwrench."]}, {"text": "Inform Supervisor", "notes": ["So that call logs can be pulled."]}]}], "notes": ["Some operating instructions may de-rate or place the site in outage, follow those procedures as neccesary.", "If at any point a call is made to or received from authority switch to Phone Instructions"], "icon": "📋", "category": "Dispatch & Compliance", "trigger": "CAISO board or a caller issues a direct operating instruction", "stepCount": 13, "slug": "operating-instruction", "choose": "How was the instruction issued?", "choosePrompt": "How was the instruction issued?"}, {"id": "Not Following ADS", "sheetTitle": "Not Following ADS", "phases": [{"name": "If SOC is near 100%", "steps": [{"text": "Notify SC", "notes": ["Let the QSE know the site is near/at full SOC."]}, {"text": "Submit Outage Card", "notes": ["Only if QSE requests."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}, {"name": "IF SOC is Not Limited - Manual Setpoints Work", "steps": [{"text": "Check ADS Board", "notes": ["If applicable. Confirm the new setpoint is there and assigned to the correct Resource ID"]}, {"text": "Check SCADA", "notes": ["Did the plant's control system receive the new setpoint?", "Is the inverter/BESS in Remote/Auto or stuck in Local/Manual?"]}, {"text": "Active Alarms", "notes": ["Derate, trip, communication loss, or protective limit?"]}, {"text": "Notify SC", "notes": ["Site is not currently following dispatch."]}, {"text": "Complete A/S Outage Card", "notes": ["As needed &/Or as directed"]}, {"text": "Operate Plant with Manual Setpoint", "notes": ["If possible and acceptable via QSE."]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}, {"name": "IF SOC is Not Limited - Manual Setpoints DO NOT Work", "steps": [{"text": "Check ADS Board", "notes": ["If applicable. Confirm the new setpoint is there and assigned to the correct Resource ID"]}, {"text": "Check SCADA", "notes": ["Did the plant's control system receive the new setpoint?", "Is the inverter/BESS in Remote/Auto or stuck in Local/Manual?"]}, {"text": "Active Alarms", "notes": ["Derate, trip, communication loss, or protective limit?"]}, {"text": "Notify SC", "notes": ["Site is not currently following dispatch."]}, {"text": "Complete Outage Card", "notes": ["Full Site Outage"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}], "notes": ["If at any point you are unable to keep up with Manual Setpoints as a result of site unable to follow dispatch, place a full site outage"], "icon": "🎯", "category": "Dispatch & Compliance", "trigger": "Site isn't tracking CAISO ADS dispatch setpoints", "stepCount": 18, "slug": "not-following-ads", "choose": "What is the state of charge?", "choosePrompt": "What is the SOC condition?"}, {"id": "Not Following AGC", "sheetTitle": "Not Following AGC", "phases": [{"name": "If SOC is Limited", "steps": [{"text": "Notify SC", "notes": ["Let the QSE know the site is near/at full SOC."]}, {"text": "Submit Outage Card", "notes": ["Only if QSE requests."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}, {"name": "IF SOC is Not Limited - ADS Works", "steps": [{"text": "Check ADS Board", "notes": ["If applicable. Confirm AGC = Yes and assigned to the correct Resource ID"]}, {"text": "Check SCADA", "notes": ["Did the plant's control system receive the new setpoint?", "Is the inverter/BESS in Remote/Auto or stuck in Local/Manual?"]}, {"text": "Active Alarms", "notes": ["Derate, trip, communication loss, or protective limit?"]}, {"text": "Notify SC", "notes": ["Site is not currently following dispatch."]}, {"text": "Complete A/S Outage Card", "notes": ["As needed"]}, {"text": "Operate Plant in ADS mode", "notes": ["If possible and acceptable via QSE."]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}, {"name": "IF SOC is Not Limited - ADS DOES NOT WORK", "steps": [{"text": "Check ADS Board", "notes": ["If applicable. Confirm AGC = Yes and assigned to the correct Resource ID"]}, {"text": "Check SCADA", "notes": ["Did the plant's control system receive the new setpoint?", "Is the inverter/BESS in Remote/Auto or stuck in Local/Manual?"]}, {"text": "Active Alarms", "notes": ["Derate, trip, communication loss, or protective limit?"]}, {"text": "Notify SC", "notes": ["Site is not currently following dispatch."]}, {"text": "Complete A/S Outage Card", "notes": ["As needed"]}, {"text": "Operate Plant with Manual Setpoint", "notes": ["If possible and acceptable via QSE."]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance."]}, {"text": "Log It", "notes": ["Via Softwrench."]}]}], "notes": ["If at any point you are unable to keep up with Manual Setpoints, place a full site outage"], "icon": "📉", "category": "Dispatch & Compliance", "trigger": "Site isn't tracking AGC dispatch", "stepCount": 19, "slug": "not-following-agc", "choose": "What is the state of charge?", "choosePrompt": "What is the SOC condition?"}, {"id": "Site Trip", "sheetTitle": "SITE TRIP", "phases": [{"name": "Start", "steps": [{"text": "Identify Site Trip", "notes": ["High side open · Frozen SCADA data · Comms loss · TO reports a trip"], "jump": {"phase": 2, "label": "Breaker open but still producing?"}}, {"text": "Notify TOP", "notes": ["Inquire Possible Reason. Confirm TOP sees the same breaker position."]}, {"text": "Notify SC", "notes": ["Take direction from the SC operator"]}, {"text": "Complete Outage Card", "notes": ["As required & as perscribed by the SC", "Submit with QSE as 0MWh/0MW, 0/0/0/0"]}, {"text": "Dispatch Field", "notes": ["Coordinate retrieval of Event Files"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance, plus Joe M, Frank and Jacob V"]}, {"text": "Notify 3AC", "notes": ["Call 1-800 number to get On Call. Tech to coordinate event files to 3AC POC."]}, {"text": "Log It", "notes": ["Via Softwrench"]}, {"text": "Update Outage Boad", "notes": ["Via Microsoft Lists"]}, {"text": "Coordinate Root Cause Analysis", "notes": ["Via Email Chain"]}]}, {"name": "Resolution", "steps": [{"text": "Notify TOP", "notes": ["Request Permission to re-enter Grid"]}, {"text": "Notify SC", "notes": ["Request Permission to re-enter Market"]}, {"text": "Close In Site", "notes": ["Follow Swithcing Procedure"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance, plus Joe M, Frank and Jacob V"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}, {"name": "WIND — Breaker Open, Still Producing", "steps": [{"text": "Confirm Production With SC", "notes": ["SC confirms MW output despite the open high-side breaker"]}, {"text": "Leave Site Producing", "notes": ["!Absent an operating instruction: do NOT submit an Outage Card, do NOT update the Outage Board"]}, {"text": "Notify TOP", "notes": ["Report back that the site is producing despite the open breaker indication"]}, {"text": "Dispatch Field", "notes": ["Confirm the high side is actually closed in — expected, since the site is producing"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance, plus Joe M, Frank and Jacob V"]}, {"text": "Field Tech Confirms Breaker Position", "notes": ["Tech reports breaker position back to ROC"]}, {"text": "Notify TOP", "notes": ["Confirm the line is closed"]}, {"text": "Notify Owner & SCADA Vendor", "notes": ["Investigate why SCADA indicated open while the breaker was closed and producing"]}, {"text": "Log It", "notes": ["Via Softwrench. Note breaker indicated open with site producing."]}]}], "notes": ["Assume site trip if no parties can confirm comms to site", "A wind site showing an open high-side breaker while still producing is not a trip — confirm output with the SC before submitting any outage"], "icon": "⚠️", "category": "Site Events", "trigger": "Site has tripped offline", "stepCount": 24, "slug": "site-trip"}, {"id": "Feeder Trip", "sheetTitle": "FEEDER TRIP", "phases": [{"name": "Start", "steps": [{"text": "Identify Feeder Trip", "notes": ["Feeder / MV breaker open, high side still closed", "A group of inverters dropped together; output down by about that feeder's share", "High side open too? That's a Site Trip: use that playbook"]}, {"text": "Check What's Left", "notes": ["Other feeders healthy, PPC holding the rest of the site", "Note the MW lost"]}, {"text": "Notify SC", "notes": ["Report reduced capacity. Take direction from the SC operator"]}, {"text": "Complete Outage Card", "notes": ["As directed by the SC. A derate card is likely needed", "Available MW = site capacity minus the tripped feeder"]}, {"text": "Cap Bank or Reactive Device Feeder?", "notes": ["Notify TOP right away: reactive capability changed (VAR-002 R4, NERC limit 30 min)", "Normal PV / BESS feeder: no TOP call needed"]}, {"text": "Dispatch Field", "notes": ["Relay targets, event files, inspect the feeder", "!Don't reclose until the field clears it"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance, plus Joe M, Frank and Jacob V"]}, {"text": "Notify 3AC", "notes": ["Always try them. Call 1-800 number to get On Call. Tech to coordinate event files to 3AC POC."]}, {"text": "Log It", "notes": ["Via Softwrench. Note feeder number and relay targets."]}, {"text": "Update Outage Board", "notes": ["Via Microsoft Lists"]}, {"text": "Coordinate Root Cause Analysis", "notes": ["Via Email Chain"]}]}, {"name": "Resolution", "steps": [{"text": "Field Clears the Feeder", "notes": ["Tech confirms it's safe to re-energize"]}, {"text": "Notify SC", "notes": ["Before returning the capacity"]}, {"text": "Close the Feeder", "notes": ["Follow the Feeder Switching playbook, Re-energize steps", "No TOP permission needed to close a feeder"]}, {"text": "End Derate", "notes": ["Close out the outage card with the SC"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance, plus Joe M, Frank and Jacob V"]}, {"text": "Update Outage Board", "notes": ["Via Microsoft Lists"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": ["Feeder trip: high side closed, site online at reduced output. High side open: Site Trip playbook", "If the high side breaker trips, the feeders likely trip too: work it as a Site Trip", "At a BESS or hybrid site, a feeder trip can change available MW and SOC: make sure the SC has it"], "icon": "⚡", "category": "Site Events", "trigger": "A feeder breaker has opened, site still online at reduced output", "slug": "feeder-trip", "stepCount": 18}, {"id": "Comms Loss", "sheetTitle": "COMMS LOSS", "phases": [{"name": "Comms Loss Start", "steps": [{"text": "Identify Issue", "notes": ["Re-Fresh SCADA, Try another IP address, Try another Login"], "jump": {"playbook": "bluence-comms-loss", "label": "Bluence comms loss?"}}, {"text": "Notify TOP", "notes": ["Confirm their Comms. If No take direction from TOP"]}, {"text": "Notify SC", "notes": ["Confirm their Comms. If No take direction from SC"]}, {"text": "Complete Metering/Telemetry Card", "notes": ["As needed &/or as directed"]}, {"text": "Notify Field", "notes": ["Via call or email"]}, {"text": "Notify Network Vendor", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Log It", "notes": ["Via Softwrench"]}, {"text": "Update Outage Boad", "notes": ["Via Microsoft Lists"]}, {"text": "Coordinate Root Cause Analysis", "notes": ["Via Email Chain"]}]}, {"name": "Resolution", "steps": [{"text": "Notify TOP", "notes": ["when comms are restored - if taken offline request permission to re-enter the grid"]}, {"text": "Notify SC", "notes": ["when comms are restored - if taken offline request permission to re-enter the market"]}, {"text": "Close Metering/Telemetry Card", "notes": ["If one was opened"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": ["Assume site trip if no parties can confirm comms to site"], "icon": "📡", "category": "Site Events", "trigger": "Lost SCADA / communications to a site", "stepCount": 15, "slug": "comms-loss"}, {"id": "Internet Outage", "sheetTitle": "Internet Outage", "phases": [{"name": null, "steps": [{"text": "Confirm it's the ROC's internet", "notes": ["Several PCs, Teams and web pages are all down, not just one SCADA"]}, {"text": "Get back online using backup methods", "notes": ["Move to a laptop, use the backup VPN, a hotspot, or all of the above", "Each site's backup access is in Credentials (GridSec details live there too)", "Log back into all sites and note any you still can't see"]}, {"text": "Check the internet provider's status", "notes": ["Look at the provider's outage page (e.g. Lumen) to see if there's a known outage", "Provider and outage page info are in Credentials"]}, {"text": "Notify Manager, Supervisor, Network Engineer, Reed, Katie & IT", "notes": ["Create a Teams chat with everyone and keep updates there", "Call from the ROC cell phone; IT by phone and email"]}, {"text": "Notify TOP & SC for any site you can't see", "notes": ["Only tell them you've lost visibility", "Use the ROC cell phone"]}, {"text": "Keep good notes", "notes": ["Times, what's down, who you told. These go into Softwrench once you're back"]}, {"text": "Internet restored: log back into all sites", "notes": ["Back on the main network"]}, {"text": "Notify TOP & SC visibility is restored", "notes": ["Only the ones you told you'd lost visibility"]}, {"text": "Notify everyone the internet is back", "notes": ["Post in the Teams chat"]}, {"text": "Log It", "notes": ["Via Softwrench, from your notes"]}]}], "notes": ["For a single site losing internet, use Comms Loss"], "icon": "🌐", "category": "Site Events", "trigger": "Internet is down at the ROC office", "slug": "internet-outage", "stepCount": 10}, {"id": "Bluence Comms Loss", "sheetTitle": "Bluence Comms Loss", "phases": [{"name": "Start", "steps": [{"text": "Identify Issue", "notes": ["Re-Fresh SCADA, Try another IP address, Try another Login"]}, {"text": "Submit support tickets immediately", "notes": ["Opoura, EXUS and Isotrol", "Report the Bluence issue and begin troubleshooting/restoration"]}, {"text": "Call ENEL", "notes": ["Contact ENEL and ask them to confirm whether the ICCP Setpoint data is showing STALE or ACTIVE."]}, {"text": "Call SPP", "notes": ["Contact SPP and ask whether they are also seeing the ICCP Setpoint as STALE or ACTIVE.", "If STALE: Submit a metering/telemetry ticket immediately.", "If ACTIVE: Ask SPP for guidance on how they would like us to proceed while Bluence is unavailable."]}, {"text": "Notify SC", "notes": ["If SPP is not the SC for this site"]}, {"text": "Notify Field", "notes": ["Via call or email"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC"]}, {"text": "Log It", "notes": ["Via Softwrench"]}, {"text": "Update Outage Board", "notes": ["Via Microsoft Lists"]}]}, {"name": "Resolution", "steps": [{"text": "Confirm Bluence is communicating normally", "notes": []}, {"text": "Contact SPP again", "notes": ["Confirm whether the ICCP Setpoint data is STALE or ACTIVE"]}, {"text": "Close Metering/Telemetry ticket", "notes": ["If one was opened"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": ["Bluence is one of two SCADAs used for wind — voltage stays visible on the other, so this is not a full loss of site visibility"], "icon": "📡", "category": "Site Events", "trigger": "Bluence unavailable at a Harbert wind site", "slug": "bluence-comms-loss", "stepCount": 14}, {"id": "Site De-Rated", "sheetTitle": "Site De-Rated", "phases": [{"name": "De-Rate Start", "steps": [{"text": "Identify Name Plate", "notes": ["Via Plant Info"]}, {"text": "Determine if Fully Availble/Derated", "notes": []}, {"text": "Submit De-rate/Outage to QSE", "notes": ["Via portal/form. Call to confirm"]}, {"text": "Notify Owner Contacts", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Update Outage Board", "notes": ["Via Microsoft Lists"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}, {"name": "De-Rate End", "steps": [{"text": "Update/End Outage", "notes": ["Via Portal/Email"]}, {"text": "Notify Owner Contacts", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Update Outage Board", "notes": ["Via Microsoft Lists"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": [], "icon": "📉", "category": "Site Events", "trigger": "Site is operating below full nameplate capacity", "stepCount": 10, "slug": "site-de-rated"}, {"id": "AVR", "sheetTitle": "Site Not in AVR", "phases": [{"name": "Not in AVR", "steps": [{"text": "Notify TOP", "notes": ["Per VAR-002 this is mandatory"]}, {"text": "Return site to AVR immediately", "notes": ["VIA Scada, Onsite team or other means"]}, {"text": "Take Direction From TOP", "notes": ["If AVR cannot be restored — TOP directs until automatic control is regained"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC"]}, {"text": "Update Outage Boad", "notes": ["Via Microsoft Lists"]}, {"text": "Coordinate Root Cause Analysis", "notes": ["Via Email Chain"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}, {"name": "Resolution", "steps": [{"text": "Notify TOP", "notes": ["Request Permission to re-enter Grid"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": [], "icon": "🔌", "category": "Dispatch & Compliance", "trigger": "Site has dropped out of Automatic Voltage Regulation (VAR-002)", "stepCount": 10, "slug": "avr"}, {"id": "Voltage", "sheetTitle": "Voltage Out of Band", "phases": [{"name": "Start", "steps": [{"text": "Notify TOP", "notes": ["Site voltage is outside the required band"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}, {"name": "Resolution", "steps": [{"text": "Notify TOP", "notes": ["If voltage returns in-band within 24 hours"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": [], "icon": "⚡", "category": "Dispatch & Compliance", "trigger": "Site voltage is outside the required band", "stepCount": 4, "slug": "voltage"}, {"id": "Daily Checklist", "sheetTitle": "Daily Checklist", "phases": [{"name": "Start of shift", "steps": [{"text": "Please notify the ROC in the Teams chat that you are on the way.", "notes": []}, {"text": "Clock into work when at the office door (DSPTCH)", "notes": []}, {"text": "Check Dryerase/Outage board", "notes": []}, {"text": "Receive instructions from offgoing operator/teams", "notes": ["Verbally and via Teams chat"]}, {"text": "Log into D1/D2 duty sites SCADA's", "notes": []}, {"text": "Fill out (ROCC1) Operator Log (Onsite)", "notes": ["Via Softwrench"]}, {"text": "Complete Asset Scanning Tool/Upload", "notes": []}]}, {"name": "End of shift", "steps": [{"text": "Leave instructions for oncoming operator in teams/turnover", "notes": ["Verbally and via Teams chat"]}, {"text": "Fillout (ROCC1) Operator Log (Offsite)", "notes": ["Via Softwrench"]}, {"text": "Ensure you log out of all sites directly", "notes": []}, {"text": "Leave the ROCC only after relief is logged into their sites.", "notes": []}, {"text": "Clock out (DSPTCH)", "notes": []}]}], "notes": [], "icon": "✅", "category": "Shift Routine", "trigger": "Start / end of shift routine — resets each shift", "stepCount": 12, "slug": "daily-checklist"}, {"id": "Fire Alarm", "sheetTitle": "Fire Alarm", "phases": [{"name": null, "steps": [{"text": "Recieve Fire alarm from Hiller or other service provider", "notes": []}, {"text": "Notify Field Team/Review Cameras if Available", "notes": ["Via Email, include Field, ROC, Ownership"]}, {"text": "Notify Owner", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Coordinate Response – Confirm False Alarm", "notes": ["Work with field team/cameras to determine real vs. false"]}, {"text": "Notify Alarm Company if False Alarm", "notes": ["So they can call off the fire department if already dispatched"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": [], "icon": "🔥", "category": "Site Events", "trigger": "Fire alarm received from a site", "stepCount": 6, "slug": "fire-alarm"}, {"id": "Units Off", "sheetTitle": "Units Offline", "phases": [{"name": "Solar", "steps": [{"text": "Identify each inverters status Online/Offine/Comms Loss", "notes": []}, {"text": "Locate current Irradiance", "notes": []}, {"text": "Identify if any unit is de-rated", "notes": ["Vs Peers", "Check to see if site is now derated. Move to Site De Rate Playbook"]}, {"text": "Notify Site Team", "notes": []}, {"text": "Notify Owner Contacts", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}, {"name": "Bess", "steps": [{"text": "Identify each inverter/battery status Online/Offline/Comms Loss/Faulted", "notes": []}, {"text": "Identify if any unit is de-rated", "notes": ["Vs Peers", "Check to see if site is now derated. Move to Site De Rate Playbook"]}, {"text": "Notify Site Team", "notes": []}, {"text": "Notify Owner Contacts", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}, {"name": "Wind", "steps": [{"text": "Identify a tripped turbine", "notes": ["Via Scada"]}, {"text": "Reset the turbine", "notes": ["According to, and only if permitted by, the site-specific SOP"]}, {"text": "Notify Site Team", "notes": []}, {"text": "Notify Owner Contacts", "notes": ["Via Email, include Field, ROC, Performance"]}, {"text": "Log It", "notes": ["Via Softwrench & the Turbine Trip Logs"]}]}], "notes": [], "icon": "🔧", "category": "Site Events", "trigger": "One or more inverters / turbines offline (Solar, BESS, or Wind)", "stepCount": 16, "slug": "units-off", "choose": "What kind of site?", "choosePrompt": "What type of site?"}, {"id": "Hail Stow", "sheetTitle": "Hail Stow", "phases": [{"name": null, "steps": [{"text": "Identify Alert: damaging hail", "notes": ["(≥ 1 inch in diameter)"]}, {"text": "Log into NXNavigator", "notes": []}, {"text": "Stow Site", "notes": ["Emergency Stow"]}, {"text": "Notify Site Owner/Field/Scheduling Coordinator", "notes": []}, {"text": "Initiate Auto Tracking once all clear is received", "notes": ["All clear arrives via Indji Watch, text or email"]}, {"text": "Update SC & Ownership Communication Thread", "notes": ["Confirm the site is back to auto tracking"]}, {"text": "Log it", "notes": []}]}], "notes": [], "icon": "🌨️", "category": "Site Events", "trigger": "Damaging hail alert — emergency stow needed", "stepCount": 7, "slug": "hail-stow"}, {"id": "Contact Escalation", "sheetTitle": "Contact Escalation", "choose": "S&B or Wind?", "phases": [{"name": "S&B", "steps": [{"text": "Contact Site Lead", "notes": ["If the site has one — some sites go straight to the Regional Manager", "Wait 10 minutes for an answer before escalating"]}, {"text": "Contact Regional Manager", "notes": ["Wait 10 minutes for an answer before escalating"]}, {"text": "Contact S&B Director", "notes": ["Cole Berman", "Wait 10 minutes for an answer before escalating"]}, {"text": "Contact VP of Maintenance & Reliability", "notes": ["Troy Ryan"]}]}, {"name": "Wind", "steps": [{"text": "Contact Site Lead", "notes": ["If the site has one — some sites go straight to the Site Manager", "Wait 10 minutes for an answer before escalating"]}, {"text": "Contact Site Manager", "notes": ["Wait 10 minutes for an answer before escalating"]}, {"text": "Contact Director of Wind Maintenance", "notes": ["Michael Montes", "Wait 10 minutes for an answer before escalating"]}, {"text": "Contact VP of Maintenance & Reliability", "notes": ["Troy Ryan"]}]}], "notes": ["Work down the list in order — only escalate to the next contact when the one above does not answer"], "icon": "📞", "category": "Comms Escalation", "trigger": "Need to reach plant leadership about a site issue", "stepCount": 8, "slug": "contact-escalation"}, {"id": "Feeder Switching", "sheetTitle": "Feeder Switching", "phases": [{"name": "Prepare", "steps": [{"text": "Receive switching procedures", "notes": []}, {"text": "Ensure proper outage/derate is in place", "notes": []}, {"text": "Follow along with tech", "notes": ["Confirm all steps leading up to start of de-energization have been executed"]}, {"text": "Confirm the field is clear", "notes": []}]}, {"name": "De-energize", "steps": [{"text": "Disable Megapack / Sole Bank in Standby Mode", "notes": []}, {"text": "Open AC breakers / shut down PE inverters", "notes": []}, {"text": "Open feeder / MV breakers", "notes": []}, {"text": "Request permission from TOP to open HV breaker", "notes": ["!Always request permission from the TOP to exit or return to the grid"]}, {"text": "Open HV breaker", "notes": []}]}, {"name": "Re-energize", "steps": [{"text": "Request permission from TOP to close HV breaker", "notes": ["!Always request permission from the TOP to exit or return to the grid"]}, {"text": "Close HV breaker", "notes": []}, {"text": "Close MV / feeder breakers", "notes": ["Allow MVARs to stabilize"]}, {"text": "Close AC breakers / turn on PE inverters", "notes": []}, {"text": "Enable Megapacks / Sole Bank in “BESS On”", "notes": []}, {"text": "Follow along with tech", "notes": ["Confirm all steps leading up to energization are complete"]}]}, {"name": "Close out", "steps": [{"text": "End outage / derate", "notes": []}, {"text": "Notify owner contacts", "notes": ["Via Email, include Field, ROC"]}, {"text": "Log It", "notes": ["Via Softwrench"]}]}], "notes": ["Worked alongside the field tech throughout — the ROC operates remotely while the tech confirms each step on site"], "icon": "🔓", "category": "Site Events", "trigger": "Planned feeder switching, de-energization and return to service", "slug": "feeder-switching", "stepCount": 18}, {"id": "StaySafe", "sheetTitle": "StaySafe Lone Worker", "phases": [{"name": null, "steps": [{"text": "Alarm received via StaySafe", "notes": []}, {"text": "Make a single attempt to reach the tech", "notes": []}, {"text": "Attempt to reach supervisor or a nearby employee", "notes": []}, {"text": "After 10 minutes, contact local emergency authorities", "notes": ["!Request a welfare check — do not wait longer than 10 minutes"]}]}], "notes": ["The 10 minute mark is from the original alarm, not from the last call attempt"], "icon": "🦺", "category": "Safety", "trigger": "StaySafe alarm received for a lone worker", "slug": "staysafe", "stepCount": 4}, {"id": "BESS Oscillation", "sheetTitle": "BESS Oscillation Event", "phases": [{"name": null, "steps": [{"text": "Confirm event timing", "notes": []}, {"text": "Notify QSE and TO immediately", "notes": ["!Operate based on their requests — likely will be a forced outage"]}, {"text": "Determine whether oscillations are ongoing", "notes": []}, {"text": "Review site MW and MVAR response", "notes": []}, {"text": "Verify equipment status", "notes": []}, {"text": "Review alarms and event logs", "notes": []}, {"text": "Notify required stakeholders", "notes": ["Owner, Field, ROC"]}, {"text": "Coordinate with site personnel", "notes": []}, {"text": "Follow applicable operating procedures", "notes": ["Check the binder if unsure"]}, {"text": "Continue monitoring until the system stabilizes", "notes": []}, {"text": "Log It", "notes": ["Via Softwrench. Document the entire event."]}]}], "notes": [], "icon": "📉", "category": "Site Events", "trigger": "BESS site reports an oscillation event", "slug": "bess-oscillation", "stepCount": 11}, {"id": "Log Types", "sheetTitle": "Operator Log Types", "phases": [{"name": "Outages & Derates", "steps": [{"text": "UNPOU — Unplanned Outage", "notes": ["Mechanical, electrical or control system trip, or an operator-initiated trip on a unit alarm. Unit cannot run under forced outage rules."]}, {"text": "PLNOU — Planned Outage", "notes": ["Scheduled well in advance, normally carried in the plant budget."]}, {"text": "MANOU — Maintenance Outage", "notes": ["Close to failure or needing modification, where the unit can run until the following week.", "!If it cannot run that long it is a forced outage (UNPOU), not a maintenance outage"]}, {"text": "UNPDE — Unplanned Derate", "notes": ["Unit can still run, but not at full capacity."]}, {"text": "PLNDE — Planned Derate", "notes": ["Planned deration of an operational unit."]}, {"text": "MANDE — Maintenance Derate", "notes": ["Planned deration tied to maintenance work."]}]}, {"name": "Operational Impact", "steps": [{"text": "COMSC — Communication / SCADA", "notes": ["Loss of comms or SCADA that stops the ROC monitoring equipment on site."]}, {"text": "CURTA — Curtailment", "notes": ["Automatic or manual planned curtailment below maximum production."]}, {"text": "GENIS — General Issue", "notes": ["General issue on site that does not affect generation."]}]}, {"name": "Compliance Reporting", "steps": [{"text": "DRQST — Data Request", "notes": ["Any request for information or data from an external NERC entity."]}, {"text": "ADVRY — Advisory", "notes": ["Operator-to-operator communication, or external NERC communication needing no plant operation."]}, {"text": "PLOPR — Plant Operation", "notes": ["Action on site affecting the functionality of plant equipment."]}, {"text": "OPINST — Operating Instruction", "notes": ["Command from real-time operations personnel to change or preserve the state of a BES element."]}, {"text": "REGEV — Regulatory Event", "notes": ["Any event requiring action to stay in compliance."]}]}, {"name": "Other", "steps": [{"text": "VISIT — Visitor", "notes": ["Any visitor to site, with company, contact, reason and times in and out."]}, {"text": "SAFET — Safety", "notes": ["Hazardous condition preventing personnel performing their duties."]}]}], "notes": ["Reference, not a procedure — nothing here needs ticking off. Same 16 types as the SoftWrench drop-down."], "icon": "📒", "category": "Shift Routine", "trigger": "Choosing the right log type when writing an operator log", "slug": "log-types", "stepCount": 16}];
 
 // Which phase is currently open, keyed by playbook slug. Phases were
 // previously all stacked on one page, which read as a single long list —
@@ -23311,12 +23683,23 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.81';
+const APP_VERSION = 'v5.83';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-27a', v:'v5.83', date:'Dec 27', title:'Operator 1 prep', items:[
+    ['New','Operator 1 prep in ROC Study. Every checklist item with where to learn it, questions to check yourself, and what to show your trainer',null],
+    ['New','Logging and Asset Scan lessons, in ROC Study under Procedures',null],
+    ['Changed','Log types match SoftWrench: added DRQST (Data Request), removed Warranty',null],
+    ['Changed','First calls for a site trip, voltage or AVR, and comms loss are Operator 1 questions now',null],
+    ['Fixed','Picking a ROC Study question from search opens that question again',null]]},
+  {id:'2026-12-26h', v:'v5.82', date:'Dec 26', title:'ROC Study fixes', items:[
+    ['Changed','AVR drops out or MVAR capability drops: our rule is call the TOP right away, every time. NERC allows 30 min',null],
+    ['Fixed','Corrected answers on leading and lagging, solar string voltage, repeat-backs and small sites on distribution',null],
+    ['Fixed','Matching, sorting and pick one questions now work in quizzes and score themselves',null],
+    ['Fixed','Reset progress also clears the review schedule, so the next person starts fresh',null]]},
   {id:'2026-12-26g', v:'v5.81', date:'Dec 26', title:'Log Builder search shortcut', items:[
     ['Fixed','Press / on Log Builder to jump to the template search',null],
     ['Changed','Removed leftover code from the old handoff pages. Every tool works the same',null]]},
@@ -23715,6 +24098,12 @@ function gsIndex() {
     });
   } catch(e) {}
   try {
+    [['Operator 1 prep', 'operator 1 prep checklist new operator onboarding training trainer ojt', () => rocSetFilter('op1')],
+     ['Logging lesson', 'logging lesson softwrench operator log entry sub-log gads breaker trip log type', () => op1Learn('procedures', 'loglesson')],
+     ['Asset Scan lesson', 'asset scan lesson asset scanning tool ast responsibility export upload', () => op1Learn('procedures', 'scanlesson')]
+    ].forEach(x => out.push({ kind:'Study', label:x[0], sub:'ROC Study', text:x[1], go:() => { switchView('roc', null); x[2](); } }));
+  } catch(e) {}
+  try {
     ROC_QUESTIONS.forEach(q => {
       const cat = (ROC_CATEGORIES.find(x=>x.key===q.cat)||{}).label || q.cat;
       out.push({ kind:'Study', label:q.q, sub:cat,
@@ -23818,6 +24207,9 @@ const LOG_TYPES = [
       eg:'Nuisance fire alarms.' },
   ]},
   { group:'Compliance Reporting', items:[
+    { code:'DRQST', name:'Data Request',
+      when:'Any request for information or data from an external NERC entity.',
+      eg:'The TOP asks for a site\u2019s active power output over certain dates and times.' },
     { code:'ADVRY', name:'Advisory',
       when:'Operator-to-operator communication, usually night to day shift. Also communication from external NERC entities that needs no plant operation.',
       eg:'Line maintenance in the area not requiring a shutdown; a comms or software upgrade affecting ROC processes.' },
@@ -23835,9 +24227,6 @@ const LOG_TYPES = [
     { code:'VISIT', name:'Visitor',
       when:'Any visitor to site, logged with company, site contact, reason for visit, and times in and out.',
       eg:'Any third-party visitor.' },
-    { code:'WRNTY', name:'Warranty',
-      when:'Any warranty claim submitted for any equipment.',
-      eg:'Transformer warranty claim submittal.' },
     { code:'SAFET', name:'Safety',
       when:'Any hazardous condition on site that would stop personnel performing their duties.',
       eg:'Inclement weather, nearby wildfire, crop dusting next to site, chemical spray on site.' },
@@ -23943,7 +24332,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <span style="cursor:default;display:inline-flex;padding:4px;margin:-4px;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg></span>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.81</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.83</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
