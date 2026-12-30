@@ -3613,6 +3613,9 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
 .fc-alert-detail{display:none;padding:8px 12px 10px 20px;background:var(--bg3);
   border-left:3px solid var(--border2);font-size:12px;}
 .fc-alert-item.open .fc-alert-detail{display:block;}
+.fc-alert-err{font-size:12px;line-height:1.45;padding:7px 11px;border-radius:6px;background:var(--abg);color:var(--amber);}
+.fc-alert-all{align-self:flex-start;background:none;border:0;padding:6px 2px;font:600 12px var(--f);color:var(--blue);cursor:pointer;}
+.fc-alert-all:hover{text-decoration:underline;}
 .fc-alert-row{padding:5px 0;border-bottom:1px solid var(--border);}
 .fc-alert-row:last-of-type{border-bottom:0;}
 .fc-alert-sev{font-family:var(--m);font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;
@@ -6994,7 +6997,7 @@ async function smInit(){
   try { const p = hfcInit(); if (p && p.then) p.then(smRefresh); } catch(e) {}
   try { const p = alertInit(); if (p && p.then) p.then(smRefresh); } catch(e) {}
   // While the map is on screen: readings when they pass 10 min old (same rule as
-  // Home), NWS alerts when they pass 30, radar every 10 min (RainViewer's own
+  // Home), NWS alerts when they pass 10, radar every 10 min (RainViewer's own
   // cadence). Nothing runs while the map is not showing.
   if (!window.__smTick) { window.__smTick = setInterval(smTick, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) smTick(); }); }
 }
@@ -10475,90 +10478,138 @@ function fcTab(m, btn) {
 // each site's forecast zone and keep it forever (coordinates do not move),
 // then fetch alerts by state — a handful of calls covers the whole fleet
 // however many sites there are.
-const ALERT_ZONE_KEY = 'nwsZones_v1', ALERT_KEY = 'nwsAlerts_v1', ALERT_TTL = 30 * 60 * 1000;
-let alertData = null;
+const ALERT_ZONE_KEY = 'nwsZones_v1', ALERT_KEY = 'nwsAlerts_v1', ALERT_TTL = 10 * 60 * 1000;
+let alertData = null, alertAt = 0, alertErr = false, alertAll = false, alertJob = null;
 
 function alertZones(){ try { return JSON.parse(localStorage.getItem(ALERT_ZONE_KEY) || '{}'); } catch(e){ return {}; } }
 function alertSaveZones(z){ try { localStorage.setItem(ALERT_ZONE_KEY, JSON.stringify(z)); } catch(e){} }
 
-// One-off per browser, and only for sites not already resolved.
+const alertGet = u => fetch(u, { signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
+
+// One-off per browser. v:2 marks entries that carry the fire weather zone. A
+// lookup that fails is not saved, so it is tried again next check.
 async function alertResolveZones(sites){
   const z = alertZones();
-  const todo = sites.filter(s => !z[s.id]);
+  const todo = sites.filter(s => !z[s.id] || z[s.id].v !== 2);
+  let failed = 0;
   for (const s of todo) {
     try {
-      const r = await fetch(`https://api.weather.gov/points/${s.lat.toFixed(4)},${s.lng.toFixed(4)}`);
-      if (!r.ok) { z[s.id] = { zone: null, state: null }; continue; }   // outside the US, e.g. Ontario
-      const j = await r.json();
-      const p = j.properties || {};
+      const r = await alertGet(`https://api.weather.gov/points/${s.lat.toFixed(4)},${s.lng.toFixed(4)}`);
+      if (r.status === 404) { z[s.id] = { v: 2, zone: null, state: null }; alertSaveZones(z); continue; }   // outside the US, e.g. Ontario
+      if (!r.ok) throw new Error('NWS ' + r.status);
+      const p = (await r.json()).properties || {};
       z[s.id] = {
-        lat: s.lat, lng: s.lng,
+        v: 2, lat: s.lat, lng: s.lng,
         zone:  (p.forecastZone || '').split('/').pop() || null,
         county:(p.county || '').split('/').pop() || null,
+        fire:  (p.fireWeatherZone || '').split('/').pop() || null,
         state: (p.relativeLocation && p.relativeLocation.properties
                 && p.relativeLocation.properties.state) || null };
-    } catch(e) { z[s.id] = { zone: null, state: null }; }
+      alertSaveZones(z);
+      await new Promise(d => setTimeout(d, 150));
+    } catch(e) { if (++failed >= 3) break; }   // NWS is down or busy: stop asking
   }
-  if (todo.length) alertSaveZones(z);
-  return z;
+  // still missing after this pass? Then some sites are not being checked.
+  return { z, missing: sites.some(s => !z[s.id] || z[s.id].v !== 2) };
 }
 
-async function alertFetch(){
+async function alertFetchNow(){
   const sites = fcSites();
-  const z = await alertResolveZones(sites);
-  const states = [...new Set(Object.values(z).map(v => v && v.state).filter(Boolean))];
-  if (!states.length) { alertData = {}; return; }
-  const byZone = {};
+  if (!sites.length) return;
+  alertStore({ tryAt: Date.now() });          // other tabs see this and don't ask too
+  const { z, missing } = await alertResolveZones(sites);
+  const states = [...new Set(sites.map(s => z[s.id] && z[s.id].state).filter(Boolean))];
+  const byZone = {}, byFire = {}, down = new Set();
   // one call per state, not per site
   for (const st of states) {
     try {
-      const r = await fetch(`https://api.weather.gov/alerts/active?area=${st}`);
-      if (!r.ok) continue;
+      const r = await alertGet(`https://api.weather.gov/alerts/active?area=${st}`);
+      if (!r.ok) throw new Error('NWS ' + r.status);
       const j = await r.json();
       (j.features || []).forEach(f => {
-        const p = f.properties || {};
+        const p = f.properties || {}, fireEv = /red flag|fire weather/i.test(p.event || '');
+        const hit = { event: p.event, severity: p.severity, ends: p.ends || p.expires,
+                      headline: p.headline || '', url: (f.id || ''), area: p.areaDesc || '' };
         (p.affectedZones || []).forEach(zu => {
           const id = zu.split('/').pop();
-          (byZone[id] = byZone[id] || []).push({
-            event: p.event, severity: p.severity, ends: p.ends || p.expires,
-            headline: p.headline || '', url: (f.id || ''), area: p.areaDesc || '' });
+          // Fire zones reuse the same codes as forecast zones for different
+          // places, so they are matched on their own.
+          const box = fireEv || zu.includes('/fire/') ? byFire : byZone;
+          (box[id] = box[id] || []).push(hit);
         });
       });
-    } catch(e) {}
+    } catch(e) { down.add(st); }
   }
-  alertData = {};
+  const old = alertData || {}, next = {};
+  const rank = { Extreme:0, Severe:1, Moderate:2, Minor:3, Unknown:4 };
   sites.forEach(s => {
-    const zz = z[s.id]; if (!zz) return;
-    const hits = [...(byZone[zz.zone] || []), ...(byZone[zz.county] || [])];
-    if (hits.length) {
-      // sites share zone objects, so copy before tagging with coordinates
-      for (let i = 0; i < hits.length; i++) hits[i] = { ...hits[i], lat: s.lat, lng: s.lng };
-      // worst first, so the strip leads with what matters
-      const rank = { Extreme:0, Severe:1, Moderate:2, Minor:3, Unknown:4 };
-      hits.sort((a,b) => (rank[a.severity] ?? 9) - (rank[b.severity] ?? 9));
-      alertData[s.id] = hits;
-    }
+    const zz = z[s.id];
+    if (!zz || down.has(zz.state)) { if (old[s.id]) next[s.id] = old[s.id]; return; }   // couldn't check: keep what we had
+    // same alert can match by zone and county, so list it once
+    const hits = [...new Set([...(byZone[zz.zone] || []), ...(byZone[zz.county] || []), ...(byFire[zz.fire] || [])])]
+      .map(h => ({ ...h, lat: s.lat, lng: s.lng }));
+    // worst first, so the strip leads with what matters
+    hits.sort((a,b) => (rank[a.severity] ?? 9) - (rank[b.severity] ?? 9));
+    if (hits.length) next[s.id] = hits;
   });
-  try { localStorage.setItem(ALERT_KEY, JSON.stringify({ at: Date.now(), data: alertData })); } catch(e){}
+  alertData = next;
+  alertErr = missing || down.size > 0;
+  if (!alertErr) alertAt = Date.now();
+  alertStore({ at: alertAt, err: alertErr, data: alertData });
 }
+// one check at a time, whoever asks
+function alertFetch(){ return alertJob || (alertJob = alertFetchNow().finally(() => { alertJob = null; alertRender(); })); }
 
+function alertLoad(){ try { return JSON.parse(localStorage.getItem(ALERT_KEY) || 'null'); } catch(e){ return null; } }
+function alertStore(o){ try { localStorage.setItem(ALERT_KEY, JSON.stringify({ ...(alertLoad() || {}), ...o })); } catch(e){} }
+
+// Runs on open, then every minute. Only asks NWS when the last try, by any tab
+// on this computer, is 10 minutes old.
 async function alertInit(){
+  if (!window.__alertTick) {
+    window.__alertTick = setInterval(() => { if (!document.hidden) alertInit(); }, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) alertInit(); });
+  }
   try {
-    const cached = JSON.parse(localStorage.getItem(ALERT_KEY) || 'null');
-    if (cached && cached.data) { alertData = cached.data; alertRender(); }
-    if (!cached || (Date.now() - cached.at) > ALERT_TTL) { await alertFetch(); alertRender(); }
+    if (alertJob) return await alertJob;
+    const c = alertLoad();
+    if (c && c.data) { alertData = c.data; alertAt = c.at || 0; alertErr = !!c.err; }
+    alertRender();
+    if (!c || Date.now() - (c.tryAt || c.at || 0) >= ALERT_TTL) await alertFetch();
   } catch(e) {}
 }
 
+// Which advisories sit behind "Show all" on Home and Weather. Same for everyone.
+// Severe and Extreme always show, and so does any type not named here.
+const ALERT_TUCK = /air quality|air stagnation|dense fog|special weather statement|hydrologic outlook|hazardous weather outlook|short term forecast/i;
+function alertMain(a){ return /^(extreme|severe)$/i.test(a.severity || '') || !ALERT_TUCK.test(a.event || ''); }
+function alertShowAll(){ alertAll = !alertAll; alertRender(); }
+
 function alertRender(){
   document.querySelectorAll('.fc-alert-strip').forEach(el => {
-    const ids = Object.keys(alertData || {});
-    if (!ids.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
+    const every = alertData || {}, seen = {};
+    let tucked = 0;
+    Object.keys(every).forEach(id => {
+      const main = every[id].filter(alertMain);
+      tucked += every[id].length - main.length;
+      const l = alertAll ? every[id] : main;
+      if (l.length) seen[id] = l;
+    });
+    const ids = Object.keys(seen);
+    if (!ids.length && !tucked && !alertErr) { el.style.display = 'none'; el.innerHTML = ''; return; }
     el.style.display = '';
+    const open = new Set([...el.querySelectorAll('.fc-alert-item.open')].map(x => x.dataset.id));
+    const mins = alertAt ? Math.floor((Date.now() - alertAt) / 60000) : null;
+    const when = alertAt ? new Date(alertAt).toLocaleString([], { ...(mins >= 720 ? { month:'numeric', day:'numeric' } : {}), hour:'2-digit', minute:'2-digit', hour12:false }) : '';
+    const warn = !alertErr ? '' : '<div class="fc-alert-err">' + (!when ? 'Couldn\u2019t check every site with NWS. Alerts may be missing.'
+      : 'Couldn\u2019t reach NWS. Last full check was ' + when + ', so alerts may be missing or out of date.') + '</div>';
+    const foot = tucked ? '<button class="fc-alert-all" aria-expanded="' + alertAll + '" onclick="alertShowAll()">'
+      + (alertAll ? 'Show less' : 'Show all (' + tucked + ' more)') + '</button>' : '';
     const head = '<div class="fc-alert-head"><span>\u26A0\uFE0F Active advisories</span>'
-      + '<span class="fc-alert-n">' + ids.length + ' site' + (ids.length === 1 ? '' : 's') + '</span></div>';
-    el.innerHTML = head + ids.map(id => {
-      const list = alertData[id];
+      + '<span class="fc-alert-n">' + (ids.length ? ids.length + ' site' + (ids.length === 1 ? '' : 's') : '')
+      + (mins === null || alertErr ? '' : (ids.length ? ' \u00b7 ' : '') + (mins < 1 ? 'just checked' : mins + ' min ago')) + '</span></div>';
+    el.innerHTML = head + warn + ids.map(id => {
+      const list = seen[id];
       const a = list[0];
       const sev = (a.severity || '').toLowerCase();
       const cls = sev === 'extreme' ? 'ex' : sev === 'severe' ? 'sv' : 'mn';
@@ -10576,7 +10627,7 @@ function alertRender(){
           + (x.area ? `<div class="fc-alert-area">${esc(x.area)}</div>` : '')
           + '</div>';
       }).join('');
-      return `<div class="fc-alert-item">`
+      return `<div class="fc-alert-item${open.has(id) ? ' open' : ''}" data-id="${esc(id)}">`
         + `<div class="fc-alert ${cls}" onclick="alertToggle(this)">`
         + `<span class="fc-alert-site">${esc(id)}</span>`
         + `<span class="fc-alert-ev">${esc(a.event)}</span>` + extra
@@ -10584,17 +10635,17 @@ function alertRender(){
         + (a.lat != null
             ? `<a class="fc-alert-nws" href="https://forecast.weather.gov/MapClick.php?lat=${a.lat}&lon=${a.lng}" target="_blank" rel="noopener" onclick="event.stopPropagation()">NWS \u2197</a>`
             : '')
-        + `<span class="fc-alert-caret">details \u25B8</span></div>`
+        + `<span class="fc-alert-caret">details ${open.has(id) ? '\u25BE' : '\u25B8'}</span></div>`
         + `<div class="fc-alert-detail">${rows}`
         + (a.lat != null
             ? `<a class="fc-alert-link" href="https://forecast.weather.gov/MapClick.php?lat=${a.lat}&lon=${a.lng}" target="_blank" rel="noopener">NWS forecast &amp; hazards for ${esc(id)} \u2197</a>`
             : '')
         + `</div></div>`;
-    }).join('');
+    }).join('') + foot;
   });
   document.querySelectorAll('.fc-cell').forEach(cell => {
     const id = cell.querySelector('.fc-id')?.textContent;
-    cell.classList.toggle('fc-alerted', !!(alertData && alertData[id]));
+    cell.classList.toggle('fc-alerted', !!(alertData && alertData[id] && alertData[id].some(alertMain)));
   });
 }
 
@@ -23859,12 +23910,17 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.86';
+const APP_VERSION = 'v5.87';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-30a', v:'v5.87', date:'Dec 30', title:'Active advisories you can trust', items:[
+    ['Fixed','Advisories check NWS every 10 minutes while the Hub is on screen, and show how long ago that was',null],
+    ['Fixed','If NWS can\u2019t be reached, it says so instead of looking clear',null],
+    ['Fixed','Red Flag Warnings and Fire Weather Watches match each site\u2019s fire zone now',null],
+    ['Changed','Air quality, fog and general statements sit behind Show all. Anything Severe or Extreme always shows',null]]},
   {id:'2026-12-29a', v:'v5.86', date:'Dec 29', title:'One less click on Asset Scan', items:[
     ['Changed','Export no longer asks if the saved name is you. It still warns you if the date or shift looks wrong',null]]},
   {id:'2026-12-27c', v:'v5.85', date:'Dec 27', title:'One button on Operator 1 prep', items:[
@@ -24516,7 +24572,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <span style="cursor:default;display:inline-flex;padding:4px;margin:-4px;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg></span>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.86</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.87</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
