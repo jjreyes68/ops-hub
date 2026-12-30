@@ -217,6 +217,10 @@ body.dark .nav-tz-key{color:var(--text2);}
 .nav-tz-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);margin-right:1px;flex-shrink:0;}
 @media(max-width:1440px){.nav-tz-item.hide-md{display:none;}}
 @media(max-width:700px){.nav-tz-bar{display:none;}}
+/* keep the whole top bar on screen on smaller laptops and split windows */
+@media(min-width:769px) and (max-width:1360px){.nav .nav-tab{padding:6px 8px;}}
+@media(max-width:1270px){.nav-tz-item:not(.local){display:none;}}
+@media(max-width:1060px){.nav-tz-bar{display:none;}}
 
 /* ── MOBILE NAVIGATION ───────────────────────────────────────────────────────── */
 .mobile-menu-btn{display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:6px;border:1px solid var(--border);background:var(--bg2);cursor:pointer;flex-shrink:0;margin-right:8px;}
@@ -244,7 +248,7 @@ body.dark .nav-tz-key{color:var(--text2);}
 .nav-dropdown-item:hover{background:var(--bg3);color:var(--text);}
 .nav-dropdown-item.active{background:var(--bg3);color:var(--text);font-weight:600;}
 
-@media(max-width:768px){
+@media(max-width:960px){
   .mobile-menu-btn{display:flex;}
   .nav .nav-tab:not(.mobile-menu-btn){display:none;}
   .nav-spacer{display:none;}
@@ -1659,14 +1663,16 @@ body.dark .nerc-study-container{
 .op1-g{font-size:13px;font-weight:700;color:var(--text);margin:20px 0 6px;}
 .op1-list{border:1px solid var(--border);border-radius:var(--r);background:var(--bg2);overflow:hidden;}
 .op1-i + .op1-i{border-top:1px solid var(--border);}
-.op1-i summary{display:flex;align-items:center;gap:11px;padding:11px 14px;cursor:pointer;list-style:none;}
-.op1-i summary::-webkit-details-marker{display:none;}
-.op1-i summary:hover .op1-t{color:var(--blue);}
-.op1-i summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;}
+.op1-row{display:flex;align-items:stretch;}
+.op1-ck{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:11px 6px 11px 14px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;}
+.op1-ck:hover .op1-dot:not(.on){border-color:var(--green);background:var(--gbg);}
+.op1-ck[aria-checked=true] .op1-t{color:var(--text3);}
+.op1-ck:focus-visible,.op1-more:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;}
+.op1-more{flex-shrink:0;padding:0 14px;border:0;background:none;font:12.5px var(--f);color:var(--text3);cursor:pointer;}
+.op1-more:hover,.op1-more[aria-expanded=true]{color:var(--blue);}
 .op1-dot{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;font-size:11px;font-weight:700;line-height:14px;text-align:center;color:#fff;}
 .op1-dot.on{background:var(--green);border-color:var(--green);}
 .op1-t{font-size:14px;color:var(--text);}
-.op1-n{margin-left:auto;font-size:12px;color:var(--text3);white-space:nowrap;}
 .op1-b{padding:2px 14px 14px 42px;}
 .op1-r{display:flex;gap:12px;padding:5px 0;font-size:13.5px;color:var(--text2);line-height:1.5;}
 .op1-r > b{width:126px;flex-shrink:0;font-weight:400;color:var(--text3);}
@@ -1674,7 +1680,6 @@ body.dark .nerc-study-container{
 .op1-r em{font-style:normal;font-size:12.5px;color:var(--text3);}
 .op1-a{font:inherit;padding:0;border:0;background:none;color:var(--blue);cursor:pointer;text-align:left;}
 .op1-a:hover{text-decoration:underline;}
-.op1-mark{margin-top:8px;}
 .rs-head .act .tbtn{padding:7px 14px;font-size:13px;}
 .ot1-card{border:1px solid var(--border);border-radius:var(--r);background:var(--bg2);padding:18px;margin-top:14px;max-width:780px;}
 .ot1-n{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px;max-width:780px;}
@@ -1687,8 +1692,6 @@ body.dark .nerc-study-container{
 .ot1-c i{width:15px;height:15px;margin-top:2px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;}
 .ot1-c:hover{border-color:var(--blue);} .ot1-c.on{border-color:var(--blue);background:var(--bbg);} .ot1-c.on i{border:5px solid var(--blue);}
 .ot1-f{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;} .ot1-f .tbtn{padding:7px 14px;font-size:13px;} .ot1-f .tbtn:disabled{opacity:.4;cursor:default;}
-.ot1-s{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:14px;padding:16px 18px;border-radius:var(--r);} .ot1-s.ok{background:var(--gbg);} .ot1-s.no{background:var(--abg);}
-.ot1-s b{display:block;font-size:19px;color:var(--text);} .ot1-s span{font-size:12.5px;color:var(--text2);}
 .ot1-w{padding:13px 15px;font-size:13.5px;} .ot1-w + .ot1-w{border-top:1px solid var(--border);} .ot1-w > b{display:block;margin:5px 0 3px;font-weight:600;color:var(--text);line-height:1.45;}
 .ot1-w p{margin:3px 0 0;color:var(--text2);line-height:1.5;} .ot1-w p.r{color:var(--green);}
 .lg-p{font-size:13px;color:var(--text2);line-height:1.55;margin:14px 0 0;} .lg-p b,.lg-ul b,.lg-say b{color:var(--text);}
@@ -4453,6 +4456,7 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
   </div>
 
   <div class="nav-spacer"></div>
+  <button type="button" id="gs-btn" class="scx-btn" onclick="gsOpen()" title="Search everything (press k)" aria-label="Search everything"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
   <button type="button" id="scx-btn" class="scx-btn" onclick="scxToggle()" title="Site cards (press c)" aria-label="Site cards" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h4M15 10h2M15 14h2"/></svg></button>
   <div id="nav-timer" class="nav-timer" style="display:none;" onclick="ntToggle(event)"></div>
   <div id="nt-pop" class="nt-pop" style="display:none;"></div>
@@ -13121,6 +13125,8 @@ function dmInit() {
 }
 
 function toggleMobileMenu() {
+  // sit under the top bar, wherever a banner has pushed it
+  { const d = document.getElementById('mobile-nav-drawer'), n = document.querySelector('.nav'); if (d && n) { d.style.top = n.getBoundingClientRect().bottom + 'px'; d.style.maxHeight = 'calc(100vh - ' + n.getBoundingClientRect().bottom + 'px)'; d.style.overflowY = 'auto'; } }
   const btn = document.getElementById('mobile-menu-btn');
   const drawer = document.getElementById('mobile-nav-drawer');
   btn.classList.toggle('open');
@@ -18576,7 +18582,13 @@ function op1Count(){ const m = op1Marks(), it = op1Items(); return { r: it.filte
 function op1Toggle(id){
   const m = op1Marks(); if (m[id]) delete m[id]; else m[id] = 1;
   safeLocalSet('roc_op1_ready', JSON.stringify(m)); rsShell();
-  const b = document.querySelector('[data-op1="' + id + '"] .op1-mark'); if (b) b.focus({ preventScroll: true });
+  const b = document.querySelector('[data-op1="' + id + '"] .op1-ck'); if (b) b.focus({ preventScroll: true });
+}
+// How to learn it, tucked behind Details. One open at a time so the list stays short.
+function op1More(id){
+  op1Open = op1Open[id] ? {} : { [id]: true };
+  document.querySelectorAll('#op1-page .op1-i').forEach(el => { const o = !!op1Open[el.dataset.op1];
+    el.querySelector('.op1-b').hidden = !o; const b = el.querySelector('.op1-more'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Close' : 'Details'; });
 }
 function op1Go(id, n){ const x = op1Items().find(i => i.id === id); if (x && x.learn[n]) x.learn[n][1](); }
 function op1Check(id){ const x = op1Items().find(i => i.id === id); if (x) rocStartDrill({ kind:'ids', value:x.q, title:x.t, every:true }); }
@@ -18599,7 +18611,7 @@ function op1Render(head){
   const box = document.getElementById('op1-page'); if (!box) return;
   if (op1View !== 'list') { op1TestRender(head, box); return; }
   const m = op1Marks(), c = op1Count(), going = op1TLoad();
-  head.innerHTML = '<div><div class="ey">NEW OPERATORS</div><h1>Operator 1 prep</h1><p>The Operator 1 checklist, plus the first calls. Learn it here, then show your trainer at the desk.</p></div>'
+  head.innerHTML = '<div><div class="ey">NEW OPERATORS</div><h1>Operator 1 prep</h1><p>The Operator 1 checklist, plus the first calls. Check off what you\u2019re ready to show your trainer. Details has where to learn it.</p></div>'
     + '<div class="act">'
     + (op1Res ? '<button class="tbtn" onclick="op1Show(\'result\')">Last result</button>' : '')
     + '<button class="btn-p" onclick="op1Show(\'intro\')">' + (going ? 'Continue the test' : 'Take the test') + '</button></div>'
@@ -18607,24 +18619,24 @@ function op1Render(head){
     + '<span><b class="g">' + c.r + '</b> of ' + c.n + ' ready to show \u00b7 your own marks on this computer, not a sign-off</span></div>';
   box.innerHTML = OP1.map(g => '<h2 class="op1-g">' + esc(g[0]) + '</h2><div class="op1-list">' + g[1].map(x => {
       const k = rsCounts(ROC_QUESTIONS.filter(q => x.q.includes(q.id))), on = !!m[x.id];
-      return '<details class="op1-i" data-op1="' + x.id + '"' + (op1Open[x.id] ? ' open' : '') + ' ontoggle="op1Open[\'' + x.id + '\']=this.open">'
-        + '<summary><span class="op1-dot' + (on ? ' on' : '') + '">' + (on ? '\u2713' : '') + '</span><span class="op1-t">' + esc(x.t) + '</span><span class="op1-n">' + (on ? 'Ready to show' : k.g ? k.g + '/' + k.n + ' got it' : '') + '</span></summary>'
-        + '<div class="op1-b">'
+      const o = !!op1Open[x.id];
+      return '<div class="op1-i" data-op1="' + x.id + '"><div class="op1-row">'
+        + '<button class="op1-ck" role="checkbox" aria-checked="' + on + '" onclick="op1Toggle(\'' + x.id + '\')"><span class="op1-dot' + (on ? ' on' : '') + '">' + (on ? '\u2713' : '') + '</span><span class="op1-t">' + esc(x.t) + '</span></button>'
+        + '<button class="op1-more" aria-expanded="' + o + '" aria-label="Details for ' + esc(x.t) + '" onclick="op1More(\'' + x.id + '\')">' + (o ? 'Close' : 'Details') + '</button></div>'
+        + '<div class="op1-b"' + (o ? '' : ' hidden') + '>'
         + '<div class="op1-r"><b>Learn it</b><span>' + x.learn.map((l, n) => '<button class="op1-a" onclick="op1Go(\'' + x.id + '\',' + n + ')">' + esc(l[0]) + ' \u203a</button>').join('') + '</span></div>'
         + '<div class="op1-r"><b>Check yourself</b><span><button class="op1-a" onclick="op1Check(\'' + x.id + '\')">' + k.n + (k.n === 1 ? ' question' : ' questions') + ' \u203a</button>'
         + (k.g + k.r + k.m ? '<em>' + [k.g && k.g + ' got it', k.r && k.r + ' review', k.m && k.m + ' missed'].filter(Boolean).join(' \u00b7 ') + '</em>' : '') + '</span></div>'
         + '<div class="op1-r"><b>Show your trainer</b><span>' + esc(x.show) + '</span></div>'
-        + '<button class="tbtn op1-mark' + (on ? ' active-btn' : '') + '" aria-pressed="' + on + '" onclick="op1Toggle(\'' + x.id + '\')">' + (on ? '\u2713 Ready to show' : 'Mark ready to show') + '</button>'
-        + '</div></details>';
+        + '</div></div>';
     }).join('') + '</div>').join('');
 }
 
 // ── Operator 1 test ────────────────────────────────────────────────────
-// Same 25 questions for everyone; choices shuffle. 20 right to pass, and every
-// must-pass question right. Nothing is recorded: answers in progress stay in this
+// Same 25 questions for everyone; choices shuffle. No pass mark: it shows a new
+// operator and their trainer where they are. Nothing is recorded: answers in progress stay in this
 // browser until it's finished, the result only on screen. Sign-off is in person.
-// [checklist item, question, choices (first one is right), why, must pass]
-const OP1_PASS = 20;
+// [checklist item, question, choices (first one is right), why, 1 = go over this first]
 const OP1_TEST = [
   ['roles', 'You have two minutes to check a site. Which three things tell you it is in good shape?',
     ['AVR and voltage, following ADS or AGC, and fully available', 'Weather, alarms and who is on site', 'MW output, irradiance and breaker status', 'Outage Board, turnover notes and open logs'],
@@ -18703,7 +18715,6 @@ const OP1_TEST = [
     'Rule out our side first. Then ask the TOP and the SC if they still see the site, because frozen data can also be a trip. A site that lost comms usually can\u2019t send an alarm.']
 ];
 let op1View = 'list', op1T = null, op1Res = null;   // op1T = test in progress: { o: choice order per question, p: picks, i: current }
-const op1Must = () => OP1_TEST.filter(t => t[4]).length;
 function op1TLoad(){
   try { const t = JSON.parse(localStorage.getItem('roc_op1_test') || 'null');
     if (t && Array.isArray(t.o) && t.o.length === OP1_TEST.length && Array.isArray(t.p) && t.p.length === OP1_TEST.length
@@ -18731,13 +18742,13 @@ function op1TFinish(){
   if (!op1T) return;
   const miss = op1T.p.findIndex(x => x == null); if (miss >= 0) { op1TGo(miss); return; }
   const wrong = OP1_TEST.map((t, n) => ({ n, k: op1T.p[n] })).filter(x => x.k !== 0);
-  const must = wrong.filter(x => OP1_TEST[x.n][4]).length, right = OP1_TEST.length - wrong.length;
-  op1Res = { right, wrong, must, pass: right >= OP1_PASS && !must, at: Date.now() };
+  wrong.sort((a, b) => (OP1_TEST[b.n][4] || 0) - (OP1_TEST[a.n][4] || 0) || a.n - b.n);   // the ones that matter most first
+  op1Res = { right: OP1_TEST.length - wrong.length, wrong, at: Date.now() };
   op1TClear(); op1Show('result');
 }
 // Opens the checklist item behind a missed question.
 function op1Review(id){
-  op1Open[id] = true; op1Show('list');
+  op1Open = { [id]: true }; op1Show('list');
   const el = document.querySelector('[data-op1="' + id + '"]');
   if (el) { window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 90) }); el.classList.add('std-flash'); setTimeout(() => el.classList.remove('std-flash'), 2200); }
 }
@@ -18754,15 +18765,15 @@ function op1TNav(){
 }
 function op1TestRender(head, box){
   const back = '<button class="tbtn" onclick="op1Show(\'list\')">Back to prep</button>', N = OP1_TEST.length;
-  const tag = '<span class="ot1-m">Must pass</span>';
+  const tag = '<span class="ot1-m">Go over this first</span>';
   if (op1View === 'test' && !op1T) op1T = op1TLoad();
   if ((op1View === 'test' && !op1T) || (op1View === 'result' && !op1Res)) op1View = 'intro';
   if (op1View === 'intro') {
     const t = op1TLoad();
     head.innerHTML = op1TTitle('OPERATOR 1', 'Operator 1 test', N + ' questions, the same for everyone', back);
-    box.innerHTML = '<div class="ot1-card"><ul class="lg-ul" style="margin-top:0;"><li><b>To pass:</b> ' + OP1_PASS + ' of ' + N + ' right, and all ' + op1Must() + ' marked ' + tag + ' have to be right.</li>'
-      + '<li><b>Take it without looking things up.</b> You see how you did at the end.</li><li><b>Got interrupted?</b> Your answers are saved on this computer until you finish.</li>'
-      + '<li><b>Retakes:</b> same day is fine.</li></ul><div class="ot1-f">'
+    box.innerHTML = '<div class="ot1-card"><ul class="lg-ul" style="margin-top:0;"><li><b>This is to see where you are.</b> It shows you and your trainer what you know and what to go over.</li>'
+      + '<li><b>Take it without looking things up.</b> You see your answers at the end.</li><li><b>Got interrupted?</b> Your answers are saved on this computer until you finish.</li>'
+      + '<li><b>Take it again anytime.</b></li></ul><div class="ot1-f">'
       + (t ? '<button class="btn-p" onclick="op1TResume()">Continue, ' + t.p.filter(x => x != null).length + ' of ' + N + ' answered</button><button class="tbtn" onclick="op1TStart()">Start over</button>' : '<button class="btn-p" onclick="op1TStart()">Start the test</button>') + '</div></div>';
     return;
   }
@@ -18770,22 +18781,18 @@ function op1TestRender(head, box){
     const i = op1T.i, t = OP1_TEST[i], item = op1Items().find(x => x.id === t[0]);
     head.innerHTML = op1TTitle('OPERATOR 1', 'Operator 1 test', '', '<button class="tbtn" onclick="op1Show(\'list\')">Save and exit</button>') + '<div class="rs-prog" id="ot1-prog" style="flex-basis:100%"></div>';
     box.innerHTML = '<div class="ot1-n" aria-label="Questions">' + OP1_TEST.map((_, n) => '<button class="' + (n === i ? 'cur ' : '') + (op1T.p[n] != null ? 'done' : '') + '"' + (n === i ? ' aria-current="true"' : '') + ' aria-label="Question ' + (n + 1) + (op1T.p[n] != null ? ', answered' : '') + '" onclick="op1TGo(' + n + ')">' + (n + 1) + '</button>').join('') + '</div>'
-      + '<div class="ot1-card"><div class="ot1-k">Question ' + (i + 1) + ' of ' + N + ' \u00b7 ' + esc(item ? item.t : '') + (t[4] ? tag : '') + '</div>'
+      + '<div class="ot1-card"><div class="ot1-k">Question ' + (i + 1) + ' of ' + N + ' \u00b7 ' + esc(item ? item.t : '') + '</div>'
       + '<div class="ot1-q" id="ot1-q" tabindex="-1">' + t[1] + '</div><div role="radiogroup" aria-labelledby="ot1-q">'
       + op1T.o[i].map(k => '<button class="ot1-c' + (op1T.p[i] === k ? ' on' : '') + '" role="radio" aria-checked="' + (op1T.p[i] === k) + '" data-k="' + k + '" onclick="op1TPick(' + k + ')"><i></i><span>' + t[2][k] + '</span></button>').join('')
       + '</div><div class="ot1-f" id="ot1-nav"></div></div>';
     op1THead(); op1TNav(); return;
   }
   const R = op1Res, when = new Date(R.at).toLocaleString('en-US', { timeZone:'America/Phoenix', month:'short', day:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit', hour12:false });
-  const need = R.pass ? 'Show this screen to your trainer, then do the desk checkout.'
-    : [R.right < OP1_PASS ? 'You need ' + OP1_PASS + ' right.' : '', R.must ? 'You missed ' + R.must + ' of the must-pass questions.' : '', 'Go back over the items below, then retake it.'].filter(Boolean).join(' ');
-  head.innerHTML = op1TTitle('OPERATOR 1 TEST', R.pass ? 'Passed' : 'Not yet', need, back + '<button class="' + (R.pass ? 'tbtn' : 'btn-p') + '" onclick="op1TStart()">Retake the test</button>');
-  // A miss shows the right answer only once they have passed, so a same-day retake still means something.
-  box.innerHTML = '<div class="ot1-s ' + (R.pass ? 'ok' : 'no') + '"><div><b>' + R.right + ' of ' + N + '</b><span>right</span></div><div><b>' + (op1Must() - R.must) + ' of ' + op1Must() + '</b><span>must pass</span></div><div><b>' + when + '</b><span>Arizona time</span></div></div>'
-    + (R.wrong.length ? '<h2 class="op1-g">' + (R.pass ? 'What you missed' : 'Go back over these') + '</h2><div class="op1-list">' + R.wrong.map(w => { const t = OP1_TEST[w.n], it = op1Items().find(x => x.id === t[0]);
+  head.innerHTML = op1TTitle('OPERATOR 1 TEST', R.right + ' of ' + N + ' right', R.wrong.length ? 'Go over the ones below with your trainer.' : 'You got every one. Show your trainer.', back + '<button class="tbtn" onclick="op1TStart()">Take it again</button>');
+  box.innerHTML = (R.wrong.length ? '<h2 class="op1-g">What to go over</h2><div class="op1-list">' + R.wrong.map(w => { const t = OP1_TEST[w.n], it = op1Items().find(x => x.id === t[0]);
         return '<div class="ot1-w"><div class="ot1-k"><button class="op1-a" onclick="op1Review(\'' + t[0] + '\')">' + esc(it ? it.t : '') + ' \u203a</button>' + (t[4] ? tag : '') + '</div><b>' + t[1] + '</b><p>You said: ' + t[2][w.k] + '</p>'
-          + (R.pass ? '<p class="r">Right answer: ' + t[2][0] + '</p><p>' + t[3] + '</p>' : '') + '</div>'; }).join('') + '</div>' : '')
-    + '<p class="lg-cap">Nothing is saved. This result is gone when you close or refresh the page.</p>';
+          + '<p class="r">Right answer: ' + t[2][0] + '</p><p>' + t[3] + '</p></div>'; }).join('') + '</div>' : '')
+    + '<p class="lg-cap">Taken ' + when + ', Arizona time. Nothing is saved, so this is gone when you close or refresh the page.</p>';
 }
 
 // ── Logging lesson ─────────────────────────────────────────────────────
@@ -23903,12 +23910,20 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.91';
+const APP_VERSION = 'v5.94';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-30h', v:'v5.94', date:'Dec 30', title:'Operator 1 test shows where you are', items:[
+    ['Changed','No pass mark on the Operator 1 test. It shows how many you got right and what to go over',null],
+    ['Changed','Right answers and why show for every miss, with the most important ones first',null]]},
+  {id:'2026-12-30g', v:'v5.93', date:'Dec 30', title:'Simpler Operator 1 checklist', items:[
+    ['Changed','Operator 1 prep: click an item to check it off. Where to learn it and what to show your trainer are under Details',null]]},
+  {id:'2026-12-30f', v:'v5.92', date:'Dec 30', title:'Search is up top', items:[
+    ['Changed','Search is a magnifying glass in the top bar now, next to the site card icon. Pressing k still works',null],
+    ['Fixed','The top bar fits on smaller laptops and split windows, and a banner no longer covers Home in the small screen menu',null]]},
   {id:'2026-12-30e', v:'v5.91', date:'Dec 30', title:'Shift checklist: click to check', items:[
     ['Changed','Click anywhere on the Home checklist tile to check off the step. Undo stays up for a minute',null],
     ['Changed','The tile no longer opens the playbook. The full checklist is on the Playbooks tab',null]]},
@@ -24072,7 +24087,7 @@ function gsIndex() {
   } catch(e) {}
   try {
     [['Operator 1 prep', 'operator 1 prep checklist new operator onboarding training trainer ojt', () => { op1View = 'list'; rocSetFilter('op1'); }],
-     ['Operator 1 test', 'operator 1 test exam competency pass must pass new operator', () => { op1View = 'intro'; rocSetFilter('op1'); }],
+     ['Operator 1 test', 'operator 1 test exam competency new operator', () => { op1View = 'intro'; rocSetFilter('op1'); }],
      ['Logging lesson', 'logging lesson softwrench operator log entry sub-log gads breaker trip log type', () => op1Learn('procedures', 'loglesson')],
      ['Asset Scan lesson', 'asset scan lesson asset scanning tool ast responsibility export upload', () => op1Learn('procedures', 'scanlesson')]
     ].forEach(x => out.push({ kind:'Study', label:x[0], sub:'ROC Study', text:x[1], go:() => { switchView('roc', null); x[2](); } }));
@@ -24299,12 +24314,11 @@ load();
 <footer class="app-footer">
   <span class="app-footer-left" style="display:flex;gap:14px;">
     <button class="footer-link" onclick="fbOpen()" title="Suggest an improvement to the site">suggestion</button>
-    <button class="footer-link" onclick="gsOpen()" title="Search everything (press k)">search</button>
     <button class="footer-link" onclick="kbOpen()" title="Keyboard shortcuts (press ?)">shortcuts</button>
   </span>
   <span class="app-footer-mid">
     <span style="cursor:default;display:inline-flex;padding:4px;margin:-4px;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg></span>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.91</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.94</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
