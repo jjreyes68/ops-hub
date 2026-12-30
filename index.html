@@ -191,7 +191,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--f);font-size:14px;
 .wn-go{flex-shrink:0;margin-left:auto;background:none;border:0;color:var(--blue);font-size:11px;font-weight:600;cursor:pointer;padding:1px 0;white-space:nowrap;}
 .wn-go:hover{text-decoration:underline;}
 .wn-ft{padding:8px 14px 10px;font-size:10.5px;color:var(--text3);}
-/* Easter eggs: overspeed on the wordmark, Hold 60 Hz behind developer mode */
+/* Easter egg: overspeed on the wordmark */
 .brand-orbit.overspeed .orb-a{animation-duration:.55s;}
 .brand-orbit.overspeed .orb-b{animation-duration:.4s;}
 .brand-orbit.coast .orb-a{animation-duration:6s;}
@@ -199,37 +199,6 @@ body{background:var(--bg);color:var(--text);font-family:var(--f);font-size:14px;
 .nav-brand-mark.glow{box-shadow:0 0 0 3px rgba(224,85,64,.25),0 0 14px rgba(224,85,64,.55);transition:box-shadow .3s;}
 .os-flag{position:absolute;left:0;top:100%;margin-top:2px;font-family:var(--m);font-size:8.5px;font-weight:700;letter-spacing:.08em;color:#e05540;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;}
 .os-flag.on{opacity:1;}
-.hz-back{position:fixed;inset:0;z-index:300;background:rgba(8,12,18,.45);display:flex;align-items:center;justify-content:center;padding:14px;}
-.hz-pan{width:min(660px,100%);background:#121a24;border:1px solid #2c3a4a;border-radius:12px;color:#c9ced4;font-family:var(--f);box-shadow:0 18px 50px rgba(0,0,0,.4);overflow:hidden;}
-.hz-hd{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #2c3a4a;font-family:var(--m);font-size:11.5px;}
-.hz-hd b{color:#8fb0e0;font-size:13px;} .hz-hd span{margin-left:auto;color:#8b98a8;}
-.hz-hd button{background:none;border:0;color:#8b98a8;font-size:16px;cursor:pointer;padding:0 2px;}
-.hz-body{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;padding:14px 16px;}
-.hz-cv{position:relative;}
-.hz-cv canvas{display:block;width:100%;height:180px;border-radius:6px;background:#0f1a24;}
-.hz-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(15,26,36,.86);border-radius:6px;text-align:center;padding:12px;}
-.hz-msg b{font-size:17px;color:#eef1f4;} .hz-msg span{font-size:12.5px;color:#a9b1ba;}
-.hz-msg button{margin-top:4px;background:#1f2b38;border:1px solid #3a4a5c;color:#eef1f4;border-radius:7px;padding:7px 14px;font:600 12.5px var(--f);cursor:pointer;}
-.hz-ro{font-family:var(--m);font-size:11px;color:#8b98a8;display:flex;flex-direction:column;gap:5px;}
-.hz-ro b{color:#eef1f4;font-weight:600;float:right;}
-.hz-ro .hz-f{font-size:21px;font-weight:600;color:#5fd38d;margin:2px 0 6px;}
-.hz-ro .hz-f.out{color:#ffd166;} .hz-ro .hz-f.bad{color:#ff7b6b;}
-.hz-ft{display:flex;align-items:center;gap:10px;padding:0 16px 14px;}
-.hz-ft p{flex:1;margin:0;font-size:12px;color:#8b98a8;line-height:1.45;}
-.hz-btn{width:56px;height:44px;background:#16212d;border:1px solid #2c3a4a;border-radius:8px;color:#eef1f4;font:600 20px var(--m);cursor:pointer;}
-.hz-btn:active{background:#22303f;}
-.sdc-has{color:var(--amber)!important;}
-.sdc-pan{width:min(760px,100%);max-height:86vh;display:flex;flex-direction:column;}
-.sdc-body{padding:12px 16px 14px;overflow:auto;font-size:12.5px;line-height:1.45;}
-.sdc-sum{color:#8b98a8;margin-bottom:10px;}
-.sdc-grp{margin:12px 0 4px;font-family:var(--m);font-size:10.5px;letter-spacing:.1em;color:#8b98a8;}
-.sdc-row{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid #2c3a4a;}
-.sdc-row b{font-family:var(--m);color:#e6e9ec;}
-.sdc-row.mismatch b{color:#f5a623;} .sdc-row.missing b{color:#f87171;}
-.sdc-ok{color:#5fd39a;padding:6px 0;}
-.hz-off{background:none;border:0;color:#5d6670;font-size:10.5px;cursor:pointer;text-decoration:underline;padding:0 16px 10px;}
-@media(max-width:560px){.hz-body{grid-template-columns:1fr;}.hz-ro{flex-direction:row;flex-wrap:wrap;gap:4px 16px;}.hz-ro .hz-f{width:100%;}.hz-ro b{float:none;margin-left:5px;}}
-#hz-link{white-space:nowrap;}
 .footer-link{background:none;border:none;color:var(--text3);font-family:var(--m);font-size:10px;cursor:pointer;padding:2px 0;letter-spacing:.04em;}
 .footer-link:hover{color:var(--text2);}
 body{padding-bottom:28px;}
@@ -7669,7 +7638,7 @@ const TZ_ZONES=[
     {name:'Diablo',location:'Tracy, CA'},{name:'Vidal',location:'Blythe, CA'},{name:'Blackwell',location:'Lost Hills, CA'},
     {name:'COSO',location:'Little Lake, CA'},{name:'Goleta',location:'Goleta, CA'},{name:'Farmersville',location:'Farmersville, CA'},
     {name:'Hanford',location:'Hanford, CA'},{name:'Lost Hills 1',location:'Lost Hills, CA'},{name:'Lost Hills 2',location:'Lost Hills, CA'},
-    {name:'Nicholis',location:'Delano, CA'},{name:'Northstar',location:'Mendota, CA'},{name:'Peregrine',location:'San Diego, CA'},
+    {name:'Nicolis',location:'Delano, CA'},{name:'Northstar',location:'Mendota, CA'},{name:'Peregrine',location:'San Diego, CA'},
     {name:'Porterville',location:'Porterville, CA'},{name:'Tulare',location:'Tulare, CA'},{name:'Tropico',location:'Delano, CA'}]},
   {key:'MT',label:'Mountain Time',tz:'America/Denver',accent:['#f59e0b','#d97706'],sites:[
     {name:'Angel Fire',location:'Angel Fire, NM'},{name:'Kuna',location:'Kuna, ID'},{name:'Taos Mesa',location:'El Prado, NM'}]},
@@ -23910,12 +23879,16 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.87';
+const APP_VERSION = 'v5.89';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-30c', v:'v5.89', date:'Dec 30', title:'Developer mode removed', items:[
+    ['Changed','Removed developer mode, with the Hold 60 Hz game and the site data check. Every tool works the same',null]]},
+  {id:'2026-12-30b', v:'v5.88', date:'Dec 30', title:'Nicolis spelling', items:[
+    ['Fixed','Nicolis is spelled right on the Time Zones page',null]]},
   {id:'2026-12-30a', v:'v5.87', date:'Dec 30', title:'Active advisories you can trust', items:[
     ['Fixed','Advisories check NWS every 10 minutes while the Hub is on screen, and show how long ago that was',null],
     ['Fixed','If NWS can\u2019t be reached, it says so instead of looking clear',null],
@@ -24000,7 +23973,6 @@ function wnGo(f){
 }
 function wnToggle(e){
   if (e) e.stopPropagation();
-  if (devTap()) { wnClose(); return; }
   if (document.getElementById('wn-pop')) { wnClose(); return; }
   const seen = wnSeen();
   const p = document.createElement('div'); p.id = 'wn-pop'; p.className = 'wn-pop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'What’s new');
@@ -24018,46 +23990,7 @@ function wnToggle(e){
 }
 window.wnToggle = wnToggle; window.wnClose = wnClose; window.wnGo = wnGo;
 
-// ── Easter eggs ──────────────────────────────────────────────────────────
-// Developer mode: tap the footer version 7 times quickly (Android style). It
-// unlocks Hold 60 Hz, a 30-second frequency game. Overspeed: click the wordmark
-// 10 times in 3 s. Nothing here starts on its own, makes sound, or opens while
-// an alarm banner is up. Esc closes the game.
-const DEV_KEY = 'opsHubDev';
-let devTaps = 0, devLast = 0;
-// Developer mode lasts one shift: it stores the start of the shift it was
-// unlocked in (06:00 or 18:00 local) and lapses at the next changeover.
-function shiftStart(d){
-  d = d || new Date(); const s = new Date(d); s.setMinutes(0, 0, 0);
-  const h = d.getHours();
-  if (h >= 18) s.setHours(18); else if (h >= 6) s.setHours(6); else { s.setDate(s.getDate() - 1); s.setHours(18); }
-  return s.getTime();
-}
-const devOn = () => { try { return +localStorage.getItem(DEV_KEY) === shiftStart(); } catch(e) { return false; } };
-function devSync(){
-  if (!devOn()) { try { localStorage.removeItem(DEV_KEY); } catch(e) {} if (document.getElementById('hz-back')) hzClose(); }
-  const l = document.getElementById('hz-link'); if (l) l.style.display = devOn() ? '' : 'none';
-  const dl = document.getElementById('sdc-link');
-  if (dl) { dl.style.display = devOn() ? '' : 'none';
-    if (devOn()) { try { const r = siteDataCheck(); const n = r.issues.filter(i => i.kind !== 'note').length;
-      dl.textContent = 'site data check' + (n ? ' (' + n + ')' : ' \u2713'); dl.classList.toggle('sdc-has', n > 0); } catch(e) {} } }
-}
-function devTap(){
-  const now = Date.now();
-  devTaps = (now - devLast < 1200) ? devTaps + 1 : 1; devLast = now;
-  if (devTaps < 3) return false;
-  if (devOn()) { if (devTaps === 3) showToast('No need, you are already a developer', 'info'); return true; }
-  const left = 7 - devTaps;
-  if (left > 0) { showToast(left + (left === 1 ? ' tap' : ' taps') + ' from being a developer', 'info'); return true; }
-  try { localStorage.setItem(DEV_KEY, String(shiftStart())); } catch(e) {}
-  devTaps = 0; devSync();
-  const q = (typeof ROC_QUESTIONS !== 'undefined') ? ROC_QUESTIONS.length : 0;
-  const kb = Math.round(document.documentElement.outerHTML.length / 1024);
-  showToast('\u26A1 You are now a GOP-certified developer \u00b7 ' + APP_VERSION + ' \u00b7 ' + q + ' study questions \u00b7 ' + kb + ' KB. Try hold 60 Hz in the footer, until shift change.', 'ok');
-  return true;
-}
-function devOff(){ try { localStorage.removeItem(DEV_KEY); } catch(e) {} devSync(); hzClose(); showToast('Developer mode off', 'info'); }
-
+// ── Easter egg ───────────────────────────────────────────────────────────
 // Overspeed: ten quick clicks on the wordmark spin the orbit up, trip, coast down.
 let osClicks = [];
 function osClick(){
@@ -24075,240 +24008,14 @@ function osClick(){
   setTimeout(() => { orb.classList.remove('coast'); }, 6000);
 }
 
-// Hold 60 Hz. Load wanders and steps; you move a generation setpoint and the
-// unit follows at a ramp limit, so you have to lead the load. Frequency drifts
-// with the mismatch, damped a little by load response. Deadband is ±0.036 Hz.
-const HZ = { band:0.036, trip:0.5, ramp:12, step:10, dur:30, best:'opsHubHzBest' };
-let hz = null;
-const hzAlarmUp = () => ['qt-alarm-banner','sr-alarm-banner'].some(id => { const e = document.getElementById(id); return !!e && getComputedStyle(e).display !== 'none' && e.getClientRects().length > 0; });
-function hzOpen(){
-  if (!devOn()) return;
-  if (hzAlarmUp()) { showToast('Not while an alarm is up', 'warn'); return; }
-  hzClose();
-  const best = +(localStorage.getItem(HZ.best) || 0);
-  const back = document.createElement('div'); back.className = 'hz-back'; back.id = 'hz-back';
-  back.innerHTML = `<div class="hz-pan" role="dialog" aria-label="Hold 60 Hz">
-    <div class="hz-hd"><b>Hold 60 Hz</b><span id="hz-best">best ${best ? best + '%' : '—'} · Esc to close</span><button onclick="hzClose()" aria-label="Close">×</button></div>
-    <div class="hz-body"><div class="hz-cv"><canvas id="hz-cv" width="880" height="360"></canvas>
-      <div class="hz-msg" id="hz-msg"><b>Keep frequency in the green band</b><span>30 seconds. Up / down moves the generation setpoint 10 MW. The unit ramps, so lead the load.</span><button onclick="hzStart()">Start</button></div></div>
-      <div class="hz-ro"><span>FREQUENCY</span><span class="hz-f" id="hz-f">60.000</span>
-        <span>LOAD <b id="hz-l">400 MW</b></span><span>GEN <b id="hz-g">400 MW</b></span><span>SETPT <b id="hz-s">400 MW</b></span>
-        <span style="margin-top:6px">IN BAND <b id="hz-p">—</b></span><span>TIME <b id="hz-t">0:30</b></span></div></div>
-    <div class="hz-ft"><p>Big load steps come every few seconds. Below 59.5 Hz sheds load, above 60.5 Hz trips.</p>
-      <button class="hz-btn" aria-label="Lower setpoint" onclick="hzNudge(-1)">−</button><button class="hz-btn" aria-label="Raise setpoint" onclick="hzNudge(1)">+</button></div>
-    <button class="hz-off" onclick="devOff()">turn off developer mode</button></div>`;
-  back.addEventListener('click', ev => { if (ev.target === back) hzClose(); });
-  document.body.appendChild(back);
-  hz = { run:false, t:0, load:400, gen:400, sp:400, dev:0, inb:0, nextStep:3 + Math.random()*3, trace:[], raf:0, last:0 };
-  document.addEventListener('keydown', hzKey);
-  hzDraw();
-}
-function hzClose(){
-  if (hz && hz.raf) cancelAnimationFrame(hz.raf);
-  hz = null; const b = document.getElementById('hz-back'); if (b) b.remove();
-  document.removeEventListener('keydown', hzKey);
-}
-function hzKey(e){
-  if (!hz) return;
-  if (e.key === 'Escape') { hzClose(); return; }
-  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); if (!hz.run && !hz.done) hzStart(); hzNudge(e.key === 'ArrowUp' ? 1 : -1); }
-}
-function hzNudge(d){ if (hz && hz.run) hz.sp = Math.max(200, Math.min(700, hz.sp + d * HZ.step)); hzRead(); }
-function hzStart(){
-  if (!hz) return;
-  Object.assign(hz, { run:true, done:false, t:0, load:400, gen:400, sp:400, dev:0, inb:0, nextStep:3 + Math.random()*3, trace:[] });
-  const m = document.getElementById('hz-msg'); if (m) m.style.display = 'none';
-  hz.last = performance.now(); hz.raf = requestAnimationFrame(hzTick);
-}
-function hzTick(now){
-  if (!hz || !hz.run) return;
-  if (hzAlarmUp()) { hzClose(); return; }
-  const dt = Math.min(0.05, (now - hz.last) / 1000); hz.last = now; hz.t += dt;
-  hz.load += (Math.random() - .5) * 6 * dt * 10;                     // wander
-  if (hz.t >= hz.nextStep) { hz.load += (Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 45); hz.nextStep = hz.t + 5 + Math.random() * 3; }
-  const r = HZ.ramp * dt; hz.gen += Math.max(-r, Math.min(r, hz.sp - hz.gen));
-  hz.dev += ((hz.gen - hz.load) / 1000 * 0.8 - 0.15 * hz.dev) * dt;
-  if (Math.abs(hz.dev) <= HZ.band) hz.inb += dt;
-  hz.trace.push(hz.dev); if (hz.trace.length > 600) hz.trace.shift();
-  hzDraw(); hzRead();
-  if (hz.dev <= -HZ.trip) return hzEnd('UFLS! Load shed at 59.5 Hz', 'Generation fell too far behind the load.');
-  if (hz.dev >= HZ.trip) return hzEnd('Overfrequency trip at 60.5 Hz', 'Too much generation for the load.');
-  if (hz.t >= HZ.dur) {
-    const p = Math.round(hz.inb / hz.t * 100);
-    const g = p >= 90 ? 'AGC would be proud.' : p >= 75 ? 'Solid. The BA barely noticed.' : p >= 50 ? 'The BA noticed.' : 'The RC is on line 1.';
-    return hzEnd(p + '% in band', g, p);
-  }
-  hz.raf = requestAnimationFrame(hzTick);
-}
-function hzEnd(title, sub, pct){
-  hz.run = false; hz.done = true;
-  let best = +(localStorage.getItem(HZ.best) || 0);
-  if (pct != null && pct > best) { best = pct; try { localStorage.setItem(HZ.best, pct); } catch(e) {} sub += ' New best.'; }
-  const b = document.getElementById('hz-best'); if (b) b.textContent = 'best ' + (best ? best + '%' : '—') + ' · Esc to close';
-  const m = document.getElementById('hz-msg');
-  if (m) { m.style.display = ''; m.innerHTML = `<b>${title}</b><span>${sub}</span><button onclick="hzStart()">Play again</button>`; }
-  setTimeout(() => { if (hz) hz.done = false; }, 400);
-}
-function hzRead(){
-  if (!hz) return;
-  const f = document.getElementById('hz-f'); if (!f) return;
-  f.textContent = (60 + hz.dev).toFixed(3);
-  f.className = 'hz-f' + (Math.abs(hz.dev) > 0.3 ? ' bad' : Math.abs(hz.dev) > HZ.band ? ' out' : '');
-  document.getElementById('hz-l').textContent = Math.round(hz.load) + ' MW';
-  document.getElementById('hz-g').textContent = Math.round(hz.gen) + ' MW';
-  document.getElementById('hz-s').textContent = Math.round(hz.sp) + ' MW';
-  document.getElementById('hz-p').textContent = hz.t > 0 ? Math.round(hz.inb / hz.t * 100) + '%' : '—';
-  const left = Math.max(0, HZ.dur - hz.t);
-  document.getElementById('hz-t').textContent = '0:' + String(Math.ceil(left)).padStart(2, '0');
-}
-function hzDraw(){
-  const c = document.getElementById('hz-cv'); if (!c || !hz) return;
-  const x = c.getContext('2d'), W = c.width, H = c.height, R = 0.25;
-  const y = d => H / 2 - (Math.max(-R, Math.min(R, d)) / R) * (H / 2 - 12);
-  x.clearRect(0, 0, W, H);
-  x.fillStyle = 'rgba(95,211,141,.13)'; x.fillRect(0, y(HZ.band), W, y(-HZ.band) - y(HZ.band));
-  x.strokeStyle = 'rgba(95,211,141,.5)'; x.setLineDash([8, 8]); x.lineWidth = 2;
-  x.beginPath(); x.moveTo(0, H / 2); x.lineTo(W, H / 2); x.stroke(); x.setLineDash([]);
-  x.fillStyle = '#8b98a8'; x.font = '22px monospace';
-  x.fillText('60.25', W - 76, 26); x.fillText('59.75', W - 76, H - 10); x.fillText('deadband ±0.036', 10, y(HZ.band) - 8);
-  if (hz.trace.length > 1) {
-    x.strokeStyle = '#ffd166'; x.lineWidth = 3; x.beginPath();
-    const n = hz.trace.length, step = W / 600;
-    hz.trace.forEach((d, i) => { const px = W - (n - 1 - i) * step; i ? x.lineTo(px, y(d)) : x.moveTo(px, y(d)); });
-    x.stroke();
-  }
-}
-// ── Site data check (developer mode) ────────────────────────────────────
-// The same site lives in several lists: the master list (Asset Scan, Fleet
-// Conditions, weather, advisories), the old weather list, the Time Zones page,
-// and the code-keyed lists (scan fields, nameplate, DC/PV). Nothing ties them
-// together, which is how Rocky Ridge sat in Kern County for months. This
-// compares them and lists every disagreement. It reads the shipped defaults,
-// not one browser's edited copy, because the file is what needs fixing.
-// Centennial Flats goes by three spellings: CTLF (Asset Scan card, was CTFL), CTLF1-3
-// (master list) and CFLATS (Time Zones page). Told to the check explicitly.
+// Centennial Flats has one Asset Scan card (CTLF) for three master list sites.
+// The check that compares the site lists is run on the file before each release,
+// not in the app, so it isn't here.
 const SITE_GROUP_CARDS = { CTLF: ['CTLF1','CTLF2','CTLF3'] };
-const SITE_TZ_NAMES = { CFLATS: ['CTLF1','CTLF2','CTLF3'], NICHOLIS: ['NCLS1'] };
-function sameClock(a, b){
-  try { const y = new Date().getFullYear();
-    return [new Date(y,0,15,12), new Date(y,6,15,12)].every(d => d.toLocaleString('en-US',{timeZone:a}) === d.toLocaleString('en-US',{timeZone:b})); }
-  catch(e){ return false; } }
-function siteDataCheck(){
-  const issues = [], add = (kind, site, msg) => issues.push({ kind, site, msg });
-  const town = t => String(t || '').toLowerCase().replace(/\s+\d{5}(-\d{4})?\b/, '').replace(/\s+/g, ' ').trim();
-  const master = {}, list = (typeof defaultSites === 'function') ? defaultSites() : [];
-  list.forEach(x => {
-    const m = master[x.name];
-    if (m && (town(m.location) !== town(x.location) || Math.hypot(m.lat - x.lat, m.lng - x.lng) > 0.05))
-      add('mismatch', x.name, 'Listed twice in the master list with different places: ' + m.location + ' vs ' + x.location);
-    if (!m) master[x.name] = x;
-    if (x.lat == null || x.lng == null) add('missing', x.name, 'No coordinates, so no weather, wind or advisories');
-    else if (/^(california|arizona|texas|nevada|oklahoma|new mexico)$/i.test(String(x.location || '').trim()))
-      add('mismatch', x.name, 'Location is only a state ("' + x.location + '"), likely a placeholder');
-  });
-  const codes = new Set(Object.keys(master));
-  // 1. old weather list
-  (typeof WX_LOCS !== 'undefined' ? WX_LOCS : []).forEach(w => {
-    const m = master[w.name];
-    if (!m) { if (w.name !== 'ROCC1') add('note', w.name, 'Only in the old weather list (still searchable there), not in the master list'); return; }
-    const d = Math.hypot(m.lat - w.lat, m.lng - w.lng);
-    if (d > 0.3) add('mismatch', w.name, 'Coordinates disagree: master ' + m.location + ' (' + m.lat + ', ' + m.lng + ') vs weather list ' + w.location + ' (' + w.lat + ', ' + w.lng + ')');
-    else if (town(m.location) !== town(w.location)) add('mismatch', w.name, 'Town disagrees: master "' + m.location + '" vs weather list "' + w.location + '"');
-    if (w.tz && m.tz && w.tz !== m.tz && !sameClock(w.tz, m.tz)) add('mismatch', w.name, 'Time zone disagrees: master ' + m.tz + ' vs weather list ' + w.tz);
-  });
-  // 2. Time Zones page: entries use friendly names, matched to codes by alias
-  const table = (typeof SP_SITE_TABLE !== 'undefined') ? SP_SITE_TABLE : [];
-  const lc = v => String(v || '').toLowerCase();
-  const near = (a, b) => { a = lc(a); b = lc(b); if (Math.abs(a.length - b.length) > 2) return false;   // edit distance <= 2
-    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
-    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
-    return d[a.length][b.length] <= 2; };
-  const tzMatch = e => {
-    const n = lc(e.name);
-    if (codes.has(String(e.name).toUpperCase())) return [String(e.name).toUpperCase()];
-    if (SITE_TZ_NAMES[String(e.name).toUpperCase()]) return SITE_TZ_NAMES[String(e.name).toUpperCase()].filter(c => codes.has(c));
-    const multi = /^([a-z]+)\s*(\d)\s*&\s*(\d)$/i.exec(e.name);
-    if (multi) return [multi[1].toUpperCase() + multi[2], multi[1].toUpperCase() + multi[3]].filter(c => codes.has(c));
-    let hit = table.filter(t => t.aliases.some(a => lc(a) === n)).map(t => t.code);
-    if (!hit.length) hit = table.filter(t => t.friendly && (lc(t.friendly).startsWith(n) || n.startsWith(lc(t.friendly)))).map(t => t.code);
-    if (!hit.length) { const byTown = [...codes].filter(c => town(master[c].location) === town(e.location)); if (byTown.length === 1) hit = byTown; }
-    return hit.filter(c => codes.has(c));
-  };
-  (window.TZ_ZONE_SITES || []).forEach(z => (z.sites || []).forEach(e => {
-    if (lc(e.name) === 'roc') return;                       // the ROC itself, not a site
-    const hit = tzMatch(e);
-    if (!hit.length) {
-      const sp = table.find(t => t.friendly && near(t.friendly, e.name));
-      add(sp ? 'mismatch' : 'note', e.name, sp
-        ? 'Spelled differently: Time Zones page "' + e.name + '" vs site name table "' + sp.friendly + '" (' + sp.code + '). Searches for "' + e.name + '" will miss it'
-        : 'Time Zones page entry could not be matched to a site code, so it was not checked');
-      return;
-    }
-    hit.forEach(c => {
-      const m = master[c];
-      const fr = (table.find(t => t.code === c) || {}).friendly;
-      if (fr && lc(fr) !== lc(e.name) && near(fr, e.name))
-        add('mismatch', c, 'Spelled differently: site name table "' + fr + '" vs Time Zones page "' + e.name + '". Searching "' + e.name + '" will not find it');
-      if (m.tz && m.tz !== z.tz && !sameClock(m.tz, z.tz)) add('mismatch', c, 'Time zone disagrees: master ' + m.tz + ' vs Time Zones page ' + z.tz + ' (' + e.name + ')');
-      if (town(m.location) !== town(e.location)) add('mismatch', c, 'Town disagrees: master "' + m.location + '" vs Time Zones page "' + e.location + '" (' + e.name + ')');
-    });
-  }));
-  // 3. code-keyed lists must point at real sites
-  const known = new Set([...codes, 'ROCC1']);
-  const keyed = [
-    ['Asset Scan', (typeof AS_SITES !== 'undefined' ? AS_SITES : []).map(a => a.id)],
-    ['Nameplate check', Object.keys(typeof NPCHK_SITES !== 'undefined' ? NPCHK_SITES : {})],
-    ['DC/PV feeders', Object.values(typeof DC_PV_SITES !== 'undefined' ? DC_PV_SITES : {}).map(v => v.table)],
-  ];
-  const retired = (typeof RETIRED_SITE_NAMES !== 'undefined') ? RETIRED_SITE_NAMES : [];
-  const groupOf = id => SITE_GROUP_CARDS[id] ? SITE_GROUP_CARDS[id].filter(c => codes.has(c)) : [...codes].filter(c => c.startsWith(id) || (table.find(t => t.code === id) || {}).friendly && lc(master[c].notes).includes(lc((table.find(t => t.code === id) || {}).friendly)));
-  const resOf = id => [...codes].find(c => new RegExp('Resource ID:\\s*\\S*' + id + '\\b').test(master[c].notes || ''));
-  keyed.forEach(([name, ids]) => ids.forEach(id => {
-    if (!id || known.has(id)) return;
-    if (retired.includes(id)) return add('note', id, name + ' still has an entry for this retired code; harmless, can be deleted');
-    const r = resOf(id); if (r) return add('note', id, name + ' keys ' + r + ' by its market resource ID');
-    const g = groupOf(id); if (g.length) return add('note', id, name + ' card covering ' + g.join(', '));
-    add('missing', id, name + ' uses this code, but it is not in the master list');
-  }));
-  const asIds = new Set(keyed[0][1]);
-  const grouped = new Set(); [...asIds].forEach(id => { if (!codes.has(id)) groupOf(id).forEach(c => grouped.add(c)); });
-  codes.forEach(c => { if (asIds.size && !asIds.has(c) && !grouped.has(c)) add('note', c, 'In the master list but has no Asset Scan card'); });
-  const order = { missing:0, mismatch:1, note:2 };
-  issues.sort((a, b) => order[a.kind] - order[b.kind] || a.site.localeCompare(b.site));
-  return { issues, sites: codes.size };
-}
-function sdcOpen(){
-  if (!devOn()) return;
-  hzClose(); sdcClose();
-  const r = siteDataCheck();
-  const g = { missing:'MISSING', mismatch:'DISAGREES', note:'NOT CHECKED / FYI' };
-  let body = '<div class="sdc-sum">' + r.sites + ' sites in the master list, compared against the weather list, the Time Zones page, Asset Scan, nameplate and DC/PV lists.</div>';
-  const real = r.issues.filter(i => i.kind !== 'note');
-  if (!real.length) body += '<div class="sdc-ok">\u2713 No disagreements between the lists.</div>';
-  ['missing','mismatch','note'].forEach(k => {
-    const rows = r.issues.filter(i => i.kind === k); if (!rows.length) return;
-    body += '<div class="sdc-grp">' + g[k] + ' \u00b7 ' + rows.length + '</div>' +
-      rows.map(i => '<div class="sdc-row ' + k + '"><b>' + esc(i.site) + '</b><span>' + esc(i.msg) + '</span></div>').join('');
-  });
-  const back = document.createElement('div'); back.className = 'hz-back'; back.id = 'sdc-back';
-  back.innerHTML = '<div class="hz-pan sdc-pan" role="dialog" aria-label="Site data check"><div class="hz-hd"><b>Site data check</b><span>' +
-    (real.length ? real.length + ' to fix' : 'all agree') + ' \u00b7 Esc to close</span><button onclick="sdcClose()" aria-label="Close">\u00d7</button></div>' +
-    '<div class="sdc-body">' + body + '</div></div>';
-  back.addEventListener('click', ev => { if (ev.target === back) sdcClose(); });
-  document.body.appendChild(back);
-  document.addEventListener('keydown', sdcKey);
-}
-function sdcKey(e){ if (e.key === 'Escape') sdcClose(); }
-function sdcClose(){ const b = document.getElementById('sdc-back'); if (b) b.remove(); document.removeEventListener('keydown', sdcKey); }
-window.sdcOpen = sdcOpen; window.sdcClose = sdcClose; window.siteDataCheck = siteDataCheck;
-window.hzOpen = hzOpen; window.hzClose = hzClose; window.hzStart = hzStart; window.hzNudge = hzNudge; window.devOff = devOff;
 function eggInit(){
-  devSync();
-  if (!window.__devTick) window.__devTick = setInterval(devSync, 60000);   // lapses at shift change even if the page stays open
   const w = document.querySelector('.nav-brand-words'); if (w && !w.dataset.os) { w.dataset.os = '1'; w.addEventListener('click', osClick); }
   try {
     console.log('%c      ⚡\n     ⚡⚡\n    ⚡⚡⚡⚡\n      ⚡⚡\n      ⚡\n', 'color:#d92b3a;font-weight:bold;font-size:14px;line-height:1');
-    console.log('%cCurious? Tap the version number 7 times.', 'color:#8b98a8;font-size:12px');
   } catch(e) {}
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', eggInit); else eggInit();
@@ -24567,12 +24274,10 @@ load();
     <button class="footer-link" onclick="fbOpen()" title="Suggest an improvement to the site">suggestion</button>
     <button class="footer-link" onclick="gsOpen()" title="Search everything (press k)">search</button>
     <button class="footer-link" onclick="kbOpen()" title="Keyboard shortcuts (press ?)">shortcuts</button>
-    <button class="footer-link" id="hz-link" onclick="hzOpen()" title="Developer mode" style="display:none;">hold 60 Hz</button>
-    <button class="footer-link" id="sdc-link" onclick="sdcOpen()" title="Developer mode: compare the site lists" style="display:none;">site data check</button>
   </span>
   <span class="app-footer-mid">
     <span style="cursor:default;display:inline-flex;padding:4px;margin:-4px;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg></span>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.87</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.89</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
