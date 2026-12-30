@@ -2948,6 +2948,15 @@ body.dark #view-schedule .chip-del{ background: rgba(255,255,255,0.08); border-c
 #glance-shiftlist .sl-next .sl-check{margin-top:1px;}
 #glance-shiftlist .sl-check{width:22px;height:22px;border-width:2px;border-radius:6px;}
 #glance-shiftlist .sl-check::after{content:"";}
+#glance-shiftlist .sl-check{padding:0;}
+#glance-shiftlist:not(.done):hover .sl-check{border-color:var(--green);background:var(--gbg);}
+#glance-shiftlist .sl-check.on{border-color:var(--green)!important;background:var(--green)!important;color:#fff;font-size:14px;font-weight:700;line-height:1;}
+#glance-shiftlist .sl-check.on::after{content:"\2713";color:#fff;}
+#glance-shiftlist.done{cursor:default;}
+#glance-shiftlist.done:hover{border-color:var(--border);transform:none;box-shadow:var(--shs);}
+.sl-links{margin-left:auto;display:flex;gap:4px;}
+.sl-link{background:none;border:0;border-radius:5px;padding:5px 7px;margin:-5px 0;font:600 11.5px var(--f);color:var(--text3);cursor:pointer;}
+.sl-link:hover{color:var(--blue);background:var(--bbg);}
 #glance-shiftlist .sl-done{font-size:15px;font-weight:600;}
 #glance-shiftlist .sl-reset{font-size:11.5px;}
 .home-wind{display:flex;align-items:center;gap:16px;padding:9px 14px;margin-bottom:12px;}
@@ -4512,8 +4521,8 @@ kbd{display:inline-block;font-family:var(--m);font-size:11px;background:var(--bg
         <div class="glance-tile-main" id="glance-rem-main">—</div>
         <div class="glance-tile-sub" id="glance-rem-sub"></div>
       </div>
-      <div class="glance-tile" id="glance-shiftlist" onclick="homeOpenChecklist()">
-        <div class="glance-tile-top"><span class="glance-icon">✅</span><span class="glance-tile-label" id="glance-sl-label">Shift start</span></div>
+      <div class="glance-tile" id="glance-shiftlist" onclick="homeTickTile()">
+        <div class="glance-tile-top"><span class="glance-icon">✅</span><span class="glance-tile-label" id="glance-sl-label">Shift start</span><span class="sl-links"><button class="sl-link" id="glance-sl-undo" onclick="event.stopPropagation();homeTickUndo()" style="display:none;">Undo</button></span></div>
         <div class="glance-tile-main" id="glance-sl-main">—</div>
         <div class="sl-bar"><div class="sl-fill" id="glance-sl-fill"></div></div>
         <div class="sl-next" id="glance-sl-next"></div>
@@ -20741,6 +20750,8 @@ function homeRenderShiftList() {
   fill.style.width = Math.round(r.done / r.total * 100) + '%';
 
   const nextIdx = p.phases[pi].steps.findIndex((s, si) => !pbCheckState[pbStepKey(p.slug, pi, si)]);
+  const tile = document.getElementById('glance-shiftlist'); if (tile) tile.classList.toggle('done', nextIdx === -1);
+  const un = document.getElementById('glance-sl-undo'); if (un) un.style.display = homeLastTick && pbCheckState[homeLastTick] ? '' : 'none';
   if (nextIdx === -1) {
     // Both halves finished. The list resets itself at the next shift boundary,
     // but an operator who finishes early needs a way to start over now.
@@ -20749,7 +20760,7 @@ function homeRenderShiftList() {
       + '<button class="sl-reset" onclick="event.stopPropagation();homeResetChecklist()" title="Clear and start over">start fresh</button>';
   } else {
     const txt = p.phases[pi].steps[nextIdx].text;
-    next.innerHTML = '<span class="sl-check" onclick="event.stopPropagation();homeTickNext(' + pi + ',' + nextIdx + ')" title="Mark done"></span>' +
+    next.innerHTML = '<button class="sl-check" data-pi="' + pi + '" data-si="' + nextIdx + '" title="Mark done" aria-label="Mark done"></button>' +
       '<span class="sl-step">' + esc(txt.length > 110 ? txt.slice(0, 110) + '\u2026' : txt) + '</span>';
   }
 }
@@ -20765,8 +20776,26 @@ function homeResetChecklist() {
   showToast('Checklist reset');
 }
 
-function homeTickNext(pi, si) {
-  pbCheckState[pbStepKey('daily-checklist', pi, si)] = true;
+// Click anywhere on the tile to tick the step showing. It never
+// leaves Home; the full list is on the Playbooks tab. A second click while the tick shows is ignored, so a double click
+// can't tick two steps, and Undo stays up for a minute.
+let homeLastTick = '', homeTickBusy = false, homeUndoT = 0;
+function homeTickTile() {
+  const c = document.querySelector('#glance-sl-next .sl-check');
+  if (!c || homeTickBusy) return;
+  homeTickBusy = true;
+  homeLastTick = pbStepKey('daily-checklist', +c.dataset.pi, +c.dataset.si);
+  pbCheckState[homeLastTick] = true;
+  pbSaveChecks();
+  c.classList.add('on');
+  clearTimeout(homeUndoT);
+  homeUndoT = setTimeout(() => { homeLastTick = ''; homeRenderShiftList(); }, 60000);
+  setTimeout(() => { homeTickBusy = false; homeRenderShiftList(); }, 450);
+}
+function homeTickUndo() {
+  if (!homeLastTick || homeTickBusy) return;
+  delete pbCheckState[homeLastTick];
+  homeLastTick = '';
   pbSaveChecks();
   homeRenderShiftList();
 }
@@ -20783,11 +20812,6 @@ function homeOpenSiteWx(name) {
     const inp = document.getElementById('wx-site-inp');
     if (inp) inp.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, 90);
-}
-
-function homeOpenChecklist() {
-  switchView('playbooks', null);
-  pbOpenPlaybook('daily-checklist');
 }
 
 // Hover a duty tag to see what that position covers, and click through to the
@@ -23879,12 +23903,15 @@ setTimeout(() => {
 // rather than "you're running yesterday's code." This prints the build the
 // page is actually running, so that question takes one glance to answer.
 // Bump APP_VERSION, the footer <span class="app-footer-v"> and WHATS_NEW together.
-const APP_VERSION = 'v5.89';
+const APP_VERSION = 'v5.91';
 // What's new. Bump APP_VERSION, the footer and add a line here together.
 // Written for the operator, one line each; Changed first, since that is what catches people out.
 // Group a batch of versions into one entry; keep about the last six.
 // go: an ROC Study filter to jump to (scada, procedures, operations, standards, plant), or null.
 const WHATS_NEW = [
+  {id:'2026-12-30e', v:'v5.91', date:'Dec 30', title:'Shift checklist: click to check', items:[
+    ['Changed','Click anywhere on the Home checklist tile to check off the step. Undo stays up for a minute',null],
+    ['Changed','The tile no longer opens the playbook. The full checklist is on the Playbooks tab',null]]},
   {id:'2026-12-30c', v:'v5.89', date:'Dec 30', title:'Developer mode removed', items:[
     ['Changed','Removed developer mode, with the Hold 60 Hz game and the site data check. Every tool works the same',null]]},
   {id:'2026-12-30b', v:'v5.88', date:'Dec 30', title:'Nicolis spelling', items:[
@@ -24277,7 +24304,7 @@ load();
   </span>
   <span class="app-footer-mid">
     <span style="cursor:default;display:inline-flex;padding:4px;margin:-4px;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h8l-1 8 9-12h-8l1-8z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/></svg></span>
-    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.89</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
+    <span class="app-footer-brand">RNWBL Ops Hub</span> <button class="wn-btn" id="wn-btn" onclick="wnToggle(event)" aria-haspopup="dialog" aria-label="What's new in this version"><span class="app-footer-v">v5.91</span><i class="wn-dot"></i><span class="wn-tip" id="wn-tip"></span></button>
   </span>
   <button class="footer-link app-footer-right" onclick="authSignOut()" title="Sign out on this device">sign out</button>
 </footer>
